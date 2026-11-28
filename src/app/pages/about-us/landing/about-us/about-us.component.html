@@ -114,7 +114,7 @@
             <div class="projects-carousel-slide">
               <div class="testi-box style5">
                 <div class="box_img">
-                  <img [src]="detailProjects.banner" [alt]="detailProjects.bannerAlt" draggable="false">
+                  <img [appCdnImage]="detailProjects.banner" [imgWidth]="320" [imgFit]="'scale-down'" [alt]="detailProjects.company" fetchpriority="high" loading="eager" draggable="false" />
                 </div>
                 <div class="testi-box_profile mt-30">
                   <h3 class="testi-box_name">{{ detailProjects.company }}</h3>

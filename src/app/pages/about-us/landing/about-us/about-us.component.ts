@@ -2,13 +2,14 @@ import { Component, HostListener, Inject, OnDestroy, OnInit, PLATFORM_ID, ViewEn
 import { isPlatformBrowser } from '@angular/common';
 import { RouterLink } from '@angular/router';
 
+import { CdnImageDirective } from '../../../../shared/directive/cdn-image.directive';
 import { SeoService } from '../../../../shared/services/seo.service';
 import { MOCK_PROJECTS } from '../../../../core/mock/project.mock';
 import { DetailProject } from '../../../../core/model/project.model';
 
 @Component({
   selector: 'app-about-us',
-  imports: [RouterLink],
+  imports: [RouterLink, CdnImageDirective],
   templateUrl: './about-us.component.html',
   styleUrl: './about-us.component.scss',
   encapsulation: ViewEncapsulation.None
