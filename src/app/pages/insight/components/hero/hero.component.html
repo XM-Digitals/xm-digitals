@@ -17,7 +17,7 @@
           <div class="col-lg-8">
             @if (insight.banner) {
               <figure class="hero-7-thumb wow img-custom-anim-top" data-wow-duration="1.5s" data-wow-delay="0.2s">
-                <img [src]="insight.banner" [alt]="insight.title" />
+                <img [appCdnImage]="insight.banner" [imgWidth]="768" [imgHeight]="480" [alt]="insight.title" fetchpriority="high" loading="eager" />
                 @if (insight.imageCaption) {
                   <figcaption class="insight-image-caption">
                     {{ insight.imageCaption }}

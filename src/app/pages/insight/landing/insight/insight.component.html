@@ -26,13 +26,15 @@
                     </div>
                   }
                   <img
-                    [src]="list?.banner"
-                    [alt]="list?.title || 'Insight thumbnail'"
-                    [attr.loading]="i < 3 ? 'eager' : 'lazy'"
-                    decoding="async"
-                    (load)="onImageLoad(list.slug)"
-                    (error)="onImageError(list.slug)"
-                  >
+                      [appCdnImage]="list.banner"
+                      [imgWidth]="480"
+                      [imgHeight]="320"
+                      [alt]="list?.title || 'Insight thumbnail'"
+                      [attr.loading]="i < 3 ? 'eager' : 'lazy'"
+                      decoding="async"
+                      (load)="onImageLoad(list.slug)"
+                      (error)="onImageError(list.slug)"
+                    >
                 </div>
                 <div class="blog-content">
                   <div class="post-meta-item blog-meta">

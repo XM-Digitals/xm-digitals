@@ -1,11 +1,12 @@
 import { Component, Input, ViewEncapsulation } from '@angular/core';
 import { DatePipe } from '@angular/common';
 
+import { CdnImageDirective } from '../../../../shared/directive/cdn-image.directive';
 import { Insight } from '../../../../core/model/insight.model';
 
 @Component({
   selector: 'app-hero',
-  imports: [DatePipe],
+  imports: [DatePipe, CdnImageDirective],
   templateUrl: './hero.component.html',
   styleUrl: './hero.component.scss',
   encapsulation: ViewEncapsulation.None

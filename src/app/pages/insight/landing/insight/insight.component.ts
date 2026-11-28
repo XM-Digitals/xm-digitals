@@ -2,13 +2,14 @@ import { Component, Inject, OnDestroy, OnInit, PLATFORM_ID, ViewEncapsulation } 
 import { isPlatformBrowser, DatePipe } from '@angular/common';
 import { RouterLink } from '@angular/router';
 
+import { CdnImageDirective } from '../../../../shared/directive/cdn-image.directive';
 import { SeoService } from '../../../../shared/services/seo.service';
 import { LIST_MOCK_INSIGHT } from '../../../../core/mock/insight.mock';
 import { ListInsight } from '../../../../core/model/insight.model';
 
 @Component({
   selector: 'app-insight',
-  imports: [RouterLink, DatePipe],
+  imports: [RouterLink, DatePipe, CdnImageDirective],
   templateUrl: './insight.component.html',
   styleUrl: './insight.component.scss',
   encapsulation: ViewEncapsulation.None

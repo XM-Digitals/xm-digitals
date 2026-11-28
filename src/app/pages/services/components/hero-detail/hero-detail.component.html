@@ -12,7 +12,7 @@
           <div class="col-lg-8">
             @if (detailService.banner) {
               <div class="hero-7-thumb wow img-custom-anim-top" data-wow-duration="1.5s" data-wow-delay="0.2s">
-                <img [src]="detailService.banner" [alt]="detailService.title">
+                <img [appCdnImage]="detailService.banner" [imgWidth]="768" [imgHeight]="480" [alt]="detailService.title" fetchpriority="high" loading="eager" />
               </div>
             }
           </div>
