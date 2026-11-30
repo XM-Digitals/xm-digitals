@@ -58,6 +58,34 @@
       height: 100%;
     }
   }
+
+  .hero-title {
+    animation: heroSlideRevealRight 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  .hero-text,
+  .btn-group {
+    animation: heroSlideRevealLeft 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  
+  // Hilangkan 'both' dan jangan sembunyikan teks saat SSR
+  @keyframes heroSlideRevealRight {
+    0% {
+      transform: translateX(24px);
+    }
+    100% {
+      transform: translateX(0);
+    }
+  }
+
+  @keyframes heroSlideRevealLeft {
+    0% {
+      transform: translateX(-24px);
+    }
+    100% {
+      transform: translateX(0);
+    }
+  }
 }
 
 .paralax-canvas {
