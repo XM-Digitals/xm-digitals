@@ -15,6 +15,14 @@ export const LIST_MOCK_INSIGHT: GetListInsight = {
       slugCategory: 'security'
     },
     {
+      banner: 'insight/modern-web-guidance-agentic-development.webp',
+      slug: 'semantic-over-div-soup-upgrading-ai-agents-with-modern-web-guidance',
+      title: 'Semantic Over Div Soup: Upgrading AI Agents with Modern Web Guidance',
+      date: '2026-11-04',
+      category: 'Technology',
+      slugCategory: 'technology'
+    },
+    {
       banner: 'insight/mobile-apps-sdui.webp',
       slug: 'building-scalable-mobile-apps-with-server-driven-ui-sdui',
       title: 'Building Scalable Mobile Apps with Server-Driven UI (SDUI)',
@@ -138,6 +146,97 @@ export const MOCK_INSIGHT: GetInsight = {
       `,
       ctaTitle: 'Discuss Application Shielding',
       ctaUrl: 'https://wa.me/6281806603068?text=Anti-REA%20Mitigation%20Strategies%20Across%20Frontend%20and%20Backend'
+    },
+    {
+      banner: 'insight/modern-web-guidance-agentic-development.webp',
+      slug: 'semantic-over-div-soup-upgrading-ai-agents-with-modern-web-guidance',
+      title: 'Semantic Over Div Soup: Upgrading AI Agents with Modern Web Guidance',
+      date: '2026-11-30',
+      category: 'Technology',
+      slugCategory: 'technology',
+      imageCaption: 'Equipping AI coding agents with Google Modern Web Guidance replaces nested div-soup and legacy scripts with semantic HTML, Baseline CSS, and built-in browser APIs.',
+      description: 'A practical engineering guide on installing and using Google Chrome’s Modern Web Guidance skill to stop AI coding agents from generating nested div-soup, manual positioning scripts, and outdated frontend patterns—without interfering with your framework architecture.',
+      outcomeTitle: 'What is Modern Web Guidance?',
+      outcomeDescription: 'Modern Web Guidance is not a JavaScript library or CSS framework that adds bundle overhead—it is a curated collection of Markdown technical guides (.agents/skills/) read by AI coding agents before writing code so they leverage native, Baseline-verified browser capabilities.',
+      metaTitle: 'Semantic Over Div Soup: Upgrading AI Agents with Modern Web Guidance | XM Digitals',
+      metaDescription: 'Fix AI-generated div soup and legacy code with Google Modern Web Guidance. Step-by-step setup for Antigravity, Claude Code, and Windsurf for semantic HTML.',
+      contentDescription: 'Practical tutorial on installing Google Modern Web Guidance to eliminate AI-generated div soup, legacy CSS/JS workarounds, and security gaps.',
+      content: `
+      <section>
+        <h2>Why AI Coding Agents Generate "Div Soup"</h2>
+        <p>When you ask an AI coding agent (such as Antigravity, GitHub Copilot, Claude Code, or Windsurf) to build a modal dialog, dropdown menu, or responsive card, the generated output is frequently filled with deeply nested <code>&lt;div&gt;</code> tags (<b>div soup</b>), dozens of lines of JavaScript just to calculate element positioning, and broken accessibility attributes.</p>
+        <p>This happens because most Large Language Models (LLMs) are trained on millions of aging public repositories. As a result, AI defaults to repeating legacy workarounds rather than using modern, native browser features that are lighter, safer, and far more resilient.</p>
+        <p>To solve this, the Chrome team—alongside browser partners—released <b>Modern Web Guidance</b> (<code>https://goo.gle/modern-web-guidance</code>), a curated set of Agent Skills that equips AI coding agents with modern web platform best practices.</p>
+      </section>
+      <section>
+        <h2>What is Modern Web Guidance?</h2>
+        <p><b>Modern Web Guidance</b> is not another JavaScript library or CSS framework that inflates your application bundle. It is a lightweight collection of technical Markdown guides stored inside your project's agent skills directory that AI agents read before generating frontend code—acting as an authoritative web platform playbook directly inside your agent's context.</p>
+      </section>
+      <section>
+        <h2>How to Install Modern Web Guidance</h2>
+        <p>You can install the skill globally or per project depending on which AI coding agent you use:</p>
+
+        <h3>Option 1: Universal Interactive CLI (Recommended)</h3>
+        <p>Run the official installer inside your project root directory, then follow the interactive terminal prompts to select your target IDE or agent:</p>
+        <pre><code>npx modern-web-guidance@latest install</code></pre>
+
+        <h3>Option 2: Antigravity IDE</h3>
+        <p>You can install the skill directly via the Antigravity CLI or register it manually in your workspace:</p>
+        <ul>
+          <li><b>Via Antigravity CLI:</b> Open your terminal and run:<br><code>agy plugin install https://github.com/GoogleChrome/modern-web-guidance</code></li>
+          <li><b>Via Workspace Directory:</b> Place the skill files inside <code>.agents/skills/modern-web-guidance/</code> at the root of your repository. Antigravity automatically detects and loads any <code>SKILL.md</code> file inside <code>.agents/skills/</code> when you prompt it on frontend tasks.</li>
+        </ul>
+
+        <h3>Option 3: Claude Code</h3>
+        <p>Install via the Skills CLI or copy the skill folder into Claude's skills directory:</p>
+        <ul>
+          <li><b>Project-Level (Team Shared):</b> Run <code>npx skills add GoogleChrome/modern-web-guidance</code> in your repository root so the files are saved under <code>.claude/skills/</code>.</li>
+          <li><b>Global (All Projects):</b> Copy the skill directory into <code>~/.claude/skills/modern-web-guidance/</code> so Claude Code applies the Baseline web rules across every repository on your machine.</li>
+        </ul>
+
+        <h3>Option 4: Windsurf</h3>
+        <p>Windsurf supports workspace-level skills and rules directly inside its hidden configuration folder:</p>
+        <ul>
+          <li><b>Via Skills CLI:</b> Run <code>npx skills add GoogleChrome/modern-web-guidance</code> from your project root and select <b>Windsurf</b> in the target prompt.</li>
+          <li><b>Manual Setup:</b> Place the skill folder inside <code>.windsurf/skills/modern-web-guidance/</code> (or reference it inside <code>.windsurfrules</code>) so Cascade automatically loads the guidelines before generating HTML, CSS, or Web API code.</li>
+        </ul>
+
+        <h3>Verify Your Installation</h3>
+        <p>Confirm that the <code>SKILL.md</code> file exists inside your agent's target directory (<code>.agents/skills/</code>, <code>.claude/skills/</code>, or <code>.windsurf/skills/</code>), then test it by prompting your agent: <i>"Build a responsive modal dialog with keyboard trap and backdrop"</i>. If active, the agent will generate a native <code>&lt;dialog&gt;</code> element with <code>showModal()</code> instead of nested <code>&lt;div&gt;</code> wrappers.</p>
+      </section>
+      <section>
+        <h2>4 Core Pillars Improved in Your Code</h2>
+        <p>Rather than merely formatting syntax, Modern Web Guidance changes how AI agents solve frontend problems across four critical areas:</p>
+        <h3>1. Semantic HTML &amp; Native Browser UI Primitives</h3>
+        <p>Without guidance, AI builds UI components from scratch using <code>&lt;div&gt;</code> and <code>&lt;span&gt;</code> elements. With this skill active, agents prioritize native HTML standards:</p>
+        <ul>
+          <li>Using <code>&lt;dialog&gt;</code> and the <b>Popover API</b> for modals, menus, and tooltips without manual <code>z-index</code> or backdrop positioning calculations.</li>
+          <li>Leveraging <code>&lt;details&gt;</code> and <code>&lt;summary&gt;</code> for interactive accordions without writing a single line of JavaScript.</li>
+          <li>Applying semantic landmarks such as <code>&lt;article&gt;</code>, <code>&lt;nav&gt;</code>, and the <code>inert</code> attribute to preserve keyboard navigation and screen reader accessibility.</li>
+        </ul>
+        <h3>2. Modern Baseline CSS Without Heavy Libraries</h3>
+        <p>Instead of rigid media queries or bloated utility chains, agents are steered toward modern CSS features that have reached <b>Baseline</b> interoperability across major browsers:</p>
+        <ul>
+          <li><b>Container Queries (<code>@container</code>):</b> Enabling components to adapt based on their parent container's dimensions rather than global viewport breakpoints.</li>
+          <li><b>CSS Anchor Positioning &amp; <code>:has()</code> Selectors:</b> Handling dynamic layout relationships natively inside the browser rendering engine.</li>
+        </ul>
+        <h3>3. Performance &amp; Core Web Vitals Hygiene</h3>
+        <p>Code that feels fast on a developer workstation can still lag on real user devices. Modern Web Guidance trains AI agents to apply performance primitives automatically—including <code>fetchpriority</code>, <code>loading="lazy"</code>, <code>IntersectionObserver</code>, and <code>scheduler.yield()</code>—to prevent main-thread blocking and keep <b>Interaction to Next Paint (INP)</b> responsive.</p>
+        <h3>4. Built-In Browser Web Security</h3>
+        <p>When generating features rapidly, AI agents frequently overlook basic client-side vulnerabilities. This guidance instructs agents to enforce modern browser security mechanisms such as the <b>Sanitizer API</b> to prevent XSS attacks (avoiding unsafe <code>innerHTML</code> manipulation) alongside strict <b>Content Security Policy (CSP)</b> configurations.</p>
+      </section>
+      <section>
+        <h2>Safe for Enterprise Projects and Hybrid Architectures</h2>
+        <p>One of the biggest concerns when adding new instructions to an AI agent is accidentally breaking internal project conventions—such as an agent unexpectedly converting a legacy <code>NgModule</code>-based Angular codebase into <code>standalone: true</code> components.</p>
+        <p>Because Agent Skills are modular, <b>Modern Web Guidance operates strictly at the browser platform layer</b> (HTML, CSS, and Web APIs) without overriding your framework architecture. You can safely run it alongside custom repository skills—such as <code>NgModule</code> vs. Standalone architectural boundaries or Jest unit-testing rules—with zero conflict.</p>
+      </section>
+      <section>
+        <h2>Conclusion</h2>
+        <p>Modern Web Guidance marks a practical shift in AI-assisted engineering: instead of merely asking AI to generate code that works, we equip it with verified web platform standards so every output remains lean, accessible, secure, and built to last.</p>
+      </section>
+      `,
+      ctaTitle: 'Explore More Engineering Insights',
+      ctaUrl: 'https://xmdigitals.com/insight'
     },
     {
       banner: 'insight/mobile-apps-sdui.webp',
