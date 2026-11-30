@@ -16666,3 +16666,12 @@ blockquote {
 		font-size: 26px;
 	}
 }
+
+/* Di bagian paling bawah src/styles.scss */
+@font-face {
+  font-family: 'Font Awesome 5 Free';
+  font-style: normal;
+  font-weight: 900;
+  font-display: swap;
+  src: url('/assets/fonts/fa-solid-900.woff2') format('woff2');
+}
