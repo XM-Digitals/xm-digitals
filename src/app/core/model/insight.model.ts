@@ -38,6 +38,6 @@ export interface Insight {
   metaDescription: string;
   contentDescription?: string;
   content?: any;
-  ctaTitle?: string;
-  ctaUrl?: string;
+  ctaTitle?: string | null;
+  ctaUrl?: string | null;
 }

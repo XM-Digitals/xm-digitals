@@ -18,16 +18,22 @@
           <div class="col-lg-12">
             <div class="title-area mb-0">
               <div class="content" [innerHtml]="insight?.content"></div>
-              @if (insight?.ctaTitle) {
-                <div class="btn-group fade_left">
-                  <a target="_blank" [href]="insight?.ctaUrl" class="btn style2 wow img-custom-anim-left">
+              <div class="btn-group fade_left">
+                  <a [routerLink]="['/insight']" class="btn wow img-custom-anim-left">
                     <span class="link-effect">
-                      <span class="effect-1">{{ insight?.ctaTitle }}</span>
-                      <span class="effect-1">{{ insight?.ctaTitle }}</span>
+                      <span class="effect-1">BACK</span>
+                      <span class="effect-1">BACK</span>
                     </span>
                   </a>
+                  @if (insight?.ctaTitle) {
+                    <a target="_blank" [href]="insight?.ctaUrl" class="btn style2 wow img-custom-anim-left">
+                      <span class="link-effect">
+                        <span class="effect-1">{{ insight?.ctaTitle }}</span>
+                        <span class="effect-1">{{ insight?.ctaTitle }}</span>
+                      </span>
+                    </a>
+                  }
                 </div>
-              }
             </div>
           </div>
         </div>

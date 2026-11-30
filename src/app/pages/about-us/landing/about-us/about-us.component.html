@@ -4,7 +4,7 @@
       <div class="row mt-15">
         <div class="col-lg-4">
           <div class="robot-pixel-stage mb-30">
-            <img src="assets/images/about-xm-digitals.webp" class="images-area" />
+            <img src="assets/images/about-xm-digitals.webp" class="images-area wow img-custom-anim-left" />
             <div class="pixel-overlay" aria-hidden="true">
               @for (px of robotPixels; track $index) {
                 <span
@@ -114,7 +114,14 @@
             <div class="projects-carousel-slide">
               <div class="testi-box style5">
                 <div class="box_img">
-                  <img [appCdnImage]="detailProjects.banner" [imgWidth]="320" [imgFit]="'scale-down'" [alt]="detailProjects.company" fetchpriority="high" loading="eager" draggable="false" />
+                  <img 
+                    [appCdnImage]="detailProjects.banner" 
+                    [imgWidth]="320" 
+                    [imgFit]="'scale-down'" 
+                    [alt]="detailProjects.company" 
+                    fetchpriority="high" loading="eager" draggable="false"
+                    class="wow img-custom-anim-left"
+                  />
                 </div>
                 <div class="testi-box_profile mt-30">
                   <h3 class="testi-box_name">{{ detailProjects.company }}</h3>
