@@ -1,0 +1,147 @@
+<dialog
+  #estimatorDialog
+  class="popup-ai-estimator"
+  (cancel)="$event.preventDefault()"
+  (close)="onDialogClose()"
+  aria-labelledby="xmModalTitle"
+>
+  <div class="xm-modal__box">
+    <!-- Header -->
+    <div class="xm-modal__header">
+      <div>
+        <span class="xm-modal__badge">● Beta Version</span>
+        <h2 id="xmModalTitle" class="xm-modal__title">
+          AI Project Estimator
+        </h2>
+      </div>
+      <button
+        type="button"
+        class="xm-modal__close"
+        (click)="close()"
+        aria-label="Close modal"
+      >
+        ✕
+      </button>
+    </div>
+
+    <!-- Input Form -->
+    <form class="xm-modal__form" (ngSubmit)="generate()">
+      <label for="xmIdeaInput" class="visually-hidden">Describe your project idea</label>
+      <div class="xm-modal__input-group">
+        <div class="xm-modal__input-wrap">
+          <input
+            #ideaInput
+            id="xmIdeaInput"
+            type="text"
+            class="xm-modal__input"
+            [ngModel]="promptInput()"
+            (ngModelChange)="promptInput.set($event)"
+            name="projectIdea"
+            placeholder="Describe your app, platform, or automation idea..."
+            minlength="15"
+            maxlength="450"
+            [disabled]="isLoading()"
+          />
+          @if (promptInput().length > 0 && !isLoading()) {
+            <button
+              type="button"
+              class="xm-modal__input-clear"
+              (click)="clearInput()"
+              aria-label="Clear input"
+              title="Clear input"
+            >
+              ✕
+            </button>
+          }
+        </div>
+
+        <button
+          type="submit"
+          class="xm-modal__submit"
+          [disabled]="isLoading() || promptInput().trim().length < 15"
+        >
+          {{ isLoading() ? 'Analyzing...' : 'Estimate →' }}
+        </button>
+      </div>
+
+      <!-- Preset Chips -->
+      <div class="xm-modal__presets">
+        <span class="xm-modal__presets-label">Try preset:</span>
+        @for (item of presets; track item.label) {
+          <button
+            type="button"
+            class="xm-modal__chip"
+            (click)="selectPreset(item.prompt)"
+            [disabled]="isLoading()"
+          >
+            {{ item.label }}
+          </button>
+        }
+      </div>
+    </form>
+
+    <!-- Error Alert -->
+    @if (errorMsg()) {
+      <div class="xm-modal__error" role="alert">{{ errorMsg() }}</div>
+    }
+
+    <!-- Skeleton Loading State -->
+    @if (isLoading()) {
+      <div class="xm-modal__grid" aria-hidden="true">
+        @for (step of ['01', '02', '03']; track step) {
+          <div class="xm-modal__skeleton">
+            <div class="skeleton-frame">{{ step }}</div>
+          </div>
+        }
+      </div>
+    }
+
+    <!-- AI Result (3 Columns Grid) -->
+    @if (!isLoading() && result(); as res) {
+      @if (res.data; as blueprint) {
+        <div class="xm-modal__grid">
+          <div class="xm-modal__card">
+            <span class="xm-modal__step">01. ARCHITECTURE &amp; STACK</span>
+            <h3 class="xm-modal__card-title">{{ blueprint.architecture.pattern }}</h3>
+            <p class="xm-modal__meta">{{ blueprint.architecture.stack }}</p>
+            <p class="xm-modal__text">{{ blueprint.architecture.summary }}</p>
+          </div>
+
+          <div class="xm-modal__card">
+            <span class="xm-modal__step">02. SECURITY &amp; GUARDRAILS</span>
+            <ul class="xm-modal__list">
+              @for (ctrl of blueprint.securityLayer.controls; track ctrl) {
+                <li>{{ ctrl }}</li>
+              }
+            </ul>
+            <p class="xm-modal__note">{{ blueprint.securityLayer.complianceNote }}</p>
+          </div>
+
+          <div class="xm-modal__card">
+            <span class="xm-modal__step">03. TIMELINE &amp; DELIVERY</span>
+            <p class="xm-modal__highlight">{{ blueprint.deliveryPhases.estimatedTimeline }}</p>
+            <p class="xm-modal__text"><strong>MVP:</strong> {{ blueprint.deliveryPhases.mvp }}</p>
+            <p class="xm-modal__text"><strong>Scale:</strong> {{ blueprint.deliveryPhases.scale }}</p>
+          </div>
+        </div>
+
+        <div class="xm-modal__footer">
+          @if (res.meta; as meta) {
+            <span class="xm-modal__telemetry">
+              Edge Node: {{ meta.edgeLocation }} • {{ meta.latencyMs }}ms • Model: {{ meta.model }}
+            </span>
+          }
+          <a
+            target="_blank"
+            rel="noopener noreferrer"
+            [href]="'https://wa.me/6281806603068?text=Hello, I%27m interested in getting an exact quote for my project.'"
+            (click)="close()"
+            class="xm-modal__cta"
+          >
+            Get exact quote with our team →
+          </a>
+        </div>
+      }
+    }
+  </div>
+</dialog>

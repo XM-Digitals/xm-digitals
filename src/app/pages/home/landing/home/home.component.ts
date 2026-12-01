@@ -1,9 +1,11 @@
-import { Component, OnInit, ViewEncapsulation } from '@angular/core';
+import { Component, OnInit, ViewChild, ViewEncapsulation } from '@angular/core';
 
 import { HeroDarkParalaxComponent } from '../../components/hero-dark-paralax/hero-dark-paralax.component';
 import { SectionServiceComponent } from '../../components/section-service/section-service.component';
 import { SectionUsecaseComponent } from '../../components/section-usecase/section-usecase.component';
 import { SectionWhyusComponent } from '../../components/section-whyus/section-whyus.component';
+import { SectionAiEstimatorComponent } from '../../../../shared/components/section-ai-estimator/section-ai-estimator.component';
+import { PopupAiEstimatorComponent } from '../../../../shared/components/popup-ai-estimator/popup-ai-estimator.component';
 import { SeoService } from '../../../../shared/services/seo.service';
 import { GetService } from '../../../../core/model/service.model';
 import { GetInsight } from '../../../../core/model/insight.model';
@@ -14,12 +16,14 @@ import { MOCK_WHYUS } from '../../../../core/mock/why-us.mock';
 
 @Component({
   selector: 'app-home',
-  imports: [HeroDarkParalaxComponent, SectionServiceComponent, SectionUsecaseComponent, SectionWhyusComponent],
+  imports: [HeroDarkParalaxComponent, SectionServiceComponent, SectionUsecaseComponent, SectionWhyusComponent, SectionAiEstimatorComponent, PopupAiEstimatorComponent],
   templateUrl: './home.component.html',
   styleUrl: './home.component.scss',
   encapsulation: ViewEncapsulation.None
 })
 export class HomeComponent implements OnInit {
+  @ViewChild('aiPopup') aiPopup?: PopupAiEstimatorComponent;
+  
   getService?: GetService;
   getInsight?: GetInsight;
   getWhyUs?: GetWhyUs;
@@ -85,5 +89,15 @@ export class HomeComponent implements OnInit {
     this.getService = MOCK_SERVICE;
     this.getInsight = MOCK_INSIGHT;
     this.getWhyUs = MOCK_WHYUS;
+  }
+
+  openEstimator(): void {
+    if (this.aiPopup) {
+      this.aiPopup.open();
+      return;
+    }
+    setTimeout(() => {
+      this.aiPopup?.open();
+    }, 0);
   }
 }

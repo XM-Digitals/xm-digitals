@@ -1,0 +1,37 @@
+<div class="section-ai-estimator">
+  <div
+    #sectionStage
+    class="cta-area-1 overflow-hidden bg-smoke space position-relative"
+    (pointermove)="onPointerMove($event)"
+    (pointerleave)="onPointerLeave()"
+  >
+    <!-- GPU-Accelerated Flowing Data Wave Canvas -->
+    <canvas #waveCanvas class="ai-wave-canvas" aria-hidden="true"></canvas>
+
+    <div class="container position-relative" style="z-index: 2;">
+      <div class="row justify-content-center">
+        <div class="col-xl-8 col-lg-10">
+          <div class="title-area text-center mt-40 mb-0">
+            <span class="ai-labs-badge">XM Labs</span>
+            <h2 class="sec-title">Estimate Project <br> with XM AI</h2>
+            <p class="sec-text mt-15 mb-0">
+              Turn a rough product concept into an estimated budget range, tech stack, and MVP roadmap in seconds.
+            </p>
+            <div class="btn-group justify-content-center">
+              <button
+                type="button"
+                class="btn mt-40 mb-40"
+                (click)="launchEstimator.emit()"
+              >
+                <span class="link-effect">
+                  <span class="effect-1">Launch AI Estimator</span>
+                  <span class="effect-1">Launch AI Estimator</span>
+                </span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

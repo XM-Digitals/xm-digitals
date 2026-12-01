@@ -13,4 +13,16 @@
   } @placeholder {
     <div style="min-height: 600px; background-color: #ffffff;" aria-hidden="true"></div>
   }
+
+  <div #ctaEstimator>
+    @defer (on viewport) {
+      <app-section-ai-estimator (launchEstimator)="openEstimator()"></app-section-ai-estimator>
+    } @placeholder {
+      <div style="min-height: 440px; background-color: #f6f5f3;" aria-hidden="true"></div>
+    }
+  </div>
+
+  @defer (on interaction(ctaEstimator)) {
+    <app-popup-ai-estimator #aiPopup></app-popup-ai-estimator>
+  }
 </div>
