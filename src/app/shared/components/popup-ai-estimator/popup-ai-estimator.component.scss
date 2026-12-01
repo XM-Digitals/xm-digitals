@@ -3,6 +3,8 @@
   max-height: 88dvh;
   margin: auto;
   padding: 0;
+  overflow: hidden;
+  overscroll-behavior: none;
   // border: 1px solid rgba(255, 255, 255, 0.14);
   // border-radius: 16px;
   background-color: #131312;
@@ -19,8 +21,10 @@
   }
 
   .xm-modal__box {
+    height: 100%;
     padding: clamp(20px, 3vw, 30px);
-    overflow-y: auto;
+    overflow: hidden;
+    overscroll-behavior: contain;
   }
 
   .xm-modal__header {

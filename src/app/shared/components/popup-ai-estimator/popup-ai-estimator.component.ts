@@ -88,6 +88,9 @@ export class PopupAiEstimatorComponent implements OnDestroy {
     this.resetState();
     const dialog = this.dialogRef?.nativeElement;
     if (dialog && !dialog.open) {
+      if (this.isBrowser) {
+        document.body.style.overflow = 'hidden';
+      }
       dialog.showModal();
     }
   }
@@ -98,10 +101,16 @@ export class PopupAiEstimatorComponent implements OnDestroy {
     if (dialog?.open) {
       dialog.close();
     }
+    if (this.isBrowser) {
+      document.body.style.overflow = '';
+    }
   }
 
   onDialogClose(): void {
     this.resetState();
+    if (this.isBrowser) {
+      document.body.style.overflow = '';
+    }
   }
 
   selectPreset(presetPrompt: string): void {
