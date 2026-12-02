@@ -3,10 +3,10 @@
   max-height: 88dvh;
   margin: auto;
   padding: 0;
-  // border: 1px solid rgba(255, 255, 255, 0.14);
-  // border-radius: 16px;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
   background-color: #131312;
-  color: #131312;
+  color: #ffffff;
   box-shadow: 0 28px 80px rgba(0, 0, 0, 0.8);
 
   &::backdrop {
