@@ -10,6 +10,8 @@ import { AiEstimatorRepository } from './core/repository/ai-estimator.repository
 import { HttpAiEstimatorRepository } from './data/http/ai-estimator/http-ai-estimator.repository';
 import { SitemapRepository } from './core/repository/sitemap.repository';
 import { HttpSitemapRepository } from './data/http/sitemap/http-sitemap.repository';
+import { InsightRepository } from './core/repository/insight.repository';
+import { HttpInsightRepository } from './data/http/insight/http-insight.repository';
 
 registerLocaleData(localeId);
 
@@ -27,6 +29,10 @@ export const appConfig: ApplicationConfig = {
     {
       provide: SitemapRepository,
       useClass: HttpSitemapRepository,
+    },
+    { 
+      provide: InsightRepository, 
+      useClass: HttpInsightRepository, 
     }
   ],
 };

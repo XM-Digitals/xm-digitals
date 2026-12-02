@@ -1,4 +1,5 @@
-import { Component, OnInit, ViewChild, ViewEncapsulation } from '@angular/core';
+import { Component, OnDestroy, OnInit, ViewChild, ViewEncapsulation } from '@angular/core';
+import { Subject, switchMap, takeUntil } from 'rxjs';
 
 import { HeroDarkParalaxComponent } from '../../components/hero-dark-paralax/hero-dark-paralax.component';
 import { SectionServiceComponent } from '../../components/section-service/section-service.component';
@@ -10,25 +11,39 @@ import { SeoService } from '../../../../shared/services/seo.service';
 import { GetService } from '../../../../core/domain/service.domain';
 import { GetInsight } from '../../../../core/domain/insight.domain';
 import { GetWhyUs } from '../../../../core/domain/why-us.domain';
+import { GetListInsightUsecase } from '../../../../core/usecase/get-list-insight.usecase';
+import { GetInsightDetailUsecase } from '../../../../core/usecase/get-insight-detail.usecase';
 import { MOCK_SERVICE } from '../../../../data/mock/service.mock';
-import { MOCK_INSIGHT } from '../../../../data/mock/insight.mock';
 import { MOCK_WHYUS } from '../../../../data/mock/why-us.mock';
 
 @Component({
   selector: 'app-home',
-  imports: [HeroDarkParalaxComponent, SectionServiceComponent, SectionUsecaseComponent, SectionWhyusComponent, SectionAiEstimatorComponent, PopupAiEstimatorComponent],
+  imports: [
+    HeroDarkParalaxComponent,
+    SectionServiceComponent,
+    SectionUsecaseComponent,
+    SectionWhyusComponent,
+    SectionAiEstimatorComponent,
+    PopupAiEstimatorComponent
+  ],
   templateUrl: './home.component.html',
   styleUrl: './home.component.scss',
   encapsulation: ViewEncapsulation.None
 })
-export class HomeComponent implements OnInit {
+export class HomeComponent implements OnInit, OnDestroy {
   @ViewChild('aiPopup') aiPopup?: PopupAiEstimatorComponent;
-  
+
   getService?: GetService;
   getInsight?: GetInsight;
   getWhyUs?: GetWhyUs;
 
-  constructor(private seo: SeoService) {}
+  private destroy$ = new Subject<void>();
+
+  constructor(
+    private seo: SeoService,
+    private getListInsightUsecase: GetListInsightUsecase,
+    private getInsightDetailUsecase: GetInsightDetailUsecase
+  ) {}
 
   ngOnInit(): void {
     const schemaData = {
@@ -87,11 +102,35 @@ export class HomeComponent implements OnInit {
     });
 
     this.getService = MOCK_SERVICE;
-    this.getInsight = MOCK_INSIGHT;
     this.getWhyUs = MOCK_WHYUS;
+    this.loadLatestInsightDetail();
+  }
+
+  private loadLatestInsightDetail(): void {
+    this.getListInsightUsecase.execute().pipe(switchMap((listRes) => {
+      const latestSlug = listRes?.data?.[0]?.slug;
+      if (!latestSlug) {
+        throw new Error('Latest insight slug not found.');
+      }
+      return this.getInsightDetailUsecase.execute({ slug: latestSlug });
+    }),
+      takeUntil(this.destroy$)
+    ).subscribe({
+      next: (detailRes) => {
+        this.getInsight = detailRes;
+      },
+      error: () => {
+        this.getInsight = undefined;
+      }
+    });
   }
 
   openEstimator(): void {
     this.aiPopup?.open();
+  }
+
+  ngOnDestroy(): void {
+    this.destroy$.next();
+    this.destroy$.complete();
   }
 }

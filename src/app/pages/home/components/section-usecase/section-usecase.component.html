@@ -1,7 +1,7 @@
 @if (getInsight) {
   <div class="why-area-1 home space bg-theme">
     <div class="why-img-1-1 shape-mockup">
-      <img [src]="getInsight.data[0].banner" [alt]="getInsight.data[0].title" class="img-insight">
+      <img [appCdnImage]="getInsight.data[0].banner" [imgWidth]="669" [imgHeight]="768" [alt]="getInsight.data[0].title" class="img-insight" fetchpriority="high" loading="eager" />
     </div>
     <div class="container">
       <div class="row">

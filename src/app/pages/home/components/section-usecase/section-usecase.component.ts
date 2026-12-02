@@ -1,11 +1,12 @@
 import { Component, Input, ViewEncapsulation } from '@angular/core';
 import { RouterLink } from '@angular/router';
 
+import { CdnImageDirective } from '../../../../shared/directive/cdn-image.directive';
 import { GetInsight } from '../../../../core/domain/insight.domain';
 
 @Component({
   selector: 'app-section-usecase',
-  imports: [RouterLink],
+  imports: [RouterLink, CdnImageDirective],
   templateUrl: './section-usecase.component.html',
   styleUrl: './section-usecase.component.scss',
   encapsulation: ViewEncapsulation.None

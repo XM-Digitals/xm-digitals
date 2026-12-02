@@ -13,4 +13,5 @@ export const Environment = {
   serviceContactUs: `${apiBaseUrl}/api/${serviceV1}/contact-us`,
   serviceAiEstimator: `${apiBaseUrl}/api/${serviceV1}/ai-estimator`,
   serviceSitemap: `${baseUrl}/sitemap.xml`,
+  serviceInsight: `${apiBaseUrl}/api/${serviceV1}/insight`,
 };

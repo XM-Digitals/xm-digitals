@@ -8,6 +8,15 @@
           </div>
         </div>
       </div>
+
+      @if (errorMessage && !listInsights.length) {
+        <div class="row justify-content-center">
+          <div class="col-lg-8 text-center">
+            <p>{{ errorMessage }}</p>
+          </div>
+        </div>
+      }
+
       <div class="row gy-30 justify-content-center">
         @for (list of listInsights; track list.slug; let i = $index) {
           <div class="col-lg-4 col-md-6">
@@ -26,15 +35,15 @@
                     </div>
                   }
                   <img
-                      [appCdnImage]="list.banner"
-                      [imgWidth]="480"
-                      [imgHeight]="320"
-                      [alt]="list?.title || 'Insight thumbnail'"
-                      [attr.loading]="i < 3 ? 'eager' : 'lazy'"
-                      decoding="async"
-                      (load)="onImageLoad(list.slug)"
-                      (error)="onImageError(list.slug)"
-                    >
+                    [appCdnImage]="list.banner"
+                    [imgWidth]="480"
+                    [imgHeight]="320"
+                    [alt]="list?.title || 'Insight thumbnail'"
+                    [attr.loading]="i < 3 ? 'eager' : 'lazy'"
+                    decoding="async"
+                    (load)="onImageLoad(list.slug)"
+                    (error)="onImageError(list.slug)"
+                  >
                 </div>
                 <div class="blog-content">
                   <div class="post-meta-item blog-meta">

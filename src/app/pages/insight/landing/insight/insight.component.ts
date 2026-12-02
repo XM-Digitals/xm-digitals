@@ -1,11 +1,12 @@
 import { Component, Inject, OnDestroy, OnInit, PLATFORM_ID, ViewEncapsulation } from '@angular/core';
 import { isPlatformBrowser, DatePipe } from '@angular/common';
 import { RouterLink } from '@angular/router';
+import { Subject, takeUntil } from 'rxjs';
 
 import { CdnImageDirective } from '../../../../shared/directive/cdn-image.directive';
 import { SeoService } from '../../../../shared/services/seo.service';
-import { LIST_MOCK_INSIGHT } from '../../../../data/mock/insight.mock';
 import { ListInsight } from '../../../../core/domain/insight.domain';
+import { GetListInsightUsecase } from '../../../../core/usecase/get-list-insight.usecase';
 
 @Component({
   selector: 'app-insight',
@@ -15,23 +16,49 @@ import { ListInsight } from '../../../../core/domain/insight.domain';
   encapsulation: ViewEncapsulation.None
 })
 export class InsightComponent implements OnInit, OnDestroy {
-  listInsights?: ListInsight[];
+  listInsights: ListInsight[] = [];
+  isLoading = false;
+  errorMessage = '';
   loadedImages: Record<string, boolean> = {};
+
   private timers: ReturnType<typeof setTimeout>[] = [];
+  private destroy$ = new Subject<void>();
 
   constructor(
     private seo: SeoService,
+    private getListInsightUsecase: GetListInsightUsecase,
     @Inject(PLATFORM_ID) private platformId: Object
   ) {}
 
   ngOnInit(): void {
-    this.listInsights = LIST_MOCK_INSIGHT.data;
+    this.updateSeoMetadata([]);
+    this.loadInsights();
+  }
 
+  private loadInsights(): void {
+    this.isLoading = true;
+    this.errorMessage = '';
+
+    this.getListInsightUsecase.execute().pipe(takeUntil(this.destroy$)).subscribe({
+      next: (response) => {
+        this.listInsights = Array.isArray(response?.data) ? response.data : [];
+        this.isLoading = false;
+        this.updateSeoMetadata(this.listInsights);
+      },
+      error: (err: unknown) => {
+        this.isLoading = false;
+        this.errorMessage =
+          err instanceof Error ? err.message : 'Failed to load insights.';
+      }
+    });
+  }
+
+  private updateSeoMetadata(items: ListInsight[]): void {
     const insightUrl = 'https://xmdigitals.com/insight';
     const pageTitle = 'Insights | XM Digitals';
     const pageDesc = 'Latest trends in AI, Technology, Software Architecture, and Digital Growth by XM Digitals.';
 
-    const firstBanner = this.listInsights?.[0]?.banner;
+    const firstBanner = items?.[0]?.banner;
     const cleanBanner = firstBanner ? firstBanner.replace(/^\/+/, '') : 'assets/images/xm-digitals-center.png';
     const schemaImage = cleanBanner.startsWith('http')
       ? cleanBanner
@@ -53,7 +80,7 @@ export class InsightComponent implements OnInit, OnDestroy {
         },
         "mainEntity": {
           "@type": "ItemList",
-          "itemListElement": (this.listInsights || []).map((item, index) => ({
+          "itemListElement": items.map((item, index) => ({
             "@type": "ListItem",
             "position": index + 1,
             "url": `https://xmdigitals.com/insight/${item.slug}`,
@@ -110,6 +137,8 @@ export class InsightComponent implements OnInit, OnDestroy {
   }
 
   ngOnDestroy(): void {
+    this.destroy$.next();
+    this.destroy$.complete();
     this.timers.forEach(timer => clearTimeout(timer));
   }
 }

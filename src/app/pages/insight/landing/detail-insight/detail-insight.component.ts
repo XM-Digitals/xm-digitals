@@ -1,11 +1,12 @@
-import { Component, OnInit, ViewEncapsulation } from '@angular/core';
+import { Component, OnDestroy, OnInit, ViewEncapsulation } from '@angular/core';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
+import { Subject, takeUntil } from 'rxjs';
 
 import { HeroComponent } from '../../components/hero/hero.component';
 import { ShareButtonsComponent } from '../../../../shared/components/share-buttons/share-buttons.component';
 import { SeoService } from '../../../../shared/services/seo.service';
-import { MOCK_INSIGHT } from '../../../../data/mock/insight.mock';
 import { Insight } from '../../../../core/domain/insight.domain';
+import { GetInsightDetailUsecase } from '../../../../core/usecase/get-insight-detail.usecase';
 
 @Component({
   selector: 'app-detail-insight',
@@ -14,29 +15,59 @@ import { Insight } from '../../../../core/domain/insight.domain';
   styleUrl: './detail-insight.component.scss',
   encapsulation: ViewEncapsulation.None
 })
-export class DetailInsightComponent implements OnInit {
+export class DetailInsightComponent implements OnInit, OnDestroy {
   insight?: Insight;
+  isLoading = false;
+  errorMessage = '';
+
+  private destroy$ = new Subject<void>();
 
   constructor(
     private seo: SeoService,
     private route: ActivatedRoute,
-    private router: Router
+    private router: Router,
+    private getInsightDetailUsecase: GetInsightDetailUsecase
   ) {}
 
   ngOnInit(): void {
-    this.route.paramMap.subscribe(params => {
-      const slug = params.get('slug');
+    this.route.paramMap.pipe(takeUntil(this.destroy$)).subscribe((params) => {
+      const slug = params.get('slug')?.trim();
 
-      this.insight = MOCK_INSIGHT.data.find(
-        (insight: Insight) => insight.slug === slug
-      );
-
-      if (!this.insight) {
+      if (!slug) {
         this.router.navigate(['/']);
         return;
       }
 
-      this.seoUpdate(this.insight);
+      this.loadInsightDetail(slug);
+    });
+  }
+
+  private loadInsightDetail(slug: string): void {
+    this.isLoading = true;
+    this.errorMessage = '';
+    this.insight = undefined;
+
+    this.getInsightDetailUsecase.execute({ slug }).pipe(takeUntil(this.destroy$)).subscribe({
+      next: (response) => {
+        this.isLoading = false;
+        const detailItem = Array.isArray(response?.data)
+          ? response.data[0]
+          : undefined;
+
+        if (!detailItem) {
+          this.router.navigate(['/']);
+          return;
+        }
+
+        this.insight = detailItem;
+        this.seoUpdate(this.insight);
+      },
+      error: (err: unknown) => {
+        this.isLoading = false;
+        this.errorMessage =
+          err instanceof Error ? err.message : 'Failed to load insight detail.';
+        this.router.navigate(['/']);
+      }
     });
   }
 
@@ -120,5 +151,10 @@ export class DetailInsightComponent implements OnInit {
       type: 'article',
       schema: schemaData
     });
+  }
+
+  ngOnDestroy(): void {
+    this.destroy$.next();
+    this.destroy$.complete();
   }
 }
