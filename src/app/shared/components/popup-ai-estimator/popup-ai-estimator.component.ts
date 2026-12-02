@@ -1,6 +1,8 @@
 import {
   Component,
+  DestroyRef,
   ElementRef,
+  inject,
   Inject,
   OnDestroy,
   PLATFORM_ID,
@@ -11,35 +13,10 @@ import {
 import { CommonModule, isPlatformBrowser } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { RouterModule } from '@angular/router';
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 
-export interface BlueprintResult {
-  status: {
-    code: number;
-    message: string;
-  };
-  data: {
-    architecture: {
-      pattern: string;
-      stack: string;
-      summary: string;
-    };
-    securityLayer: {
-      controls: string[];
-      complianceNote: string;
-    };
-    deliveryPhases: {
-      estimatedTimeline: string;
-      mvp: string;
-      scale: string;
-    };
-  } | null;
-  meta?: {
-    latencyMs: number;
-    edgeLocation: string;
-    model: string;
-    cached?: boolean;
-  };
-}
+import { GetAiEstimator } from '../../../core/model/ai-estimator.model';
+import { GetAiEstimatorUsecase } from '../../../core/usecase/get-ai-estimator.usecase';
 
 @Component({
   selector: 'app-popup-ai-estimator',
@@ -54,13 +31,14 @@ export class PopupAiEstimatorComponent implements OnDestroy {
   @ViewChild('ideaInput')
   ideaInputRef?: ElementRef<HTMLInputElement>;
 
-  private readonly API_URL = 'https://api.xmdigitals.com/api/v1/ai-estimator';
+  private readonly getAiEstimator = inject(GetAiEstimatorUsecase);
+  private readonly destroyRef = inject(DestroyRef);
   private isBrowser: boolean;
 
   promptInput = signal('');
   isLoading = signal(false);
   errorMsg = signal<string | null>(null);
-  result = signal<BlueprintResult | null>(null);
+  result = signal<GetAiEstimator | null>(null);
 
   readonly presets = [
     {
@@ -131,7 +109,7 @@ export class PopupAiEstimatorComponent implements OnDestroy {
     this.isLoading.set(false);
   }
 
-  async generate(): Promise<void> {
+  generate(): void {
     if (this.isLoading()) return;
 
     this.result.set(null);
@@ -149,29 +127,18 @@ export class PopupAiEstimatorComponent implements OnDestroy {
     }
 
     this.isLoading.set(true);
-    this.errorMsg.set(null);
-    this.result.set(null);
 
-    try {
-      const response = await fetch(this.API_URL, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ prompt: text }),
-      });
-
-      const payload: BlueprintResult = await response.json();
-      if (!response.ok || payload?.status?.code !== 200 || !payload?.data) {
-        throw new Error(payload?.status?.message || 'Failed to generate estimation.');
-      }
-
-      this.result.set(payload);
-    } catch (err: unknown) {
-      const msg =
-        err instanceof Error ? err.message : 'Unable to reach XM AI Engine.';
-      this.errorMsg.set(msg);
-    } finally {
-      this.isLoading.set(false);
-    }
+    this.getAiEstimator.execute({ prompt: text }).pipe(takeUntilDestroyed(this.destroyRef)).subscribe({
+      next: (res) => {
+        this.result.set(res);
+        this.isLoading.set(false);
+      },
+      error: (err: unknown) => {
+        const msg = err instanceof Error ? err.message : 'Unable to reach XM AI Engine.';
+        this.errorMsg.set(msg);
+        this.isLoading.set(false);
+      },
+    });
   }
 
   private isInvalidInput(text: string): boolean {

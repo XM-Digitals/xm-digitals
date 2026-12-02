@@ -98,30 +98,30 @@
 
     <!-- AI Result (3 Columns Grid) -->
     @if (!isLoading() && result(); as res) {
-      @if (res.data; as blueprint) {
+      @if (res.data; as getAiEstimator) {
         <div class="xm-modal__grid">
           <div class="xm-modal__card">
             <span class="xm-modal__step">01. ARCHITECTURE &amp; STACK</span>
-            <h3 class="xm-modal__card-title">{{ blueprint.architecture.pattern }}</h3>
-            <p class="xm-modal__meta">{{ blueprint.architecture.stack }}</p>
-            <p class="xm-modal__text">{{ blueprint.architecture.summary }}</p>
+            <h3 class="xm-modal__card-title">{{ getAiEstimator.architecture.pattern }}</h3>
+            <p class="xm-modal__meta">{{ getAiEstimator.architecture.stack }}</p>
+            <p class="xm-modal__text">{{ getAiEstimator.architecture.summary }}</p>
           </div>
 
           <div class="xm-modal__card">
             <span class="xm-modal__step">02. SECURITY &amp; GUARDRAILS</span>
             <ul class="xm-modal__list">
-              @for (ctrl of blueprint.securityLayer.controls; track ctrl) {
+              @for (ctrl of getAiEstimator.securityLayer.controls; track ctrl) {
                 <li>{{ ctrl }}</li>
               }
             </ul>
-            <p class="xm-modal__note">{{ blueprint.securityLayer.complianceNote }}</p>
+            <p class="xm-modal__note">{{ getAiEstimator.securityLayer.complianceNote }}</p>
           </div>
 
           <div class="xm-modal__card">
             <span class="xm-modal__step">03. TIMELINE &amp; DELIVERY</span>
-            <p class="xm-modal__highlight">{{ blueprint.deliveryPhases.estimatedTimeline }}</p>
-            <p class="xm-modal__text"><strong>MVP:</strong> {{ blueprint.deliveryPhases.mvp }}</p>
-            <p class="xm-modal__text"><strong>Scale:</strong> {{ blueprint.deliveryPhases.scale }}</p>
+            <p class="xm-modal__highlight">{{ getAiEstimator.deliveryPhases.estimatedTimeline }}</p>
+            <p class="xm-modal__text"><strong>MVP:</strong> {{ getAiEstimator.deliveryPhases.mvp }}</p>
+            <p class="xm-modal__text"><strong>Scale:</strong> {{ getAiEstimator.deliveryPhases.scale }}</p>
           </div>
         </div>
 

@@ -1,8 +1,9 @@
+const baseUrl = 'https://xmdigitals.com';
 const apiBaseUrl = 'https://api.xmdigitals.com';
 const imageCdnBaseUrl = 'https://xmdigitals.com/cdn-image';
 const serviceV1 = 'v1';
 
-export const environment = {
+export const Environment = {
   production: true,
   imageCdnBaseUrl,
   useImageTransform: true,
@@ -10,4 +11,6 @@ export const environment = {
   
   serviceV1,
   serviceContactUs: `${apiBaseUrl}/api/${serviceV1}/contact-us`,
+  serviceAiEstimator: `${apiBaseUrl}/api/${serviceV1}/ai-estimator`,
+  serviceSitemap: `${baseUrl}/sitemap.xml`,
 };

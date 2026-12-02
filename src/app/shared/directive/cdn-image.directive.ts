@@ -1,5 +1,5 @@
 import { Directive, Input, OnChanges, HostBinding } from '@angular/core';
-import { environment } from '../../../environments/environment';
+import { Environment } from '../../../environments/environment';
 
 @Directive({
   selector: 'img[appCdnImage]',
@@ -22,10 +22,10 @@ export class CdnImageDirective implements OnChanges {
       ? this.appCdnImage
       : `/${this.appCdnImage}`;
 
-    const baseUrl = environment.imageCdnBaseUrl;
+    const baseUrl = Environment.imageCdnBaseUrl;
 
     // Jika di lokal (useImageTransform = false), kembalikan '/insight/anti-rea.webp'
-    if (!environment.useImageTransform) {
+    if (!Environment.useImageTransform) {
       this.resolvedSrc = `${baseUrl}${cleanPath}`;
       return;
     }

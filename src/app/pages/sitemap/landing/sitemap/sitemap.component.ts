@@ -1,11 +1,13 @@
 import {
   Component,
+  DestroyRef,
   inject,
   OnInit,
   signal,
   ViewEncapsulation,
 } from '@angular/core';
 import { RouterLink } from '@angular/router';
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 
 import { SitemapGroup, SitemapItem } from '../../../../core/model/sitemap.model';
 import { GetSitemapUseCase } from '../../../../core/usecase/get-sitemap.usecase';
@@ -19,14 +21,15 @@ import { SeoService } from '../../../../shared/services/seo.service';
   encapsulation: ViewEncapsulation.None,
 })
 export class SitemapComponent implements OnInit {
-  private seo = inject(SeoService);
-  private getSitemapUseCase = inject(GetSitemapUseCase);
+  private readonly seo = inject(SeoService);
+  private readonly getSitemapUseCase = inject(GetSitemapUseCase);
+  private readonly destroyRef = inject(DestroyRef);
 
   sitemapGroups = signal<SitemapGroup[]>([]);
   totalLinks = signal(0);
   isLoading = signal(true);
 
-  readonly itemStep = 10;
+  readonly itemStep = 4;
   visibleCounts = signal<Record<string, number>>({});
 
   ngOnInit(): void {
@@ -106,13 +109,21 @@ export class SitemapComponent implements OnInit {
     });
   }
 
-  private async loadSitemap(): Promise<void> {
-    const response = await this.getSitemapUseCase.execute();
-    const groups = response.data;
-    const total = groups.reduce((acc, g) => acc + g.items.length, 0);
+  loadSitemap(): void {
+    this.isLoading.set(true);
 
-    this.sitemapGroups.set(groups);
-    this.totalLinks.set(total);
-    this.isLoading.set(false);
+    this.getSitemapUseCase.execute().pipe(takeUntilDestroyed(this.destroyRef)).subscribe({
+      next: (groups) => {
+        const total = groups.reduce((acc, g) => acc + g.items.length, 0);
+        this.sitemapGroups.set(groups);
+        this.totalLinks.set(total);
+        this.isLoading.set(false);
+      },
+      error: () => {
+        this.sitemapGroups.set([]);
+        this.totalLinks.set(0);
+        this.isLoading.set(false);
+      },
+    });
   }
 }

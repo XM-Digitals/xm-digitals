@@ -1,12 +1,15 @@
 import { Injectable } from '@angular/core';
 
-import { Mapper } from '../base/base.mapper';
-import { SitemapGroup, SitemapItem } from '../model/sitemap.model';
+import { MapperEmpty } from '../../../core/base/base.mapper';
+import { SitemapGroup, SitemapItem } from '../../../core/model/sitemap.model';
 
 @Injectable({
   providedIn: 'root',
 })
-export class SitemapMapper implements Mapper<string, SitemapGroup[]> {
+export class HttpSitemapRepositoryMapper extends MapperEmpty<
+  string,
+  SitemapGroup[]
+> {
   private readonly upperWords = [
     'xm',
     'ai',
@@ -23,7 +26,7 @@ export class SitemapMapper implements Mapper<string, SitemapGroup[]> {
     'basf',
   ];
 
-  mapFrom(xmlText: string): SitemapGroup[] {
+  mapData(xmlText: string): SitemapGroup[] {
     if (!xmlText || typeof DOMParser === 'undefined') {
       return this.getFallbackGroups();
     }
@@ -43,7 +46,8 @@ export class SitemapMapper implements Mapper<string, SitemapGroup[]> {
 
     for (const node of urlNodes) {
       const loc = node.getElementsByTagName('loc')[0]?.textContent?.trim();
-      const lastmod = node.getElementsByTagName('lastmod')[0]?.textContent?.trim();
+      const lastmod =
+        node.getElementsByTagName('lastmod')[0]?.textContent?.trim();
       if (!loc) continue;
 
       const pathname = this.extractPathname(loc);
@@ -59,7 +63,10 @@ export class SitemapMapper implements Mapper<string, SitemapGroup[]> {
         services.push(item);
       } else if (pathname.startsWith('/project/')) {
         projects.push(item);
-      } else if (pathname.startsWith('/insight/') || pathname.startsWith('/insights/')) {
+      } else if (
+        pathname.startsWith('/insight/') ||
+        pathname.startsWith('/insights/')
+      ) {
         insights.push(item);
       } else {
         mainPages.push(item);
@@ -70,10 +77,18 @@ export class SitemapMapper implements Mapper<string, SitemapGroup[]> {
     insights.sort((a, b) => (b.lastmod || '').localeCompare(a.lastmod || ''));
 
     const groups: SitemapGroup[] = [];
-    if (mainPages.length) groups.push({ category: 'Main Pages', items: mainPages });
-    if (services.length) groups.push({ category: 'Services', items: services });
-    if (projects.length) groups.push({ category: 'Projects', items: projects });
-    if (insights.length) groups.push({ category: 'Insights', items: insights });
+    if (mainPages.length) {
+      groups.push({ category: 'Main Pages', items: mainPages });
+    }
+    if (services.length) {
+      groups.push({ category: 'Services', items: services });
+    }
+    if (projects.length) {
+      groups.push({ category: 'Projects', items: projects });
+    }
+    if (insights.length) {
+      groups.push({ category: 'Insights', items: insights });
+    }
 
     return groups.length ? groups : this.getFallbackGroups();
   }
@@ -109,8 +124,6 @@ export class SitemapMapper implements Mapper<string, SitemapGroup[]> {
       rawPath = loc.startsWith('/') ? loc : `/${loc}`;
     }
 
-    // Normalisasi agar root tetap '/' dan sub-halaman tanpa trailing slash
-    // sehingga selaras dengan Angular Router & pengecekan '/sitemap'
     if (rawPath === '/') return '/';
     return rawPath.replace(/\/+$/, '') || '/';
   }
@@ -118,7 +131,8 @@ export class SitemapMapper implements Mapper<string, SitemapGroup[]> {
   private formatRouteLabel(pathname: string): string {
     if (pathname === '/') return 'Home';
 
-    const cleanSegment = pathname.replace(/\/+$/, '').split('/').pop() || pathname;
+    const cleanSegment =
+      pathname.replace(/\/+$/, '').split('/').pop() || pathname;
 
     return cleanSegment
       .split('-')
