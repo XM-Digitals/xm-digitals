@@ -2,7 +2,7 @@ import { Injectable } from '@angular/core';
 import { Observable } from 'rxjs';
 
 import { UseCase } from '../base/base.usecase';
-import { SitemapGroup } from '../model/sitemap.model';
+import { SitemapGroup } from '../domain/sitemap.domain';
 import { SitemapRepository } from '../repository/sitemap.repository';
 
 @Injectable({

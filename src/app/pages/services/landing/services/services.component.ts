@@ -3,8 +3,8 @@ import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 
 import { HeroComponent } from '../../components/hero/hero.component';
 import { SeoService } from '../../../../shared/services/seo.service';
-import { MOCK_SERVICE } from '../../../../core/mock/service.mock';
-import { Service } from '../../../../core/model/service.model';
+import { MOCK_SERVICE } from '../../../../data/mock/service.mock';
+import { Service } from '../../../../core/domain/service.domain';
 
 @Component({
   selector: 'app-services',
@@ -27,7 +27,7 @@ export class ServicesComponent implements OnInit {
       const slug = params.get('slug');
 
       this.service = MOCK_SERVICE.data.find(
-        service => service.slug === slug
+        (service: Service) => service.slug === slug
       );
 
       if (!this.service) {

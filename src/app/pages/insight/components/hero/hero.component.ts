@@ -2,7 +2,7 @@ import { Component, Input, ViewEncapsulation } from '@angular/core';
 import { DatePipe } from '@angular/common';
 
 import { CdnImageDirective } from '../../../../shared/directive/cdn-image.directive';
-import { Insight } from '../../../../core/model/insight.model';
+import { Insight } from '../../../../core/domain/insight.domain';
 
 @Component({
   selector: 'app-hero',

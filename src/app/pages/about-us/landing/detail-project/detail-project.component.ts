@@ -2,8 +2,8 @@ import { Component, OnInit, ViewEncapsulation } from '@angular/core';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 
 import { SeoService } from '../../../../shared/services/seo.service';
-import { MOCK_PROJECTS } from '../../../../core/mock/project.mock';
-import { DetailProject } from '../../../../core/model/project.model';
+import { MOCK_PROJECTS } from '../../../../data/mock/project.mock';
+import { DetailProject } from '../../../../core/domain/project.domain';
 import { HeroDetailComponent } from '../../components/hero-detail/hero-detail.component';
 
 @Component({
@@ -26,7 +26,7 @@ export class DetailProjectComponent implements OnInit {
     this.route.paramMap.subscribe((params) => {
       const slug = params.get('slug');
 
-      this.detailProject = MOCK_PROJECTS.data.find((item) => item.slug === slug);
+      this.detailProject = MOCK_PROJECTS.data.find((item: DetailProject) => item.slug === slug);
 
       if (!this.detailProject) {
         this.router.navigate(['/about-us']);

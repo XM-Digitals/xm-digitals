@@ -1,5 +1,5 @@
 import { Observable } from 'rxjs';
-import { GetAiEstimator } from '../model/ai-estimator.model';
+import { GetAiEstimator } from '../domain/ai-estimator.domain';
 
 export interface AiEstimatorPrompt {
   prompt: string;

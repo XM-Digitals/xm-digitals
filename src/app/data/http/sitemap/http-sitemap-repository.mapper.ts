@@ -1,7 +1,7 @@
 import { Injectable } from '@angular/core';
 
 import { MapperEmpty } from '../../../core/base/base.mapper';
-import { SitemapGroup, SitemapItem } from '../../../core/model/sitemap.model';
+import { SitemapGroup, SitemapItem } from '../../../core/domain/sitemap.domain';
 
 @Injectable({
   providedIn: 'root',

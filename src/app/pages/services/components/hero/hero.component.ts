@@ -1,7 +1,7 @@
 import { Component, inject, Input, ViewEncapsulation } from '@angular/core';
 import { Router } from '@angular/router';
 
-import { Service } from '../../../../core/model/service.model';
+import { Service } from '../../../../core/domain/service.domain';
 
 @Component({
   selector: 'app-hero',

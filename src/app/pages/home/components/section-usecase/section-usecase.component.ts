@@ -1,7 +1,7 @@
 import { Component, Input, ViewEncapsulation } from '@angular/core';
 import { RouterLink } from '@angular/router';
 
-import { GetInsight } from '../../../../core/model/insight.model';
+import { GetInsight } from '../../../../core/domain/insight.domain';
 
 @Component({
   selector: 'app-section-usecase',

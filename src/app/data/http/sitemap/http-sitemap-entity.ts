@@ -1,4 +1,4 @@
-import { SitemapGroup } from '../../../core/model/sitemap.model';
+import { SitemapGroup } from '../../../core/domain/sitemap.domain';
 
 export interface HttpSitemapEntity {
   status: {

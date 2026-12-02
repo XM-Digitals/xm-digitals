@@ -5,7 +5,7 @@ import { catchError, map } from 'rxjs/operators';
 
 import { Environment } from '../../../../environments/environment';
 import { AiEstimatorPrompt, AiEstimatorRepository } from '../../../core/repository/ai-estimator.repository';
-import { GetAiEstimator } from '../../../core/model/ai-estimator.model';
+import { GetAiEstimator } from '../../../core/domain/ai-estimator.domain';
 import { HttpAiEstimatorEntity } from './http-ai-estimator-entity';
 import { HttpAiEstimatorRepositoryMapper } from './http-ai-estimator-repository.mapper';
 

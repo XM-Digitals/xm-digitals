@@ -3,7 +3,7 @@ import { HttpClient, HttpHeaders } from '@angular/common/http';
 import { Observable, throwError } from 'rxjs';
 import { catchError, map } from 'rxjs/operators';
 import { SitemapRepository } from '../../../core/repository/sitemap.repository';
-import { SitemapGroup } from '../../../core/model/sitemap.model';
+import { SitemapGroup } from '../../../core/domain/sitemap.domain';
 import { HttpSitemapRepositoryMapper } from './http-sitemap-repository.mapper';
 
 @Injectable({

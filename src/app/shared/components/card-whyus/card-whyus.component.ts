@@ -1,6 +1,6 @@
 import { Component, Input, ViewEncapsulation } from '@angular/core';
 
-import { WhyUs } from '../../../core/model/why-us.model';
+import { WhyUs } from '../../../core/domain/why-us.domain';
 
 @Component({
   selector: 'app-card-whyus',

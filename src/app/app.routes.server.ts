@@ -1,7 +1,7 @@
 import { RenderMode, ServerRoute } from '@angular/ssr';
-import { MOCK_SERVICE, MOCK_DETAIL_SERVICE } from './core/mock/service.mock';
-import { LIST_MOCK_INSIGHT } from './core/mock/insight.mock';
-import { MOCK_PROJECTS } from './core/mock/project.mock';
+import { MOCK_SERVICE, MOCK_DETAIL_SERVICE } from './data/mock/service.mock';
+import { LIST_MOCK_INSIGHT } from './data/mock/insight.mock';
+import { MOCK_PROJECTS } from './data/mock/project.mock';
 
 export const serverRoutes: ServerRoute[] = [
   { path: '', renderMode: RenderMode.Prerender },

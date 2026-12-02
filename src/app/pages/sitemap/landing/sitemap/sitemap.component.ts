@@ -9,7 +9,7 @@ import {
 import { RouterLink } from '@angular/router';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 
-import { SitemapGroup, SitemapItem } from '../../../../core/model/sitemap.model';
+import { SitemapGroup, SitemapItem } from '../../../../core/domain/sitemap.domain';
 import { GetSitemapUseCase } from '../../../../core/usecase/get-sitemap.usecase';
 import { SeoService } from '../../../../shared/services/seo.service';
 

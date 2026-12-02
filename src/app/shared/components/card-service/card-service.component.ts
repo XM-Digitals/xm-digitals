@@ -1,7 +1,7 @@
 import { Component, Input, ViewEncapsulation } from '@angular/core';
 import { RouterLink } from '@angular/router';
 
-import { Service } from '../../../core/model/service.model';
+import { Service } from '../../../core/domain/service.domain';
 
 @Component({
   selector: 'app-card-service',

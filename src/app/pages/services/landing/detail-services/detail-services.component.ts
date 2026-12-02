@@ -3,8 +3,8 @@ import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 
 import { HeroDetailComponent } from '../../components/hero-detail/hero-detail.component';
 import { SeoService } from '../../../../shared/services/seo.service';
-import { MOCK_DETAIL_SERVICE } from '../../../../core/mock/service.mock';
-import { DetailService } from '../../../../core/model/service.model';
+import { MOCK_DETAIL_SERVICE } from '../../../../data/mock/service.mock';
+import { DetailService } from '../../../../core/domain/service.domain';
 
 @Component({
   selector: 'app-detail-services',
@@ -27,7 +27,7 @@ export class DetailServicesComponent implements OnInit {
       const detailSlug = params.get('detailSlug');
 
       this.detailService = MOCK_DETAIL_SERVICE.data.find(
-        detailService => detailService.detailSlug === detailSlug
+        (detailService: DetailService) => detailService.detailSlug === detailSlug
       );
 
       if (!this.detailService) {

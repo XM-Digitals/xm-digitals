@@ -1,4 +1,4 @@
-import { GetService, GetDetailService } from "../model/service.model"
+import { GetService, GetDetailService } from "../../core/domain/service.domain"
 
 export const MOCK_SERVICE: GetService = {
   status: {

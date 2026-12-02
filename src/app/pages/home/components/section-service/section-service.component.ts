@@ -1,7 +1,7 @@
 import { Component, Input, ViewEncapsulation } from '@angular/core';
 
 import { CardServiceComponent } from '../../../../shared/components/card-service/card-service.component';
-import { GetService } from '../../../../core/model/service.model';
+import { GetService } from '../../../../core/domain/service.domain';
 
 @Component({
   selector: 'app-section-service',

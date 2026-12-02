@@ -4,7 +4,7 @@ import { of, throwError } from 'rxjs';
 import { SitemapComponent } from './sitemap.component';
 import { GetSitemapUseCase } from '../../../../core/usecase/get-sitemap.usecase';
 import { SeoService } from '../../../../shared/services/seo.service';
-import { SitemapGroup } from '../../../../core/model/sitemap.model';
+import { SitemapGroup } from '../../../../core/domain/sitemap.domain';
 
 describe('SitemapComponent (TDD)', () => {
   let component: SitemapComponent;

@@ -4,8 +4,8 @@ import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { HeroComponent } from '../../components/hero/hero.component';
 import { ShareButtonsComponent } from '../../../../shared/components/share-buttons/share-buttons.component';
 import { SeoService } from '../../../../shared/services/seo.service';
-import { MOCK_INSIGHT } from '../../../../core/mock/insight.mock';
-import { Insight } from '../../../../core/model/insight.model';
+import { MOCK_INSIGHT } from '../../../../data/mock/insight.mock';
+import { Insight } from '../../../../core/domain/insight.domain';
 
 @Component({
   selector: 'app-detail-insight',
@@ -28,7 +28,7 @@ export class DetailInsightComponent implements OnInit {
       const slug = params.get('slug');
 
       this.insight = MOCK_INSIGHT.data.find(
-        insight => insight.slug === slug
+        (insight: Insight) => insight.slug === slug
       );
 
       if (!this.insight) {

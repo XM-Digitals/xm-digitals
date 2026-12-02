@@ -1,7 +1,7 @@
 import { Component, Input, ViewEncapsulation } from '@angular/core';
 
 import { CdnImageDirective } from '../../../../shared/directive/cdn-image.directive';
-import { DetailProject } from '../../../../core/model/project.model';
+import { DetailProject } from '../../../../core/domain/project.domain';
 
 @Component({
   selector: 'app-hero-detail',

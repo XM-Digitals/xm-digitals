@@ -2,7 +2,7 @@ import { Injectable } from '@angular/core';
 import { Observable } from 'rxjs';
 
 import { UseCaseParam } from '../base/base.usecase';
-import { GetAiEstimator } from '../model/ai-estimator.model';
+import { GetAiEstimator } from '../domain/ai-estimator.domain';
 import { AiEstimatorPrompt, AiEstimatorRepository } from '../repository/ai-estimator.repository';
 
 @Injectable({

@@ -1,4 +1,4 @@
-import { GetWhyUs } from "../model/why-us.model"
+import { GetWhyUs } from '../../core/domain/why-us.domain';
 
 export const MOCK_WHYUS: GetWhyUs = {
   status: {

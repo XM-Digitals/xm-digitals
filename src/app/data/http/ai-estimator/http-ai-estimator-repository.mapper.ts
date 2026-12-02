@@ -1,4 +1,4 @@
-import { GetAiEstimator } from '../../../core/model/ai-estimator.model';
+import { GetAiEstimator } from '../../../core/domain/ai-estimator.domain';
 import { MapperEmpty } from '../../../core/base/base.mapper';
 import { HttpAiEstimatorEntity } from './http-ai-estimator-entity';
 

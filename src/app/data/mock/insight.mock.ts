@@ -1,4 +1,4 @@
-import { GetListInsight, GetInsight } from "../model/insight.model";
+import { GetListInsight, GetInsight } from "../../core/domain/insight.domain";
 
 export const LIST_MOCK_INSIGHT: GetListInsight = {
   status: {

@@ -7,12 +7,12 @@ import { SectionWhyusComponent } from '../../components/section-whyus/section-wh
 import { SectionAiEstimatorComponent } from '../../../../shared/components/section-ai-estimator/section-ai-estimator.component';
 import { PopupAiEstimatorComponent } from '../../../../shared/components/popup-ai-estimator/popup-ai-estimator.component';
 import { SeoService } from '../../../../shared/services/seo.service';
-import { GetService } from '../../../../core/model/service.model';
-import { GetInsight } from '../../../../core/model/insight.model';
-import { GetWhyUs } from '../../../../core/model/why-us.model';
-import { MOCK_SERVICE } from '../../../../core/mock/service.mock';
-import { MOCK_INSIGHT } from '../../../../core/mock/insight.mock';
-import { MOCK_WHYUS } from '../../../../core/mock/why-us.mock';
+import { GetService } from '../../../../core/domain/service.domain';
+import { GetInsight } from '../../../../core/domain/insight.domain';
+import { GetWhyUs } from '../../../../core/domain/why-us.domain';
+import { MOCK_SERVICE } from '../../../../data/mock/service.mock';
+import { MOCK_INSIGHT } from '../../../../data/mock/insight.mock';
+import { MOCK_WHYUS } from '../../../../data/mock/why-us.mock';
 
 @Component({
   selector: 'app-home',

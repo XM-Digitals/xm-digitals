@@ -1,4 +1,4 @@
-import { AiEstimator } from '../../../core/model/ai-estimator.model';
+import { AiEstimator } from '../../../core/domain/ai-estimator.domain';
 
 export interface HttpAiEstimatorEntity {
   status: {

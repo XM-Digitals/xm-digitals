@@ -4,8 +4,8 @@ import { RouterLink } from '@angular/router';
 
 import { CdnImageDirective } from '../../../../shared/directive/cdn-image.directive';
 import { SeoService } from '../../../../shared/services/seo.service';
-import { LIST_MOCK_INSIGHT } from '../../../../core/mock/insight.mock';
-import { ListInsight } from '../../../../core/model/insight.model';
+import { LIST_MOCK_INSIGHT } from '../../../../data/mock/insight.mock';
+import { ListInsight } from '../../../../core/domain/insight.domain';
 
 @Component({
   selector: 'app-insight',

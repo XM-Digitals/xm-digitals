@@ -1,4 +1,4 @@
-import { GetProjects } from '../model/project.model';
+import { GetProjects } from '../../core/domain/project.domain';
 
 export const MOCK_PROJECTS: GetProjects = {
   status: {
