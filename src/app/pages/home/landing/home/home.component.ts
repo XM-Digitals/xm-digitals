@@ -92,12 +92,6 @@ export class HomeComponent implements OnInit {
   }
 
   openEstimator(): void {
-    if (this.aiPopup) {
-      this.aiPopup.open();
-      return;
-    }
-    setTimeout(() => {
-      this.aiPopup?.open();
-    }, 0);
+    this.aiPopup?.open();
   }
 }

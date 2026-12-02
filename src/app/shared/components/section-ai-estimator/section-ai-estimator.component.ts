@@ -30,9 +30,14 @@ export class SectionAiEstimatorComponent implements OnDestroy {
 
   @Output() launchEstimator = new EventEmitter<void>();
 
+  private readonly mobileBreakpoint = 768;
+
   private isBrowser: boolean;
   private isDestroyed = false;
+  private isInViewport = true;
   private animationId?: number;
+  private resizeTimer?: ReturnType<typeof setTimeout>;
+  private intersectionObserver?: IntersectionObserver;
 
   private ctx?: CanvasRenderingContext2D | null;
   private width = 0;
@@ -53,14 +58,72 @@ export class SectionAiEstimatorComponent implements OnDestroy {
 
     afterNextRender(() => {
       if (!this.isBrowser || this.isDestroyed) return;
+      this.setupVisibilityObserver();
+
       setTimeout(() => {
         if (this.isDestroyed) return;
-        this.initCanvas();
-        this.ngZone.runOutsideAngular(() => {
-          this.draw();
-        });
+        this.syncCanvasState();
       }, 0);
     });
+  }
+
+  private isMobileViewport(): boolean {
+    return !this.isBrowser || window.innerWidth <= this.mobileBreakpoint;
+  }
+
+  private setupVisibilityObserver(): void {
+    if (typeof IntersectionObserver === 'undefined') return;
+    const target = this.stageRef?.nativeElement;
+    if (!target) return;
+
+    this.intersectionObserver = new IntersectionObserver(
+      (entries) => {
+        this.isInViewport = entries.some((entry) => entry.isIntersecting);
+        if (this.isInViewport) {
+          this.syncCanvasState();
+        } else {
+          this.stopLoop();
+        }
+      },
+      { threshold: 0.01 }
+    );
+    this.intersectionObserver.observe(target);
+  }
+
+  private syncCanvasState(): void {
+    if (!this.isBrowser || this.isDestroyed) return;
+
+    // Mobile: matikan loop & bersihkan canvas agar scroll mulus
+    if (this.isMobileViewport()) {
+      this.stopLoop();
+      this.clearCanvas();
+      return;
+    }
+
+    if (!this.ctx) {
+      this.initCanvas();
+    } else {
+      this.updateSize();
+    }
+
+    if (this.ctx && this.isInViewport && !this.animationId) {
+      this.ngZone.runOutsideAngular(() => {
+        this.draw();
+      });
+    }
+  }
+
+  private stopLoop(): void {
+    if (this.animationId !== undefined) {
+      cancelAnimationFrame(this.animationId);
+      this.animationId = undefined;
+    }
+  }
+
+  private clearCanvas(): void {
+    if (!this.ctx || !this.canvasRef?.nativeElement) return;
+    const canvas = this.canvasRef.nativeElement;
+    this.ctx.clearRect(0, 0, canvas.width, canvas.height);
   }
 
   private initCanvas(): void {
@@ -91,7 +154,7 @@ export class SectionAiEstimatorComponent implements OnDestroy {
   }
 
   onPointerMove(event: PointerEvent): void {
-    if (!this.isBrowser) return;
+    if (!this.isBrowser || this.isMobileViewport()) return;
     const rect = this.stageRef?.nativeElement?.getBoundingClientRect();
     if (rect && rect.width > 0 && rect.height > 0) {
       this.targetPointerX = (event.clientX - rect.left) / rect.width;
@@ -107,16 +170,25 @@ export class SectionAiEstimatorComponent implements OnDestroy {
   @HostListener('window:resize')
   @HostListener('window:orientationchange')
   onResize(): void {
-    if (!this.isBrowser || !this.ctx) return;
-    this.updateSize();
-    setTimeout(() => this.updateSize(), 150);
+    if (!this.isBrowser || this.isDestroyed) return;
+    this.syncCanvasState();
+
+    if (this.resizeTimer) clearTimeout(this.resizeTimer);
+    this.resizeTimer = setTimeout(() => {
+      if (!this.isDestroyed) {
+        this.syncCanvasState();
+      }
+    }, 150);
   }
 
   private draw = (): void => {
-    if (this.isDestroyed || !this.ctx) return;
+    if (this.isDestroyed || !this.ctx || this.isMobileViewport() || !this.isInViewport) {
+      this.animationId = undefined;
+      return;
+    }
+
     this.animationId = requestAnimationFrame(this.draw);
 
-    // Pastikan ukuran selalu valid jika layout bergeser setelah font/CSS load
     const canvas = this.canvasRef?.nativeElement;
     const currentW = canvas?.parentElement?.clientWidth || 0;
     const currentH = canvas?.parentElement?.clientHeight || 0;
@@ -218,9 +290,9 @@ export class SectionAiEstimatorComponent implements OnDestroy {
 
   ngOnDestroy(): void {
     this.isDestroyed = true;
+    if (this.resizeTimer) clearTimeout(this.resizeTimer);
+    this.intersectionObserver?.disconnect();
     if (!this.isBrowser) return;
-    if (this.animationId) {
-      cancelAnimationFrame(this.animationId);
-    }
+    this.stopLoop();
   }
 }
