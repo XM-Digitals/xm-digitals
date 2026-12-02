@@ -1,10 +1,12 @@
 import { writeFileSync, mkdirSync } from 'node:fs';
 import { resolve, dirname } from 'node:path';
-import { MOCK_SERVICE, MOCK_DETAIL_SERVICE } from '../src/app/core/mock/service.mock';
-import { LIST_MOCK_INSIGHT } from '../src/app/core/mock/insight.mock';
-import { MOCK_PROJECTS } from '../src/app/core/mock/project.mock';
+import { Environment } from '../src/environments/environment';
+import { MOCK_SERVICE, MOCK_DETAIL_SERVICE } from '../src/app/data/mock/service.mock';
+import { MOCK_PROJECTS } from '../src/app/data/mock/project.mock';
+import { GetListInsight, ListInsight } from '../src/app/core/domain/insight.domain';
 
-const BASE_URL = 'https://xmdigitals.com';
+const BASE_URL = Environment.serviceSitemap.replace(/\/sitemap\.xml$/i, '');
+const INSIGHT_API_URL = Environment.serviceInsight;
 const TODAY = new Date().toISOString().split('T')[0];
 
 interface SitemapEntry {
@@ -27,55 +29,77 @@ function formatLoc(baseUrl: string, path: string): string {
   return `${cleanBase}${normalizedPath.replace(/\/+$/, '')}/`;
 }
 
-const staticPages: SitemapEntry[] = [
-  { loc: '/', lastmod: TODAY, changefreq: 'weekly', priority: '1.0' },
-  { loc: '/about-us', lastmod: TODAY, changefreq: 'monthly', priority: '0.6' },
-  { loc: '/contact-us', lastmod: TODAY, changefreq: 'monthly', priority: '0.6' },
-  { loc: '/sitemap', lastmod: TODAY, changefreq: 'monthly', priority: '0.5' },
-  { loc: '/insight', lastmod: TODAY, changefreq: 'weekly', priority: '0.8' },
-];
+async function fetchInsightList(): Promise<ListInsight[]> {
+  const response = await fetch(INSIGHT_API_URL, {
+    headers: {
+      Accept: 'application/json',
+    },
+  });
 
-// 1. Service Clusters (/services/:slug)
-const serviceClusterPages: SitemapEntry[] = MOCK_SERVICE.data.map((service) => ({
-  loc: `/services/${service.slug}`,
-  lastmod: TODAY,
-  changefreq: 'weekly',
-  priority: '0.8',
-}));
+  if (!response.ok) {
+    throw new Error(`Failed to fetch insights from ${INSIGHT_API_URL}: HTTP ${response.status}`);
+  }
 
-// 2. Sub-Services (/services/:slug/:detailSlug)
-const detailServicePages: SitemapEntry[] = MOCK_DETAIL_SERVICE.data.map((detail) => ({
-  loc: `/services/${detail.slug}/${detail.detailSlug}`,
-  lastmod: TODAY,
-  changefreq: 'monthly',
-  priority: '0.9',
-}));
+  const payload = (await response.json()) as GetListInsight;
 
-// 3. Insight Articles (/insight/:slug) -> Menggunakan tanggal asli artikel sebagai lastmod
-const insightPages: SitemapEntry[] = LIST_MOCK_INSIGHT.data.map((article) => ({
-  loc: `/insight/${article.slug}`,
-  lastmod: article.date || TODAY,
-  changefreq: 'monthly',
-  priority: '0.8',
-}));
+  if (!payload || payload.status?.code !== 0 || !Array.isArray(payload.data)) {
+    throw new Error(`Invalid insight API payload: ${payload?.status?.message || 'UNKNOWN_ERROR'}`);
+  }
 
-// 4. Projects (/project/:slug)
-const projectPages: SitemapEntry[] = MOCK_PROJECTS.data.map((project) => ({
-  loc: `/project/${project.slug}`,
-  lastmod: TODAY,
-  changefreq: 'monthly',
-  priority: '0.7',
-}));
+  return payload.data;
+}
 
-const allEntries: SitemapEntry[] = [
-  ...staticPages,
-  ...serviceClusterPages,
-  ...detailServicePages,
-  ...insightPages,
-  ...projectPages,
-];
+async function generateSitemap(): Promise<void> {
+  const staticPages: SitemapEntry[] = [
+    { loc: '/', lastmod: TODAY, changefreq: 'weekly', priority: '1.0' },
+    { loc: '/about-us', lastmod: TODAY, changefreq: 'monthly', priority: '0.6' },
+    { loc: '/contact-us', lastmod: TODAY, changefreq: 'monthly', priority: '0.6' },
+    { loc: '/sitemap', lastmod: TODAY, changefreq: 'monthly', priority: '0.5' },
+    { loc: '/insight', lastmod: TODAY, changefreq: 'weekly', priority: '0.8' },
+  ];
 
-const xml = `<?xml version="1.0" encoding="UTF-8"?>
+  // 1. Service Clusters (/services/:slug)
+  const serviceClusterPages: SitemapEntry[] = MOCK_SERVICE.data.map((service) => ({
+    loc: `/services/${service.slug}`,
+    lastmod: TODAY,
+    changefreq: 'weekly',
+    priority: '0.8',
+  }));
+
+  // 2. Sub-Services (/services/:slug/:detailSlug)
+  const detailServicePages: SitemapEntry[] = MOCK_DETAIL_SERVICE.data.map((detail) => ({
+    loc: `/services/${detail.slug}/${detail.detailSlug}`,
+    lastmod: TODAY,
+    changefreq: 'monthly',
+    priority: '0.9',
+  }));
+
+  // 3. Insight Articles (/insight/:slug) -> Fetch dari Environment.serviceInsight
+  const insights = await fetchInsightList();
+  const insightPages: SitemapEntry[] = insights.map((article) => ({
+    loc: `/insight/${article.slug}`,
+    lastmod: article.date || TODAY,
+    changefreq: 'monthly',
+    priority: '0.8',
+  }));
+
+  // 4. Projects (/project/:slug)
+  const projectPages: SitemapEntry[] = MOCK_PROJECTS.data.map((project) => ({
+    loc: `/project/${project.slug}`,
+    lastmod: TODAY,
+    changefreq: 'monthly',
+    priority: '0.7',
+  }));
+
+  const allEntries: SitemapEntry[] = [
+    ...staticPages,
+    ...serviceClusterPages,
+    ...detailServicePages,
+    ...insightPages,
+    ...projectPages,
+  ];
+
+  const xml = `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 ${allEntries
   .map(
@@ -89,9 +113,15 @@ ${allEntries
 </urlset>
 `;
 
-// Tulis ke public/sitemap.xml (otomatis ikut ter-copy saat ng build)
-const outputPath = resolve(process.cwd(), 'public/sitemap.xml');
-mkdirSync(dirname(outputPath), { recursive: true });
-writeFileSync(outputPath, xml, 'utf-8');
+  // Tulis ke public/sitemap.xml (otomatis ikut ter-copy saat ng build)
+  const outputPath = resolve(process.cwd(), 'public/sitemap.xml');
+  mkdirSync(dirname(outputPath), { recursive: true });
+  writeFileSync(outputPath, xml, 'utf-8');
 
-console.log(`✅ Sitemap generated with ${allEntries.length} URLs at ${outputPath}`);
+  console.log(`✅ Sitemap generated with ${allEntries.length} URLs (${insightPages.length} insights) at ${outputPath}`);
+}
+
+generateSitemap().catch((err) => {
+  console.error('❌ Failed to generate sitemap:', err);
+  process.exit(1);
+});
