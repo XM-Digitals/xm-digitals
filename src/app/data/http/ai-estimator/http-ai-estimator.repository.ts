@@ -5,7 +5,7 @@ import { catchError, map } from 'rxjs/operators';
 
 import { Environment } from '../../../../environments/environment';
 import { AiEstimatorPrompt, AiEstimatorRepository } from '../../../core/repository/ai-estimator.repository';
-import { GetAiEstimator } from '../../../core/domain/ai-estimator.domain';
+import { PostAiEstimator } from '../../../core/domain/ai-estimator.domain';
 import { HttpAiEstimatorEntity } from './http-ai-estimator-entity';
 import { HttpAiEstimatorRepositoryMapper } from './http-ai-estimator-repository.mapper';
 
@@ -20,7 +20,7 @@ export class HttpAiEstimatorRepository extends AiEstimatorRepository {
     super();
   }
 
-  getAiEstimator(prompt: AiEstimatorPrompt): Observable<GetAiEstimator> {
+  postAiEstimator(prompt: AiEstimatorPrompt): Observable<PostAiEstimator> {
     return this.http.post<HttpAiEstimatorEntity>(this.apiUrl, prompt).pipe(map((res) => {
       if (!res || res.status?.code !== 200 || !res.data) {
         throw new Error(res?.status?.message || 'Failed to generate estimation.');

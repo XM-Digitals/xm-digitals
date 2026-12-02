@@ -15,8 +15,8 @@ import { FormsModule } from '@angular/forms';
 import { RouterModule } from '@angular/router';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 
-import { GetAiEstimator } from '../../../core/domain/ai-estimator.domain';
-import { GetAiEstimatorUsecase } from '../../../core/usecase/get-ai-estimator.usecase';
+import { PostAiEstimator } from '../../../core/domain/ai-estimator.domain';
+import { PostAiEstimatorUsecase } from '../../../core/usecase/post-ai-estimator.usecase';
 
 @Component({
   selector: 'app-popup-ai-estimator',
@@ -31,14 +31,14 @@ export class PopupAiEstimatorComponent implements OnDestroy {
   @ViewChild('ideaInput')
   ideaInputRef?: ElementRef<HTMLInputElement>;
 
-  private readonly getAiEstimator = inject(GetAiEstimatorUsecase);
+  private readonly postAiEstimator = inject(PostAiEstimatorUsecase);
   private readonly destroyRef = inject(DestroyRef);
   private isBrowser: boolean;
 
   promptInput = signal('');
   isLoading = signal(false);
   errorMsg = signal<string | null>(null);
-  result = signal<GetAiEstimator | null>(null);
+  result = signal<PostAiEstimator | null>(null);
 
   readonly presets = [
     {
@@ -128,7 +128,7 @@ export class PopupAiEstimatorComponent implements OnDestroy {
 
     this.isLoading.set(true);
 
-    this.getAiEstimator.execute({ prompt: text }).pipe(takeUntilDestroyed(this.destroyRef)).subscribe({
+    this.postAiEstimator.execute({ prompt: text }).pipe(takeUntilDestroyed(this.destroyRef)).subscribe({
       next: (res) => {
         this.result.set(res);
         this.isLoading.set(false);

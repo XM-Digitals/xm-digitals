@@ -4,7 +4,7 @@ const imageCdnBaseUrl = 'https://xmdigitals.com/cdn-image';
 const serviceV1 = 'v1';
 
 export const Environment = {
-  production: false,
+  production: true,
   imageCdnBaseUrl,
   useImageTransform: true,
   apiBaseUrl,

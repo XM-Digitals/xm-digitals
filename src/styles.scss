@@ -16675,3 +16675,36 @@ blockquote {
   font-display: swap;
   src: url('/assets/fonts/fa-solid-900.woff2') format('woff2');
 }
+
+@keyframes pageFadeOut {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+  }
+}
+
+@keyframes pageFadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+::view-transition-old(root) {
+  animation: 150ms ease-out both pageFadeOut;
+}
+
+::view-transition-new(root) {
+  animation: 220ms ease-in both pageFadeIn;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-old(root),
+  ::view-transition-new(root) {
+    animation: none !important;
+  }
+}

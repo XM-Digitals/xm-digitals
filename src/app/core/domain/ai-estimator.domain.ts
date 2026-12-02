@@ -1,4 +1,4 @@
-export interface GetAiEstimator {
+export interface PostAiEstimator {
   status: {
     code: number;
     message: string;
