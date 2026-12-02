@@ -1,0 +1,1 @@
+var e="https://xmdigitals.com",s="https://api.xmdigitals.com",t="https://xmdigitals.com/cdn-image";var i={production:!1,imageCdnBaseUrl:t,useImageTransform:!0,apiBaseUrl:s,serviceV1:"v1",serviceContactUs:`${s}/api/v1/contact-us`,serviceAiEstimator:`${s}/api/v1/ai-estimator`,serviceSitemap:`${e}/sitemap.xml`};export{i as a};
