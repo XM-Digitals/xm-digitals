@@ -1,6 +1,6 @@
 .popup-ai-estimator {
   width: min(900px, 92vw);
-  min-height: 250px;
+  // min-height: 250px;
   max-height: 88dvh;
   margin: auto;
   padding: 0;
@@ -20,8 +20,13 @@
   }
 
   .xm-modal__box {
-    height: 100%;
+    // height: 100%;
+    // padding: clamp(20px, 3vw, 30px);
+    max-height: 88dvh;
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
     padding: clamp(20px, 3vw, 30px);
+    box-sizing: border-box;
   }
 
   .xm-modal__header {
