@@ -1,4 +1,4 @@
-import { AfterViewInit, Component, DestroyRef, HostListener, OnDestroy, ViewEncapsulation, Inject, PLATFORM_ID, inject, ChangeDetectionStrategy } from '@angular/core';
+import { AfterViewInit, Component, DestroyRef, NgZone, OnDestroy, ViewEncapsulation, Inject, PLATFORM_ID, inject, ChangeDetectionStrategy } from '@angular/core';
 import { isPlatformBrowser } from '@angular/common'; // Wajib untuk cek lingkungan
 import { RouterLink, Router, NavigationEnd, RouterOutlet } from "@angular/router";
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
@@ -22,9 +22,12 @@ export class MainComponent implements AfterViewInit, OnDestroy {
   private readonly destroyRef = inject(DestroyRef);
   private pluginInitTimer?: ReturnType<typeof setTimeout>;
   private navigationTimer?: ReturnType<typeof setTimeout>;
+  private scrollRafId?: number;
+  private unbindScrollListener?: () => void;
 
   constructor(
     private router: Router,
+    private ngZone: NgZone,
     @Inject(PLATFORM_ID) platformId: Object
   ) {
     this.isBrowser = isPlatformBrowser(platformId);
@@ -32,6 +35,7 @@ export class MainComponent implements AfterViewInit, OnDestroy {
 
   ngAfterViewInit(): void {
     if (this.isBrowser) {
+      this.bindScrollListener();
       this.initBrowserPlugins();
       
       this.router.events.pipe(
@@ -48,8 +52,37 @@ export class MainComponent implements AfterViewInit, OnDestroy {
   }
 
   ngOnDestroy(): void {
+    this.unbindScrollListener?.();
+    if (this.scrollRafId !== undefined) cancelAnimationFrame(this.scrollRafId);
     if (this.pluginInitTimer) clearTimeout(this.pluginInitTimer);
     if (this.navigationTimer) clearTimeout(this.navigationTimer);
+  }
+
+  private bindScrollListener(): void {
+    this.ngZone.runOutsideAngular(() => {
+      const onScroll = () => {
+        if (this.scrollRafId !== undefined) return;
+        this.scrollRafId = requestAnimationFrame(() => {
+          this.scrollRafId = undefined;
+          this.updateStickyHeader();
+        });
+      };
+
+      window.addEventListener('scroll', onScroll, { passive: true });
+      this.unbindScrollListener = () => window.removeEventListener('scroll', onScroll);
+    });
+  }
+
+  private updateStickyHeader(): void {
+    const offset = window.scrollY || document.documentElement.scrollTop || 0;
+    const header = document.querySelector('.sticky-wrapper');
+    if (!header) return;
+
+    if (offset > 500) {
+      header.classList.add('header-sticky');
+    } else {
+      header.classList.remove('header-sticky');
+    }
   }
 
   private initBrowserPlugins(): void {
@@ -90,18 +123,4 @@ export class MainComponent implements AfterViewInit, OnDestroy {
     }
   }
 
-  @HostListener('window:scroll', [])
-  onWindowScroll() {
-    if (!this.isBrowser) return;
-
-    const offset = window.scrollY || document.documentElement.scrollTop || 0;
-    const header = document.querySelector('.sticky-wrapper');
-    if (header) {
-      if (offset > 500) {
-        header.classList.add('header-sticky');
-      } else {
-        header.classList.remove('header-sticky');
-      }
-    }
-  }
 }

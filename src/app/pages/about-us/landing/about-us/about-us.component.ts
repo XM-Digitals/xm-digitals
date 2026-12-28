@@ -1,4 +1,4 @@
-import { afterNextRender, ChangeDetectorRef, Component, HostListener, Inject, OnDestroy, OnInit, PLATFORM_ID, ViewEncapsulation, ChangeDetectionStrategy } from '@angular/core';
+import { afterNextRender, ChangeDetectorRef, Component, Inject, NgZone, OnDestroy, OnInit, PLATFORM_ID, ViewEncapsulation, ChangeDetectionStrategy } from '@angular/core';
 import { isPlatformBrowser } from '@angular/common';
 import { RouterLink } from '@angular/router';
 
@@ -40,6 +40,10 @@ export class AboutUsComponent implements OnInit, OnDestroy {
   // Carousel state
   currentIndex = 0;
   slidesPerView = 3;
+  dots: number[] = Array.from(
+    { length: Math.max(0, MOCK_PROJECTS.data.length - this.slidesPerView) + 1 },
+    (_, i) => i
+  );
   isHovered = false;
   isDragging = false;
   dragOffsetPx = 0;
@@ -47,16 +51,19 @@ export class AboutUsComponent implements OnInit, OnDestroy {
   private readonly isBrowser: boolean;
   private autoSlideTimer: ReturnType<typeof setInterval> | null = null;
   private pointerStartX = 0;
+  private unbindResizeListener?: () => void;
 
   constructor(
     private seo: SeoService,
     @Inject(PLATFORM_ID) platformId: object,
-    private cdr: ChangeDetectorRef
+    private cdr: ChangeDetectorRef,
+    private ngZone: NgZone
   ) {
     this.isBrowser = isPlatformBrowser(platformId);
 
     // Jalankan setelah hydration selesai agar DOM client cocok dengan hasil prerender
     afterNextRender(() => {
+      this.bindResizeListener();
       this.updateSlidesPerView();
       this.startAutoSlide();
     });
@@ -114,21 +121,20 @@ export class AboutUsComponent implements OnInit, OnDestroy {
   }
 
   ngOnDestroy(): void {
+    this.unbindResizeListener?.();
     this.stopAutoSlide();
   }
 
-  @HostListener('window:resize')
-  onResize(): void {
-    if (!this.isBrowser) return;
-    this.updateSlidesPerView();
+  private bindResizeListener(): void {
+    this.ngZone.runOutsideAngular(() => {
+      const onResize = () => this.updateSlidesPerView();
+      window.addEventListener('resize', onResize, { passive: true });
+      this.unbindResizeListener = () => window.removeEventListener('resize', onResize);
+    });
   }
 
   get maxIndex(): number {
     return Math.max(0, this.detailProjects.length - this.slidesPerView);
-  }
-
-  get dots(): number[] {
-    return Array.from({ length: this.maxIndex + 1 }, (_, i) => i);
   }
 
   get trackTransform(): string {
@@ -199,6 +205,8 @@ export class AboutUsComponent implements OnInit, OnDestroy {
   }
 
   private updateSlidesPerView(): void {
+    const previousSlidesPerView = this.slidesPerView;
+    const previousIndex = this.currentIndex;
     const width = window.innerWidth;
     if (width >= 992) {
       this.slidesPerView = 3;
@@ -210,7 +218,15 @@ export class AboutUsComponent implements OnInit, OnDestroy {
     if (this.currentIndex > this.maxIndex) {
       this.currentIndex = this.maxIndex;
     }
-    this.cdr.markForCheck();
+    if (this.slidesPerView !== previousSlidesPerView) {
+      this.dots = Array.from({ length: this.maxIndex + 1 }, (_, i) => i);
+    }
+    if (
+      this.slidesPerView !== previousSlidesPerView ||
+      this.currentIndex !== previousIndex
+    ) {
+      this.cdr.markForCheck();
+    }
   }
 
   private startAutoSlide(): void {

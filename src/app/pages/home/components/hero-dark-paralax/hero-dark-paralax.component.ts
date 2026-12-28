@@ -2,7 +2,6 @@ import {
   afterNextRender,
   Component,
   ElementRef,
-  HostListener,
   Inject,
   NgZone,
   OnDestroy,
@@ -13,8 +12,7 @@ import {
 } from '@angular/core';
 import { RouterModule } from '@angular/router';
 import { isPlatformBrowser } from '@angular/common';
-import * as THREE from 'three';
-import { HERO_BASE64_COLOR, HERO_BASE64_DEPTH } from '../../../../data/mock/hero-paralax-home.mock';
+import type * as THREE from 'three';
 
 @Component({
   selector: 'app-hero-dark-paralax',
@@ -34,17 +32,18 @@ export class HeroDarkParalaxComponent implements OnDestroy {
   private loadedCount = 0;
   private resizeObserver?: ResizeObserver;
   private resizeTimer?: ReturnType<typeof setTimeout>;
+  private unbindWindowListeners?: () => void;
 
   private scene?: THREE.Scene;
   private camera?: THREE.OrthographicCamera;
   private renderer?: THREE.WebGLRenderer;
   private mesh?: THREE.Mesh;
   private material?: THREE.ShaderMaterial;
-  private clock = new THREE.Clock();
   private animationId?: number;
+  private startTime = 0;
 
-  private currentPointer = new THREE.Vector2(0.5, 0.5);
-  private targetPointer = new THREE.Vector2(0.5, 0.5);
+  private currentPointer!: THREE.Vector2;
+  private targetPointer!: THREE.Vector2;
 
   private hasUserInteracted = false;
 
@@ -56,34 +55,43 @@ export class HeroDarkParalaxComponent implements OnDestroy {
 
     afterNextRender(() => {
       if (!this.isBrowser || this.isDestroyed) return;
+      this.bindWindowListeners();
       setTimeout(() => {
         if (this.isDestroyed) return;
-        this.initThree();
-        this.ngZone.runOutsideAngular(() => {
-          this.animate();
-        });
+        this.initThree()
+          .then(() => {
+            if (this.isDestroyed) return;
+            this.ngZone.runOutsideAngular(() => {
+              this.animate();
+            });
+          })
+          .catch((error) => {
+            console.error('Failed to initialize hero parallax:', error);
+          });
       }, 0);
     });
   }
 
-  // ngOnDestroy(): void {
-  //   this.isDestroyed = true;
-  //   if (!this.isBrowser) return;
+  private bindWindowListeners(): void {
+    this.ngZone.runOutsideAngular(() => {
+      const onPointerMove = (event: PointerEvent) => this.onPointerMove(event);
+      const onResize = () => this.onResize();
 
-  //   this.resizeObserver?.disconnect();
-  //   if (this.animationId) {
-  //     cancelAnimationFrame(this.animationId);
-  //   }
+      window.addEventListener('pointermove', onPointerMove, { passive: true });
+      window.addEventListener('resize', onResize, { passive: true });
+      window.addEventListener('orientationchange', onResize, { passive: true });
 
-  //   this.mesh?.geometry.dispose();
-  //   this.material?.uniforms['uColor']?.value?.dispose();
-  //   this.material?.uniforms['uDepth']?.value?.dispose();
-  //   this.material?.dispose();
-  //   this.renderer?.dispose();
-  // }
+      this.unbindWindowListeners = () => {
+        window.removeEventListener('pointermove', onPointerMove);
+        window.removeEventListener('resize', onResize);
+        window.removeEventListener('orientationchange', onResize);
+      };
+    });
+  }
 
   ngOnDestroy(): void {
     this.isDestroyed = true;
+    this.unbindWindowListeners?.();
     if (this.resizeTimer) clearTimeout(this.resizeTimer);
     if (!this.isBrowser) return;
 
@@ -113,18 +121,25 @@ export class HeroDarkParalaxComponent implements OnDestroy {
     this.loadedCount++;
 
     if (this.loadedCount >= 2 && this.material) {
-      this.clock.start();
+      this.startTime = performance.now();
       this.texturesReady = true;
       this.hasUserInteracted = false; // Reset status interaksi untuk intro sway saat load
       this.material.uniforms['uReady'].value = 1.0;
     }
   }
 
-  private initThree(): void {
+  private async initThree(): Promise<void> {
     const canvas = this.canvasRef?.nativeElement;
     if (!canvas) return;
+
+    const THREE = await import('three');
+    if (this.isDestroyed) return;
+
     const width = canvas.parentElement?.clientWidth || window.innerWidth;
     const height = canvas.parentElement?.clientHeight || window.innerHeight;
+
+    this.currentPointer = new THREE.Vector2(0.5, 0.5);
+    this.targetPointer = new THREE.Vector2(0.5, 0.5);
 
     this.scene = new THREE.Scene();
     this.camera = new THREE.OrthographicCamera(-1, 1, 1, -1, 0, 1);
@@ -139,7 +154,7 @@ export class HeroDarkParalaxComponent implements OnDestroy {
     this.renderer.setSize(width, height, false);
 
     const loader = new THREE.TextureLoader();
-    const colorTex = loader.load(HERO_BASE64_COLOR.trim(), (tex) => {
+    const colorTex = loader.load('assets/images/hero-paralax-color.jpg', (tex) => {
       tex.needsUpdate = true;
       this.onTextureLoaded(tex);
     });
@@ -147,7 +162,7 @@ export class HeroDarkParalaxComponent implements OnDestroy {
     colorTex.minFilter = THREE.LinearFilter;
     colorTex.magFilter = THREE.LinearFilter;
 
-    const depthTex = loader.load(HERO_BASE64_DEPTH.trim(), (tex) => {
+    const depthTex = loader.load('assets/images/hero-paralax-depth.webp', (tex) => {
       tex.needsUpdate = true;
       this.onTextureLoaded(tex);
     });
@@ -267,7 +282,10 @@ export class HeroDarkParalaxComponent implements OnDestroy {
     if (this.isDestroyed || !this.renderer || !this.scene || !this.camera) return;
     this.animationId = requestAnimationFrame(this.animate);
 
-    const elapsed = this.texturesReady ? this.clock.getElapsedTime() : 0;
+    const elapsed =
+      this.texturesReady && this.startTime > 0
+        ? (performance.now() - this.startTime) / 1000
+        : 0;
 
     // Efek goyang lembut otomatis selama 2.8 detik pertama jika user belum menggerakkan pointer
     if (this.texturesReady && !this.hasUserInteracted) {
@@ -300,9 +318,8 @@ export class HeroDarkParalaxComponent implements OnDestroy {
     this.renderer.render(this.scene, this.camera);
   };
 
-  @HostListener('window:pointermove', ['$event'])
-  onPointerMove(e: PointerEvent): void {
-    if (!this.isBrowser) return;
+  private onPointerMove(e: PointerEvent): void {
+    if (!this.isBrowser || !this.targetPointer) return;
     this.hasUserInteracted = true;
     this.targetPointer.set(
       e.clientX / window.innerWidth,
@@ -310,9 +327,7 @@ export class HeroDarkParalaxComponent implements OnDestroy {
     );
   }
 
-  @HostListener('window:resize')
-  @HostListener('window:orientationchange')
-  onResize(): void {
+  private onResize(): void {
     if (!this.isBrowser || !this.renderer) return;
 
     const updateSize = () => {

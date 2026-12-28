@@ -3,7 +3,6 @@ import {
   Component,
   ElementRef,
   EventEmitter,
-  HostListener,
   Inject,
   NgZone,
   OnDestroy,
@@ -40,6 +39,8 @@ export class SectionAiEstimatorComponent implements OnDestroy {
   private animationId?: number;
   private resizeTimer?: ReturnType<typeof setTimeout>;
   private intersectionObserver?: IntersectionObserver;
+  private unbindStageListeners?: () => void;
+  private unbindWindowListeners?: () => void;
 
   private ctx?: CanvasRenderingContext2D | null;
   private width = 0;
@@ -60,6 +61,8 @@ export class SectionAiEstimatorComponent implements OnDestroy {
 
     afterNextRender(() => {
       if (!this.isBrowser || this.isDestroyed) return;
+      this.bindStageListeners();
+      this.bindWindowListeners();
       this.setupVisibilityObserver();
 
       setTimeout(() => {
@@ -71,6 +74,35 @@ export class SectionAiEstimatorComponent implements OnDestroy {
 
   private isMobileViewport(): boolean {
     return !this.isBrowser || window.innerWidth <= this.mobileBreakpoint;
+  }
+
+  private bindStageListeners(): void {
+    const stage = this.stageRef?.nativeElement;
+    if (!stage) return;
+
+    this.ngZone.runOutsideAngular(() => {
+      const onPointerMove = (event: PointerEvent) => this.handlePointerMove(event);
+      const onPointerLeave = () => this.handlePointerLeave();
+
+      stage.addEventListener('pointermove', onPointerMove, { passive: true });
+      stage.addEventListener('pointerleave', onPointerLeave, { passive: true });
+      this.unbindStageListeners = () => {
+        stage.removeEventListener('pointermove', onPointerMove);
+        stage.removeEventListener('pointerleave', onPointerLeave);
+      };
+    });
+  }
+
+  private bindWindowListeners(): void {
+    this.ngZone.runOutsideAngular(() => {
+      const onResize = () => this.handleResize();
+      window.addEventListener('resize', onResize, { passive: true });
+      window.addEventListener('orientationchange', onResize, { passive: true });
+      this.unbindWindowListeners = () => {
+        window.removeEventListener('resize', onResize);
+        window.removeEventListener('orientationchange', onResize);
+      };
+    });
   }
 
   private setupVisibilityObserver(): void {
@@ -155,7 +187,7 @@ export class SectionAiEstimatorComponent implements OnDestroy {
     }
   }
 
-  onPointerMove(event: PointerEvent): void {
+  private handlePointerMove(event: PointerEvent): void {
     if (!this.isBrowser || this.isMobileViewport()) return;
     const rect = this.stageRef?.nativeElement?.getBoundingClientRect();
     if (rect && rect.width > 0 && rect.height > 0) {
@@ -164,14 +196,12 @@ export class SectionAiEstimatorComponent implements OnDestroy {
     }
   }
 
-  onPointerLeave(): void {
+  private handlePointerLeave(): void {
     this.targetPointerX = 0.5;
     this.targetPointerY = 0.5;
   }
 
-  @HostListener('window:resize')
-  @HostListener('window:orientationchange')
-  onResize(): void {
+  private handleResize(): void {
     if (!this.isBrowser || this.isDestroyed) return;
     this.syncCanvasState();
 
@@ -292,6 +322,8 @@ export class SectionAiEstimatorComponent implements OnDestroy {
 
   ngOnDestroy(): void {
     this.isDestroyed = true;
+    this.unbindStageListeners?.();
+    this.unbindWindowListeners?.();
     if (this.resizeTimer) clearTimeout(this.resizeTimer);
     this.intersectionObserver?.disconnect();
     if (!this.isBrowser) return;
