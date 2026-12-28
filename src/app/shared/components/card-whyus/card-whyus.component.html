@@ -1,6 +1,6 @@
 <div class="feature-card whyus style2">
   <div class="feature-card-icon">
-    <img [src]="whyus?.icon" [alt]="whyus?.title">
+    <img [src]="$safeNavigationMigration(whyus?.icon)" [alt]="$safeNavigationMigration(whyus?.title)">
   </div>
   <h3 class="feature-card-title">
     {{ whyus?.title }}

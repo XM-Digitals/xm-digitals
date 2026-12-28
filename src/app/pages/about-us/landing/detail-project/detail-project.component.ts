@@ -1,4 +1,4 @@
-import { Component, OnInit, ViewEncapsulation } from '@angular/core';
+import { Component, OnInit, ViewEncapsulation, ChangeDetectionStrategy } from '@angular/core';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 
 import { SeoService } from '../../../../shared/services/seo.service';
@@ -11,6 +11,7 @@ import { HeroDetailComponent } from '../../components/hero-detail/hero-detail.co
   imports: [RouterLink, HeroDetailComponent],
   templateUrl: './detail-project.component.html',
   styleUrl: './detail-project.component.scss',
+  changeDetection: ChangeDetectionStrategy.Eager,
   encapsulation: ViewEncapsulation.None,
 })
 export class DetailProjectComponent implements OnInit {

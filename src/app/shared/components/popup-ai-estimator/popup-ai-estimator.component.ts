@@ -9,8 +9,9 @@ import {
   signal,
   ViewChild,
   ViewEncapsulation,
+  ChangeDetectionStrategy
 } from '@angular/core';
-import { CommonModule, isPlatformBrowser } from '@angular/common';
+import { isPlatformBrowser } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { RouterModule } from '@angular/router';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
@@ -20,9 +21,10 @@ import { PostAiEstimatorUsecase } from '../../../core/usecase/post-ai-estimator.
 
 @Component({
   selector: 'app-popup-ai-estimator',
-  imports: [CommonModule, FormsModule, RouterModule],
+  imports: [FormsModule, RouterModule],
   templateUrl: './popup-ai-estimator.component.html',
   styleUrl: './popup-ai-estimator.component.scss',
+  changeDetection: ChangeDetectionStrategy.Eager,
   encapsulation: ViewEncapsulation.None,
 })
 export class PopupAiEstimatorComponent implements OnDestroy {

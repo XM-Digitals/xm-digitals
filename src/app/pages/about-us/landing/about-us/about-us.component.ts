@@ -1,4 +1,4 @@
-import { Component, HostListener, Inject, OnDestroy, OnInit, PLATFORM_ID, ViewEncapsulation } from '@angular/core';
+import { Component, HostListener, Inject, OnDestroy, OnInit, PLATFORM_ID, ViewEncapsulation, ChangeDetectionStrategy } from '@angular/core';
 import { isPlatformBrowser } from '@angular/common';
 import { RouterLink } from '@angular/router';
 
@@ -12,6 +12,7 @@ import { DetailProject } from '../../../../core/domain/project.domain';
   imports: [RouterLink, CdnImageDirective],
   templateUrl: './about-us.component.html',
   styleUrl: './about-us.component.scss',
+  changeDetection: ChangeDetectionStrategy.Eager,
   encapsulation: ViewEncapsulation.None
 })
 export class AboutUsComponent implements OnInit, OnDestroy {

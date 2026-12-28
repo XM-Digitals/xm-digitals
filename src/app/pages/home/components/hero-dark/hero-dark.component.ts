@@ -1,4 +1,4 @@
-import { AfterViewInit, Component, ElementRef, ViewChild, ViewEncapsulation, Inject, PLATFORM_ID } from '@angular/core';
+import { AfterViewInit, Component, ElementRef, ViewChild, ViewEncapsulation, Inject, PLATFORM_ID, ChangeDetectionStrategy } from '@angular/core';
 import { isPlatformBrowser } from '@angular/common'; // Tambahkan ini
 import { RouterLink } from "@angular/router";
 
@@ -8,6 +8,7 @@ import { RouterLink } from "@angular/router";
   imports: [RouterLink],
   templateUrl: './hero-dark.component.html',
   styleUrl: './hero-dark.component.scss',
+  changeDetection: ChangeDetectionStrategy.Eager,
   encapsulation: ViewEncapsulation.None
 })
 export class HeroDarkComponent implements AfterViewInit {

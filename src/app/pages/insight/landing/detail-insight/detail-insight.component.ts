@@ -1,4 +1,4 @@
-import { Component, OnDestroy, OnInit, ViewEncapsulation } from '@angular/core';
+import { Component, OnDestroy, OnInit, ViewEncapsulation, ChangeDetectionStrategy } from '@angular/core';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { Subject, takeUntil } from 'rxjs';
 
@@ -13,6 +13,7 @@ import { GetInsightDetailUsecase } from '../../../../core/usecase/get-insight-de
   imports: [RouterLink, HeroComponent, ShareButtonsComponent],
   templateUrl: './detail-insight.component.html',
   styleUrl: './detail-insight.component.scss',
+  changeDetection: ChangeDetectionStrategy.Eager,
   encapsulation: ViewEncapsulation.None
 })
 export class DetailInsightComponent implements OnInit, OnDestroy {

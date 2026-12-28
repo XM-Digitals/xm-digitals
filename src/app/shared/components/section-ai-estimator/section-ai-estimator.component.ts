@@ -10,7 +10,8 @@ import {
   Output,
   PLATFORM_ID,
   ViewChild,
-  ViewEncapsulation
+  ViewEncapsulation,
+  ChangeDetectionStrategy
 } from '@angular/core';
 import { isPlatformBrowser } from '@angular/common';
 
@@ -19,6 +20,7 @@ import { isPlatformBrowser } from '@angular/common';
   imports: [],
   templateUrl: './section-ai-estimator.component.html',
   styleUrl: './section-ai-estimator.component.scss',
+  changeDetection: ChangeDetectionStrategy.Eager,
   encapsulation: ViewEncapsulation.None
 })
 export class SectionAiEstimatorComponent implements OnDestroy {

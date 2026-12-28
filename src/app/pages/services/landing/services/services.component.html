@@ -8,7 +8,7 @@
             <div class="title-area mb-0">
               <img class="quote-services" src="assets/images/icon/quote.svg" alt="">
               <h2 class="sec-title">{{ service?.titleContent }}</h2>
-              <div class="content" [innerHTML]="service?.content"></div>
+              <div class="content" [innerHTML]="$safeNavigationMigration(service?.content)"></div>
             </div>
           </div>
         </div>
@@ -30,7 +30,7 @@
           @if (serviceCluster?.serviceSubCluster) {
             <div class="row gy-4 justify-content-center">
               @for (serviceSubCluster of serviceCluster?.serviceSubCluster; track $index) {
-                @let serviceClusterLength = (serviceCluster?.serviceSubCluster?.length);
+                @let serviceClusterLength = ($safeNavigationMigration(serviceCluster?.serviceSubCluster?.length));
                 <div [class]="serviceCluster?.customCol ? serviceCluster?.customCol : 'col-lg-' + 12 / (serviceClusterLength ?? 0)">
                   <div class="pricing-card" [class]="serviceSubCluster?.customBg ? 'with-bg ' + serviceSubCluster?.customBg : 'bg-smoke'">
                     <h3 class="pricing-card_title">{{ serviceSubCluster?.title }}</h3>
@@ -39,13 +39,13 @@
                       <div class="checklist">
                         <ul>
                           @for (serviceSubClusterLink of serviceSubCluster?.link; track $index) {
-                            <li><i class="fas fa-link"></i> <a [routerLink]="serviceSubClusterLink?.ctaUrl">{{ serviceSubClusterLink?.ctaTitle }}</a></li>
+                            <li><i class="fas fa-link"></i> <a [routerLink]="$safeNavigationMigration(serviceSubClusterLink?.ctaUrl)">{{ serviceSubClusterLink?.ctaTitle }}</a></li>
                           }
                         </ul>
                       </div>
                     }
                     @else if ((serviceSubCluster?.link?.length ?? 0) === 1) {
-                      <a target="_blank" [href]="serviceSubCluster?.link?.[0]?.ctaUrl" class="btn">
+                      <a target="_blank" [href]="$safeNavigationMigration(serviceSubCluster?.link?.[0]?.ctaUrl)" class="btn">
                         <span class="link-effect">
                           <span class="effect-1">{{ serviceSubCluster?.link?.[0]?.ctaTitle }}</span>
                           <span class="effect-1">{{ serviceSubCluster?.link?.[0]?.ctaTitle }}</span>

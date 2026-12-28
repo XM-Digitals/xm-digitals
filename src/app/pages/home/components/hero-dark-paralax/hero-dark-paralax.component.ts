@@ -9,6 +9,7 @@ import {
   PLATFORM_ID,
   ViewChild,
   ViewEncapsulation,
+  ChangeDetectionStrategy
 } from '@angular/core';
 import { RouterModule } from '@angular/router';
 import { isPlatformBrowser } from '@angular/common';
@@ -20,6 +21,7 @@ import { HERO_BASE64_COLOR, HERO_BASE64_DEPTH } from '../../../../data/mock/hero
   imports: [RouterModule],
   templateUrl: './hero-dark-paralax.component.html',
   styleUrl: './hero-dark-paralax.component.scss',
+  changeDetection: ChangeDetectionStrategy.Eager,
   encapsulation: ViewEncapsulation.None,
 })
 export class HeroDarkParalaxComponent implements OnDestroy {

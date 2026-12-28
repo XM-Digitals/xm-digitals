@@ -1,4 +1,4 @@
-import { AfterViewInit, Component, HostListener, ViewEncapsulation, Inject, PLATFORM_ID, inject } from '@angular/core';
+import { AfterViewInit, Component, HostListener, ViewEncapsulation, Inject, PLATFORM_ID, inject, ChangeDetectionStrategy } from '@angular/core';
 import { isPlatformBrowser } from '@angular/common'; // Wajib untuk cek lingkungan
 import { RouterLink, Router, NavigationEnd, RouterOutlet } from "@angular/router";
 import { filter } from 'rxjs/operators';
@@ -13,6 +13,7 @@ declare var $: any;
   imports: [RouterLink, RouterOutlet, HeaderComponent, FooterComponent],
   templateUrl: './main.component.html',
   styleUrl: './main.component.scss',
+  changeDetection: ChangeDetectionStrategy.Eager,
   encapsulation: ViewEncapsulation.None
 })
 export class MainComponent implements AfterViewInit {

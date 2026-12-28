@@ -1,4 +1,4 @@
-import { Component, Input, ViewEncapsulation } from '@angular/core';
+import { Component, Input, ViewEncapsulation, ChangeDetectionStrategy } from '@angular/core';
 
 import { CardWhyusComponent } from '../../../../shared/components/card-whyus/card-whyus.component';
 import { GetWhyUs } from '../../../../core/domain/why-us.domain';
@@ -8,6 +8,7 @@ import { GetWhyUs } from '../../../../core/domain/why-us.domain';
   imports: [CardWhyusComponent],
   templateUrl: './section-whyus.component.html',
   styleUrl: './section-whyus.component.scss',
+  changeDetection: ChangeDetectionStrategy.Eager,
   encapsulation: ViewEncapsulation.None
 })
 export class SectionWhyusComponent {

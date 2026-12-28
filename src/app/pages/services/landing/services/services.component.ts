@@ -1,4 +1,4 @@
-import { Component, OnInit, ViewEncapsulation } from '@angular/core';
+import { Component, OnInit, ViewEncapsulation, ChangeDetectionStrategy } from '@angular/core';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 
 import { HeroComponent } from '../../components/hero/hero.component';
@@ -11,6 +11,7 @@ import { Service } from '../../../../core/domain/service.domain';
   imports: [HeroComponent, RouterLink],
   templateUrl: './services.component.html',
   styleUrl: './services.component.scss',
+  changeDetection: ChangeDetectionStrategy.Eager,
   encapsulation: ViewEncapsulation.None
 })
 export class ServicesComponent implements OnInit {

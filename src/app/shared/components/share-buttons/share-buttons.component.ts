@@ -8,7 +8,8 @@ import {
   PLATFORM_ID,
   SimpleChanges,
   ViewChild,
-  ViewEncapsulation
+  ViewEncapsulation,
+  ChangeDetectionStrategy
 } from '@angular/core';
 import { isPlatformBrowser } from '@angular/common';
 
@@ -29,6 +30,7 @@ let nextUniqueId = 0;
   imports: [],
   templateUrl: './share-buttons.component.html',
   styleUrl: './share-buttons.component.scss',
+  changeDetection: ChangeDetectionStrategy.Eager,
   encapsulation: ViewEncapsulation.None
 })
 export class ShareButtonsComponent implements AfterViewInit, OnChanges {

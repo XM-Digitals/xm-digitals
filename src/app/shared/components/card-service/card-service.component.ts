@@ -1,4 +1,4 @@
-import { Component, Input, ViewEncapsulation } from '@angular/core';
+import { Component, Input, ViewEncapsulation, ChangeDetectionStrategy } from '@angular/core';
 import { RouterLink } from '@angular/router';
 
 import { Service } from '../../../core/domain/service.domain';
@@ -8,6 +8,7 @@ import { Service } from '../../../core/domain/service.domain';
   imports: [RouterLink],
   templateUrl: './card-service.component.html',
   styleUrl: './card-service.component.scss',
+  changeDetection: ChangeDetectionStrategy.Eager,
   encapsulation: ViewEncapsulation.None
 })
 export class CardServiceComponent {

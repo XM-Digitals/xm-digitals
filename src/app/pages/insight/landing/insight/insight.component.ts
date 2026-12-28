@@ -1,4 +1,4 @@
-import { Component, Inject, OnDestroy, OnInit, PLATFORM_ID, ViewEncapsulation } from '@angular/core';
+import { Component, Inject, OnDestroy, OnInit, PLATFORM_ID, ViewEncapsulation, ChangeDetectionStrategy } from '@angular/core';
 import { isPlatformBrowser, DatePipe } from '@angular/common';
 import { RouterLink } from '@angular/router';
 import { Subject, takeUntil } from 'rxjs';
@@ -13,6 +13,7 @@ import { GetListInsightUsecase } from '../../../../core/usecase/get-list-insight
   imports: [RouterLink, DatePipe, CdnImageDirective],
   templateUrl: './insight.component.html',
   styleUrl: './insight.component.scss',
+  changeDetection: ChangeDetectionStrategy.Eager,
   encapsulation: ViewEncapsulation.None
 })
 export class InsightComponent implements OnInit, OnDestroy {

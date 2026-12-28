@@ -5,6 +5,7 @@ import {
   OnInit,
   signal,
   ViewEncapsulation,
+  ChangeDetectionStrategy
 } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
@@ -18,6 +19,7 @@ import { SeoService } from '../../../../shared/services/seo.service';
   imports: [RouterLink],
   templateUrl: './sitemap.component.html',
   styleUrl: './sitemap.component.scss',
+  changeDetection: ChangeDetectionStrategy.Eager,
   encapsulation: ViewEncapsulation.None,
 })
 export class SitemapComponent implements OnInit {

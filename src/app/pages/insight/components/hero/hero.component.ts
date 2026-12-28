@@ -1,4 +1,4 @@
-import { Component, Input, ViewEncapsulation } from '@angular/core';
+import { Component, Input, ViewEncapsulation, ChangeDetectionStrategy } from '@angular/core';
 import { DatePipe } from '@angular/common';
 
 import { CdnImageDirective } from '../../../../shared/directive/cdn-image.directive';
@@ -9,6 +9,7 @@ import { Insight } from '../../../../core/domain/insight.domain';
   imports: [DatePipe, CdnImageDirective],
   templateUrl: './hero.component.html',
   styleUrl: './hero.component.scss',
+  changeDetection: ChangeDetectionStrategy.Eager,
   encapsulation: ViewEncapsulation.None
 })
 export class HeroComponent {

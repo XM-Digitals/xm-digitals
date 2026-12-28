@@ -1,4 +1,4 @@
-import { Component, Input, ViewEncapsulation } from '@angular/core';
+import { Component, Input, ViewEncapsulation, ChangeDetectionStrategy } from '@angular/core';
 import { RouterLink } from '@angular/router';
 
 import { CdnImageDirective } from '../../../../shared/directive/cdn-image.directive';
@@ -9,6 +9,7 @@ import { GetInsight } from '../../../../core/domain/insight.domain';
   imports: [RouterLink, CdnImageDirective],
   templateUrl: './section-usecase.component.html',
   styleUrl: './section-usecase.component.scss',
+  changeDetection: ChangeDetectionStrategy.Eager,
   encapsulation: ViewEncapsulation.None
 })
 export class SectionUsecaseComponent {

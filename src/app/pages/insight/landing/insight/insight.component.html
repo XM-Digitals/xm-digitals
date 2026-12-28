@@ -29,7 +29,7 @@
           @for (list of listInsights; track list.slug; let i = $index) {
             <div class="col-lg-4 col-md-6">
               <article>
-                <a [routerLink]="['/insight', list?.slug]" class="blog-card style2">
+                <a [routerLink]="['/insight', $safeNavigationMigration(list?.slug)]" class="blog-card style2">
                   <div class="blog-img" [class.is-loaded]="loadedImages[list.slug]">
                     @if (!loadedImages[list.slug]) {
                       <div class="img-skeleton" aria-hidden="true">
@@ -55,7 +55,7 @@
                   </div>
                   <div class="blog-content">
                     <div class="post-meta-item blog-meta">
-                      <span>{{ list?.date | date: 'dd MMMM y' }}</span>
+                      <span>{{ $safeNavigationMigration(list?.date) | date: 'dd MMMM y' }}</span>
                       <span>{{ list?.category }}</span>
                     </div>
                     <h4 class="blog-title">{{ list?.title }}</h4>
