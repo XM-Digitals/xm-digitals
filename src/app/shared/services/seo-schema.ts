@@ -61,20 +61,30 @@ export function formatSeoTitle(title: string): string {
   const brandSuffix = ` | ${SITE_NAME}`;
 
   // Judul yang sudah berakhir dengan brand (sering berasal dari metaTitle API/CMS)
-  // dipertahankan apa adanya jika masih dalam batas; jika kepanjangan, dipersingkat.
+  // dipertahankan; jika kepanjangan, base dipotong agar brand tetap ada.
   if (clean.endsWith(brandSuffix)) {
     if (clean.length <= MAX_TITLE_LENGTH) return clean;
     const base = clean.slice(0, clean.length - brandSuffix.length).trim();
-    if (base.length <= MAX_TITLE_LENGTH) return base;
-    return truncateTitle(base);
+    const maxBaseLength = MAX_TITLE_LENGTH - brandSuffix.length;
+    return `${truncateTitleTo(base, maxBaseLength)}${brandSuffix}`;
   }
 
   if (clean.includes(SITE_NAME)) return truncateTitle(clean);
-  const withBrand = ` | ${SITE_NAME}`;
-  if (clean.length + withBrand.length <= MAX_TITLE_LENGTH) {
-    return `${clean}${withBrand}`;
-  }
-  return truncateTitle(clean);
+
+  const full = `${clean}${brandSuffix}`;
+  if (full.length <= MAX_TITLE_LENGTH) return full;
+
+  const maxBaseLength = MAX_TITLE_LENGTH - brandSuffix.length;
+  return `${truncateTitleTo(clean, maxBaseLength)}${brandSuffix}`;
+}
+
+function truncateTitleTo(title: string, maxLength: number): string {
+  const clean = title.trim();
+  if (clean.length <= maxLength) return clean;
+  const cut = clean.slice(0, Math.max(0, maxLength - 1));
+  const lastSpace = cut.lastIndexOf(' ');
+  const trimmed = (lastSpace > 0 ? cut.slice(0, lastSpace) : cut).trim();
+  return trimmed.replace(/[.,;:!?\-\s]+$/g, '');
 }
 
 /**
