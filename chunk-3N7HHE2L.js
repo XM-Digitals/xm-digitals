@@ -1,1 +1,0 @@
-import{a as o}from"./chunk-6SIXEAOX.js";import{P as r,T as i}from"./chunk-R77JJY62.js";var s=class t{constructor(e){this.repository=e}repository;execute(e){return this.repository.getInsightDetail(e)}static \u0275fac=function(a){return new(a||t)(i(o))};static \u0275prov=r({token:t,factory:t.\u0275fac,providedIn:"root"})};export{s as a};
