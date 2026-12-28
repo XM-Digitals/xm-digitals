@@ -6,6 +6,7 @@ import {
   Inject,
   Input,
   OnChanges,
+  OnDestroy,
   PLATFORM_ID,
   SimpleChanges,
   ViewChild,
@@ -34,7 +35,7 @@ let nextUniqueId = 0;
   changeDetection: ChangeDetectionStrategy.OnPush,
   encapsulation: ViewEncapsulation.None
 })
-export class ShareButtonsComponent implements AfterViewInit, OnChanges {
+export class ShareButtonsComponent implements AfterViewInit, OnChanges, OnDestroy {
   @ViewChild('shareContainer', { static: true }) shareContainer!: ElementRef<HTMLDivElement>;
 
   @Input() propertyId = '6b00191607695c1d21494a97';
@@ -46,6 +47,8 @@ export class ShareButtonsComponent implements AfterViewInit, OnChanges {
 
   private readonly instanceNum = ++nextUniqueId;
   private renderCount = 0;
+  private isDestroyed = false;
+  private retryTimer?: ReturnType<typeof setTimeout>;
   containerId = `st-inline-share-${this.instanceNum}-0`;
 
   constructor(
@@ -93,11 +96,17 @@ export class ShareButtonsComponent implements AfterViewInit, OnChanges {
   }
 
   private waitAndRender(attempt = 0): void {
+    if (this.isDestroyed) return;
     if (window.__sharethis__?.load) {
       this.renderButtons();
     } else if (attempt < 20) {
-      setTimeout(() => this.waitAndRender(attempt + 1), 150);
+      this.retryTimer = setTimeout(() => this.waitAndRender(attempt + 1), 150);
     }
+  }
+
+  ngOnDestroy(): void {
+    this.isDestroyed = true;
+    if (this.retryTimer) clearTimeout(this.retryTimer);
   }
 
   private renderButtons(): void {

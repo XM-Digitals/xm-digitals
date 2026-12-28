@@ -1,6 +1,7 @@
-import { AfterViewInit, Component, HostListener, ViewEncapsulation, Inject, PLATFORM_ID, inject, ChangeDetectionStrategy } from '@angular/core';
+import { AfterViewInit, Component, DestroyRef, HostListener, OnDestroy, ViewEncapsulation, Inject, PLATFORM_ID, inject, ChangeDetectionStrategy } from '@angular/core';
 import { isPlatformBrowser } from '@angular/common'; // Wajib untuk cek lingkungan
 import { RouterLink, Router, NavigationEnd, RouterOutlet } from "@angular/router";
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { filter } from 'rxjs/operators';
 
 import { HeaderComponent } from '../header/header.component';
@@ -16,8 +17,11 @@ declare var $: any;
   changeDetection: ChangeDetectionStrategy.OnPush,
   encapsulation: ViewEncapsulation.None
 })
-export class MainComponent implements AfterViewInit {
+export class MainComponent implements AfterViewInit, OnDestroy {
   private isBrowser: boolean;
+  private readonly destroyRef = inject(DestroyRef);
+  private pluginInitTimer?: ReturnType<typeof setTimeout>;
+  private navigationTimer?: ReturnType<typeof setTimeout>;
 
   constructor(
     private router: Router,
@@ -31,9 +35,11 @@ export class MainComponent implements AfterViewInit {
       this.initBrowserPlugins();
       
       this.router.events.pipe(
-        filter(event => event instanceof NavigationEnd)
+        filter(event => event instanceof NavigationEnd),
+        takeUntilDestroyed(this.destroyRef)
       ).subscribe(() => {
-        setTimeout(() => {
+        if (this.navigationTimer) clearTimeout(this.navigationTimer);
+        this.navigationTimer = setTimeout(() => {
           this.initShapeMockup();
           this.initStickyHeader();
         }, 300);
@@ -41,8 +47,13 @@ export class MainComponent implements AfterViewInit {
     }
   }
 
+  ngOnDestroy(): void {
+    if (this.pluginInitTimer) clearTimeout(this.pluginInitTimer);
+    if (this.navigationTimer) clearTimeout(this.navigationTimer);
+  }
+
   private initBrowserPlugins(): void {
-    setTimeout(() => {
+    this.pluginInitTimer = setTimeout(() => {
       const mobileMenu = $('.mobile-menu-wrapper');
       if (mobileMenu.length && typeof mobileMenu.mobilemenu === 'function') {
         mobileMenu.mobilemenu();

@@ -1,4 +1,4 @@
-import { ChangeDetectorRef, Component, HostListener, Inject, OnDestroy, OnInit, PLATFORM_ID, ViewEncapsulation, ChangeDetectionStrategy } from '@angular/core';
+import { afterNextRender, ChangeDetectorRef, Component, HostListener, Inject, OnDestroy, OnInit, PLATFORM_ID, ViewEncapsulation, ChangeDetectionStrategy } from '@angular/core';
 import { isPlatformBrowser } from '@angular/common';
 import { RouterLink } from '@angular/router';
 
@@ -54,6 +54,12 @@ export class AboutUsComponent implements OnInit, OnDestroy {
     private cdr: ChangeDetectorRef
   ) {
     this.isBrowser = isPlatformBrowser(platformId);
+
+    // Jalankan setelah hydration selesai agar DOM client cocok dengan hasil prerender
+    afterNextRender(() => {
+      this.updateSlidesPerView();
+      this.startAutoSlide();
+    });
   }
 
   ngOnInit(): void {
@@ -105,11 +111,6 @@ export class AboutUsComponent implements OnInit, OnDestroy {
       url: aboutUrl,
       schema: schemaData
     });
-
-    if (this.isBrowser) {
-      this.updateSlidesPerView();
-      this.startAutoSlide();
-    }
   }
 
   ngOnDestroy(): void {

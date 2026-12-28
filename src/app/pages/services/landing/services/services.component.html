@@ -8,7 +8,7 @@
             <div class="title-area mb-0">
               <img class="quote-services" src="assets/images/icon/quote.svg" alt="">
               <h2 class="sec-title">{{ service?.titleContent }}</h2>
-              <div class="content" [innerHTML]="$safeNavigationMigration(service?.content)"></div>
+              <div class="content" [innerHtml]="$safeNavigationMigration(service?.content)"></div>
             </div>
           </div>
         </div>
@@ -45,7 +45,7 @@
                       </div>
                     }
                     @else if ((serviceSubCluster?.link?.length ?? 0) === 1) {
-                      <a target="_blank" [href]="$safeNavigationMigration(serviceSubCluster?.link?.[0]?.ctaUrl)" class="btn">
+                      <a target="_blank" rel="noopener noreferrer" [href]="$safeNavigationMigration(serviceSubCluster?.link?.[0]?.ctaUrl)" class="btn">
                         <span class="link-effect">
                           <span class="effect-1">{{ serviceSubCluster?.link?.[0]?.ctaTitle }}</span>
                           <span class="effect-1">{{ serviceSubCluster?.link?.[0]?.ctaTitle }}</span>

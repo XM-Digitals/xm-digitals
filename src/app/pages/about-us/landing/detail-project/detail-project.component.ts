@@ -1,4 +1,5 @@
-import { ChangeDetectorRef, Component, OnInit, ViewEncapsulation, ChangeDetectionStrategy } from '@angular/core';
+import { ChangeDetectorRef, Component, DestroyRef, inject, OnInit, ViewEncapsulation, ChangeDetectionStrategy } from '@angular/core';
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 
 import { SeoService } from '../../../../shared/services/seo.service';
@@ -16,6 +17,7 @@ import { HeroDetailComponent } from '../../components/hero-detail/hero-detail.co
 })
 export class DetailProjectComponent implements OnInit {
   detailProject?: DetailProject;
+  private readonly destroyRef = inject(DestroyRef);
 
   constructor(
     private seo: SeoService,
@@ -25,7 +27,7 @@ export class DetailProjectComponent implements OnInit {
   ) {}
 
   ngOnInit(): void {
-    this.route.paramMap.subscribe((params) => {
+    this.route.paramMap.pipe(takeUntilDestroyed(this.destroyRef)).subscribe((params) => {
       const slug = params.get('slug');
 
       this.detailProject = MOCK_PROJECTS.data.find((item: DetailProject) => item.slug === slug);

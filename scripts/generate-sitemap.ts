@@ -29,6 +29,15 @@ function formatLoc(baseUrl: string, path: string): string {
   return `${cleanBase}${normalizedPath.replace(/\/+$/, '')}/`;
 }
 
+function escapeXml(value: string): string {
+  return value
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&apos;');
+}
+
 async function fetchInsightList(): Promise<ListInsight[]> {
   const response = await fetch(INSIGHT_API_URL, {
     headers: {
@@ -104,7 +113,7 @@ async function generateSitemap(): Promise<void> {
 ${allEntries
   .map(
     (entry) => `  <url>
-    <loc>${formatLoc(BASE_URL, entry.loc)}</loc>${entry.lastmod ? `\n    <lastmod>${entry.lastmod}</lastmod>` : ''}
+    <loc>${escapeXml(formatLoc(BASE_URL, entry.loc))}</loc>${entry.lastmod ? `\n    <lastmod>${escapeXml(entry.lastmod)}</lastmod>` : ''}
     <changefreq>${entry.changefreq}</changefreq>
     <priority>${entry.priority}</priority>
   </url>`

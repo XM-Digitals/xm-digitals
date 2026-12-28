@@ -33,6 +33,7 @@ export class HeroDarkParalaxComponent implements OnDestroy {
   private texturesReady = false;
   private loadedCount = 0;
   private resizeObserver?: ResizeObserver;
+  private resizeTimer?: ReturnType<typeof setTimeout>;
 
   private scene?: THREE.Scene;
   private camera?: THREE.OrthographicCamera;
@@ -83,6 +84,7 @@ export class HeroDarkParalaxComponent implements OnDestroy {
 
   ngOnDestroy(): void {
     this.isDestroyed = true;
+    if (this.resizeTimer) clearTimeout(this.resizeTimer);
     if (!this.isBrowser) return;
 
     this.resizeObserver?.disconnect();
@@ -326,6 +328,7 @@ export class HeroDarkParalaxComponent implements OnDestroy {
 
     // Update instan + update ulang setelah animasi rotasi browser mobile selesai
     updateSize();
-    setTimeout(updateSize, 150);
+    if (this.resizeTimer) clearTimeout(this.resizeTimer);
+    this.resizeTimer = setTimeout(updateSize, 150);
   }
 }

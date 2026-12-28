@@ -1,8 +1,9 @@
-import { AfterViewInit, ChangeDetectorRef, Component, ElementRef, OnInit, ViewChild, ViewEncapsulation, Inject, PLATFORM_ID, ChangeDetectionStrategy } from '@angular/core';
+import { AfterViewInit, ChangeDetectorRef, Component, DestroyRef, ElementRef, inject, OnDestroy, OnInit, ViewChild, ViewEncapsulation, Inject, PLATFORM_ID, ChangeDetectionStrategy } from '@angular/core';
 import { isPlatformBrowser } from '@angular/common';
 import { gsap } from 'gsap';
 import { TextPlugin } from 'gsap/TextPlugin';
 import { RouterLink, Router, NavigationEnd } from '@angular/router';
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { filter } from 'rxjs/operators';
 
 @Component({
@@ -13,10 +14,12 @@ import { filter } from 'rxjs/operators';
   changeDetection: ChangeDetectionStrategy.OnPush,
   encapsulation: ViewEncapsulation.None
 })
-export class HeaderComponent implements AfterViewInit, OnInit {
+export class HeaderComponent implements AfterViewInit, OnInit, OnDestroy {
   @ViewChild('typingEl') typingEl!: ElementRef<HTMLSpanElement>;
 
   private isBrowser: boolean;
+  private readonly destroyRef = inject(DestroyRef);
+  private typingTl?: gsap.core.Timeline;
 
   constructor(
     private router: Router,
@@ -33,7 +36,8 @@ export class HeaderComponent implements AfterViewInit, OnInit {
       gsap.registerPlugin(TextPlugin);
       
       this.router.events.pipe(
-        filter(event => event instanceof NavigationEnd)
+        filter(event => event instanceof NavigationEnd),
+        takeUntilDestroyed(this.destroyRef)
       ).subscribe(() => {
         this.updateFromRouter();
       });
@@ -48,13 +52,19 @@ export class HeaderComponent implements AfterViewInit, OnInit {
 
   startTypingAnimation() {
     const el = this.typingEl.nativeElement;
+    this.typingTl?.kill();
     const tl = gsap.timeline({ repeat: -1, repeatDelay: 10 });
+    this.typingTl = tl;
 
     tl.to(el, {
       duration: 3,
       text: 'Creative.\nTech. AI.',
       ease: 'none'
     });
+  }
+
+  ngOnDestroy(): void {
+    this.typingTl?.kill();
   }
 
   updateFromRouter(): void {
