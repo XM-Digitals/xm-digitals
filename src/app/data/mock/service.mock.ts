@@ -11,8 +11,8 @@ export const MOCK_SERVICE: GetService = {
       title: 'Creative Digital Services for Strong Brand Presence',
       description: 'XM Creative helps businesses build strong and consistent brand identities through visual design, creative content, and digital storytelling that connect with their audience.',
       outcomeDescription: 'Creative: Brand clarity & visual consistency',
-      metaTitle: 'Creative Digital Services | Branding, Design & Content | XM Digitals',
-      metaDescription: 'XM Creative provides creative digital services including branding, graphic design, video production, and visual content to help businesses build a strong digital presence.',
+      metaTitle: 'Creative Digital Services | Branding & Design | XM Digitals',
+      metaDescription: 'XM Creative delivers branding, graphic design, video production, and visual content services to help businesses build a strong, consistent digital presence.',
       banner: 'assets/images/xm-creative-big.webp',
       ctaTitle:'Talk to Our Creative Team',
       ctaUrl: 'https://wa.me/6281806603068?text=XM%20Creative',
@@ -81,8 +81,8 @@ export const MOCK_SERVICE: GetService = {
       title: 'Web & App Development Services for Growing Businesses',
       description: 'XM Tech helps businesses design and develop reliable digital platforms. As a software house in Jakarta, we work closely with companies to build websites, web applications, and custom digital systems that support long-term growth.',
       outcomeDescription: 'Tech: Scalable and reliable digital platforms built for long-term growth',
-      metaTitle: 'Web & App Development Services | Software House Jakarta | XM Digitals',
-      metaDescription: 'XM Tech provides web and app development services for businesses that need reliable and scalable digital platforms. As a software house in Jakarta, we build websites, applications, and custom systems tailored to real business needs.',
+      metaTitle: 'Web & App Development Services | XM Digitals',
+      metaDescription: 'XM Tech builds reliable websites, web applications, mobile apps, and custom digital systems for growing businesses in Jakarta and across Indonesia.',
       banner: 'assets/images/xm-tech-big.webp',
       ctaTitle:'Talk to Our Tech Team',
       ctaUrl: 'https://wa.me/6281806603068?text=XM%20Tech',
@@ -327,7 +327,7 @@ export const MOCK_SERVICE: GetService = {
       title: 'Digital Growth Services to Reach, Engage, and Convert',
       description: 'XM Growth helps businesses grow their online presence, connect with the right audience, and scale sustainably through data-driven digital marketing strategies.',
       outcomeDescription: 'Growth: Visibility, traffic, and conversions',
-      metaTitle: 'Digital Growth Services | SEO, SEM & Social Media | XM Digitals',
+      metaTitle: 'Digital Growth Services | SEO & Social Media | XM Digitals',
       metaDescription: 'XM Growth delivers digital growth services including SEO, SEM, and social media marketing to help businesses attract customers and grow online.',
       banner: 'assets/images/xm-growth-big.webp',
       ctaTitle:'Talk to Our Growth Team',
@@ -407,8 +407,8 @@ export const MOCK_DETAIL_SERVICE: GetDetailService = {
       detailSlug: 'web-development-jakarta',
       title: 'Web Development Services in Jakarta',
       description: 'XM Digitals provides professional web development services in Jakarta for businesses that need reliable, secure, and scalable websites. We help organizations build digital platforms that support branding, marketing, and real operational needs — not just visual presence.',
-      metaTitle: 'Web Development Services in Jakarta | Professional Website Development | XM Digitals',
-      metaDescription: 'XM Digitals provides professional web development services in Jakarta, helping businesses build secure, scalable, and high-performance websites that support long-term growth.',
+      metaTitle: 'Web Development Services in Jakarta | XM Digitals',
+      metaDescription: 'XM Digitals provides web development services in Jakarta, building secure, scalable, and high-performance websites that support long-term business growth.',
       content: `
       <section>
         <h2>Overview</h2>
@@ -450,8 +450,8 @@ export const MOCK_DETAIL_SERVICE: GetDetailService = {
       detailSlug: 'cms-development',
       title: 'CMS Development Services',
       description: 'XM Digitals provides CMS development services that help organizations manage, scale, and distribute content efficiently across digital platforms. We build custom CMS solutions tailored to editorial workflows, business operations, and long-term scalability.',
-      metaTitle: 'Custom CMS Development Services | Scalable Content Platforms | XM Digitals',
-      metaDescription: 'XM Digitals provides CMS development services to help businesses manage content efficiently. We build custom and scalable CMS solutions tailored to real operational and editorial workflows.',
+      metaTitle: 'Custom CMS Development Services | XM Digitals',
+      metaDescription: 'XM Digitals builds custom, scalable CMS solutions that help businesses manage content efficiently across websites, apps, and multi-channel platforms.',
       content: `
       <section>
         <h2>Overview</h2>
@@ -558,8 +558,8 @@ export const MOCK_DETAIL_SERVICE: GetDetailService = {
       detailSlug: 'erp-crm',
       title: 'ERP & CRM Development Services',
       description: 'XM Digitals delivers custom ERP and CRM development services to help organizations manage operations, customer relationships, and business data through integrated, reliable systems. We build enterprise platforms designed to support real workflows, improve visibility, and scale as business complexity grows.',
-      metaTitle: 'ERP & CRM Development Services | Custom Business Systems | XM Digitals',
-      metaDescription: 'XM Digitals provides ERP and CRM development services to help businesses manage operations, customers, and data through secure, scalable, and custom-built enterprise systems.',
+      metaTitle: 'ERP & CRM Development Services | XM Digitals',
+      metaDescription: 'XM Digitals builds custom ERP and CRM systems that centralize operations, customer data, and reporting through secure, scalable enterprise platforms.',
       content: `
       <section>
         <h2>Overview</h2>
@@ -611,8 +611,8 @@ export const MOCK_DETAIL_SERVICE: GetDetailService = {
       detailSlug: 'mobile-native-apps',
       title: 'Mobile Native App Development Services',
       description: 'XM Digitals delivers mobile native app development services for iOS and Android, helping businesses build reliable, high-performance mobile applications. Our apps are engineered for scalability, security, and real-world usage — not just visual appeal.',
-      metaTitle: 'Mobile Native App Development Services | iOS & Android Apps | XM Digitals',
-      metaDescription: 'XM Digitals provides mobile native app development services for iOS and Android, building secure, high-performance applications designed for scalability and real business use.',
+      metaTitle: 'Mobile Native App Development | XM Digitals',
+      metaDescription: 'XM Digitals develops secure, high-performance native iOS and Android apps designed for scalability and real business use.',
       content: `
       <section>
         <h2>Overview</h2>
@@ -670,8 +670,8 @@ export const MOCK_DETAIL_SERVICE: GetDetailService = {
       detailSlug: 'mobile-hybrid-apps',
       title: 'Mobile Hybrid App Development Services',
       description: 'XM Digitals delivers mobile hybrid app development services for businesses that need efficient, cross-platform mobile applications. We build hybrid apps designed to balance performance, scalability, and development efficiency across iOS and Android platforms.',
-      metaTitle: 'Mobile Hybrid App Development Services | Cross-Platform Apps | XM Digitals',
-      metaDescription: 'XM Digitals provides mobile hybrid app development services, building cross-platform applications that run efficiently on iOS and Android with a single codebase.',
+      metaTitle: 'Mobile Hybrid App Development | XM Digitals',
+      metaDescription: 'XM Digitals builds cross-platform hybrid apps for iOS and Android with a single codebase, balancing performance, speed, and long-term maintainability.',
       content: `
       <section>
         <h2>Overview</h2>

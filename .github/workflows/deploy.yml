@@ -52,6 +52,11 @@ jobs:
         fi
         touch "$SRC/.nojekyll"
 
+        # 404.html adalah fallback untuk path yang belum ada: pastikan noindex dan tanpa canonical.
+        sed -i 's#<meta name="robots" content="[^"]*">#<meta name="robots" content="noindex, follow">#' "$SRC/404.html"
+        sed -i '/<link rel="canonical"/d' "$SRC/404.html"
+        sed -i 's#<title>[^<]*</title>#<title>Page Not Found | XM Digitals</title>#' "$SRC/404.html"
+
         # Verifikasi sitemap.xml ikut ter-copy ke hasil build
         if [ -f "$SRC/sitemap.xml" ]; then
           echo "✅ SUCCESS: sitemap.xml ditemukan di $SRC"
@@ -60,6 +65,10 @@ jobs:
           echo "❌ ERROR: sitemap.xml TIDAK ditemukan di $SRC"
           exit 1
         fi
+
+        # Verifikasi SEO: canonical trailing slash, JSON-LD, sitemap konsisten,
+        # dan tidak ada prerender stub "Redirecting".
+        node scripts/verify-seo.mjs "$SRC"
 
         echo "PUBLISH_DIR=$SRC" >> $GITHUB_ENV
 

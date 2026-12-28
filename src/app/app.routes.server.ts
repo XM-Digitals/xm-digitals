@@ -1,26 +1,30 @@
+import { readFileSync } from 'node:fs';
+import { resolve } from 'node:path';
 import { RenderMode, ServerRoute } from '@angular/ssr';
-import { Environment } from '../environments/environment';
 import { MOCK_SERVICE, MOCK_DETAIL_SERVICE } from './data/mock/service.mock';
 import { LIST_MOCK_INSIGHT } from './data/mock/insight.mock';
 import { MOCK_PROJECTS } from './data/mock/project.mock';
-import { GetListInsight } from './core/domain/insight.domain';
 
-async function getInsightSlugs(): Promise<string[]> {
+/**
+ * Baca slug insight dari public/sitemap.xml yang dibuat oleh prebuild.
+ * Dengan begitu daftar halaman prerender selalu identik dengan sitemap
+ * dan tidak perlu request list API dua kali (mengurangi risiko rate limit).
+ */
+function getInsightSlugs(): string[] {
   try {
-    const response = await fetch(Environment.serviceInsight, {
-      headers: { Accept: 'application/json' },
-    });
-    if (!response.ok) {
-      throw new Error(`HTTP ${response.status}`);
-    }
-    const payload = (await response.json()) as Partial<GetListInsight>;
-    if (payload?.status?.code === 0 && Array.isArray(payload.data)) {
-      const slugs = payload.data.map(item => item.slug).filter(Boolean);
-      if (slugs.length) return slugs;
+    const sitemapPath = resolve(process.cwd(), 'public/sitemap.xml');
+    const sitemap = readFileSync(sitemapPath, 'utf8');
+    const slugs = [...sitemap.matchAll(/<loc>https?:\/\/[^<]*\/insight\/([^/<]+)\/<\/loc>/g)]
+      .map(match => match[1])
+      .filter(Boolean);
+
+    if (slugs.length) {
+      return [...new Set(slugs)];
     }
   } catch (error) {
-    console.warn('[prerender] Falling back to mock insight slugs:', error);
+    console.warn('[prerender] Unable to read insight slugs from public/sitemap.xml:', error);
   }
+
   return LIST_MOCK_INSIGHT.data.map(item => item.slug);
 }
 
@@ -76,8 +80,7 @@ export const serverRoutes: ServerRoute[] = [
     path: 'insight/:slug',
     renderMode: RenderMode.Prerender,
     async getPrerenderParams() {
-      const slugs = await getInsightSlugs();
-      return slugs.map(slug => ({ slug }));
+      return getInsightSlugs().map(slug => ({ slug }));
     },
   },
   {

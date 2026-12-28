@@ -99,6 +99,7 @@ export const routes: Routes = [
   },
   {
     path: '**',
-    redirectTo: '/error-404'
+    loadComponent: () =>
+      import('./pages/error/landing/error-404/error-404.component').then(c => c.Error404Component)
   }
 ];

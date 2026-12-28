@@ -13,12 +13,13 @@ import { buildPageSchema, formatSeoTitle, toPageUrl } from '../../../../shared/s
   encapsulation: ViewEncapsulation.None
 })
 export class Error404Component implements OnInit {
-  constructor(private seo: SeoService){}
+  constructor(private seo: SeoService) {}
 
   ngOnInit(): void {
     const pagePath = '/error-404/';
-    const pageTitle = formatSeoTitle('404');
-    const pageDesc = '404 - Not Found.';
+    const pageTitle = formatSeoTitle('Page Not Found');
+    const pageDesc =
+      'The page you requested could not be found. Explore XM Digitals services and insights or return to the homepage.';
     const schemaData = buildPageSchema({
       path: pagePath,
       name: pageTitle,
@@ -30,8 +31,8 @@ export class Error404Component implements OnInit {
       description: pageDesc,
       url: toPageUrl(pagePath),
       robots: 'noindex, follow',
+      canonical: false,
       schema: schemaData
     });
   }
-
 }

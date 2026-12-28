@@ -4,7 +4,7 @@ import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 
 import { HeroComponent } from '../../components/hero/hero.component';
 import { SeoService } from '../../../../shared/services/seo.service';
-import { buildPageSchema, formatSeoTitle, serviceNode, toImageUrl, toPageUrl } from '../../../../shared/services/seo-schema';
+import { buildPageSchema, formatSeoTitle, serviceNode, toImageUrl, toOgImageUrl, toPageUrl } from '../../../../shared/services/seo-schema';
 import { MOCK_SERVICE } from '../../../../data/mock/service.mock';
 import { Service } from '../../../../core/domain/service.domain';
 
@@ -52,6 +52,7 @@ export class ServicesComponent implements OnInit {
     const pageTitle = formatSeoTitle(service.metaTitle || 'XM Digitals Services');
     const pageDesc = service.metaDescription || 'End-to-end digital solutions by XM Digitals.';
     const pageImage = toImageUrl(service.banner);
+    const ogImage = toOgImageUrl(pageImage);
     const serviceLabel = service.title || pageTitle;
 
     const schemaData = buildPageSchema({
@@ -77,7 +78,7 @@ export class ServicesComponent implements OnInit {
     this.seo.update({
       title: pageTitle,
       description: pageDesc,
-      image: pageImage,
+      image: ogImage,
       url: toPageUrl(pagePath),
       schema: schemaData
     });

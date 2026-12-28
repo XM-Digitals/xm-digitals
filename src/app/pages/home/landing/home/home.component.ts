@@ -50,7 +50,7 @@ export class HomeComponent implements OnInit, OnDestroy {
 
   ngOnInit(): void {
     const pageTitle = formatSeoTitle('End-to-End Digital Solutions, Enhanced with AI');
-    const pageDesc = 'XM Digitals helps businesses grow with end-to-end digital solutions — from creative, web & app development, digital growth, to optional AI-powered automation.';
+    const pageDesc = 'XM Digitals helps businesses grow with end-to-end digital solutions — creative, web & app development, digital growth, and optional AI automation.';
     const schemaData = buildPageSchema({
       path: '/',
       name: pageTitle,

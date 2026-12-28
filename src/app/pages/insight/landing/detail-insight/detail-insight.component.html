@@ -6,13 +6,14 @@
           <ul class="breadcumb-menu">
             <li><a [routerLink]="'/'">Home</a></li>
             <li><a [routerLink]="'/insight'">Insight</a></li>
-            <li>{{ insight?.title }}</li>
+            <li>{{ insight?.title || 'Insight' }}</li>
           </ul>
         </div>
       </div>
     </div>
-    <app-hero [insight]="insight"></app-hero>
+
     @if (insight) {
+      <app-hero [insight]="insight"></app-hero>
       <div class="about-area-13 overflow-hidden mt-60 mb-60">
         <div class="container">
           <div class="row justify-content-end">
@@ -51,6 +52,25 @@
           />
         </div>
       </div>
+    } @else {
+      <section class="about-area-13 overflow-hidden mt-60 mb-60">
+        <div class="container text-center">
+          <div class="title-area mb-0">
+            <h1 class="sec-title">
+              {{ errorMessage ? 'Insight Unavailable' : 'Loading Insight...' }}
+            </h1>
+            @if (errorMessage) {
+              <p class="sec-text mb-30">{{ errorMessage }}</p>
+              <a [routerLink]="['/insight']" class="btn">
+                <span class="link-effect">
+                  <span class="effect-1">Back to Insights</span>
+                  <span class="effect-1">Back to Insights</span>
+                </span>
+              </a>
+            }
+          </div>
+        </div>
+      </section>
     }
   </div>
 </article>

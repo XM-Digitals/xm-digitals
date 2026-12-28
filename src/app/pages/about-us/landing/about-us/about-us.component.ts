@@ -73,7 +73,7 @@ export class AboutUsComponent implements OnInit, OnDestroy {
   ngOnInit(): void {
     const pagePath = '/about-us/';
     const pageTitle = formatSeoTitle('About Us');
-    const pageDesc = 'Learn more about XM Digitals — a digital agency and technology partner in Jakarta delivering creative, web & app development, digital growth, and AI automation.';
+    const pageDesc = 'XM Digitals is a digital agency and technology partner in Jakarta delivering creative, web & app development, digital growth, and AI automation.';
 
     const schemaData = buildPageSchema({
       path: pagePath,

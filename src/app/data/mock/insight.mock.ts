@@ -90,7 +90,7 @@ export const MOCK_INSIGHT: GetInsight = {
       description: 'We design multi-layered Anti-Reverse Engineering (Anti-REA) defenses across web, mobile, and backend APIs to protect proprietary business logic, prevent unauthorized scraping, and block runtime tampering.',
       outcomeTitle: 'What is Anti-REA Architecture?',
       outcomeDescription: 'Anti-Reverse Engineering (Anti-REA) combines client-side code hardening, runtime integrity checks, and server-side behavioral validation to stop attackers from decompiling, cloning, or exploiting application workflows.',
-      metaTitle: 'Anti-REA Mitigation Strategies Across Frontend and Backend | XM Digitals',
+      metaTitle: 'Anti-REA Mitigation Strategies | XM Digitals',
       metaDescription: 'Learn how layered Anti-Reverse Engineering (Anti-REA) protections secure frontend bundles, mobile binaries, and backend APIs against decompilation, tampering, and automated abuse.',
       contentDescription: 'Hardening client applications & backend APIs against inspection, tampering, exploitation.',
       content: `
@@ -166,7 +166,7 @@ export const MOCK_INSIGHT: GetInsight = {
       description: 'A practical engineering guide on installing and using Google Chrome’s Modern Web Guidance skill to stop AI coding agents from generating nested div-soup, manual positioning scripts, and outdated frontend patterns—without interfering with your framework architecture.',
       outcomeTitle: 'What is Modern Web Guidance?',
       outcomeDescription: 'Modern Web Guidance is not a JavaScript library or CSS framework that adds bundle overhead—it is a curated collection of Markdown technical guides (.agents/skills/) read by AI coding agents before writing code so they leverage native, Baseline-verified browser capabilities.',
-      metaTitle: 'Semantic Over Div Soup: Upgrading AI Agents with Modern Web Guidance | XM Digitals',
+      metaTitle: 'Semantic Web Guidance for AI Agents | XM Digitals',
       metaDescription: 'Fix AI-generated div soup and legacy code with Google Modern Web Guidance. Step-by-step setup for Antigravity, Claude Code, and Windsurf for semantic HTML.',
       contentDescription: 'Practical tutorial on installing Google Modern Web Guidance to eliminate AI-generated div soup, legacy CSS/JS workarounds, and security gaps.',
       content: `
@@ -257,7 +257,7 @@ export const MOCK_INSIGHT: GetInsight = {
       description: 'A technical deep dive into AI uncensorship, weight abliteration, and how weight-level alignment removal differs from prompt-level jailbreaking, prompt injection, and base pre-trained models.',
       outcomeTitle: 'What is AI Uncensorship?',
       outcomeDescription: 'AI uncensorship is the weight-level or activation-level removal of a Large Language Model’s safety refusal mechanism—causing the model to treat all prompts purely as statistical token-prediction tasks without built-in moderation filters.',
-      metaTitle: 'AI Uncensorship & Abliteration vs. Jailbreaking Explained | XM Digitals',
+      metaTitle: 'AI Uncensorship & Jailbreaking | XM Digitals',
       metaDescription: 'Explore how AI uncensorship and weight abliteration work under the hood, how they differ from jailbreaking and prompt injection, and how to secure enterprise AI.',
       contentDescription: 'Technical breakdown of AI uncensorship, abliteration mechanics, jailbreaking differences, and defense-in-depth AI security.',
       content: `
@@ -372,7 +372,7 @@ export const MOCK_INSIGHT: GetInsight = {
       description: 'We architect Server-Driven UI (SDUI) systems for iOS, Android, and cross-platform mobile apps — enabling teams to ship layout updates, dynamic campaigns, and personalized user journeys instantly without waiting for app store review cycles.',
       outcomeTitle: 'What is Server-Driven UI (SDUI)?',
       outcomeDescription: 'Server-Driven UI shifts layout structure, component hierarchy, and action definitions from hardcoded mobile binaries to structured backend payloads rendered dynamically by native client components.',
-      metaTitle: 'Building Scalable Mobile Apps with Server-Driven UI (SDUI) | XM Digitals',
+      metaTitle: 'Scalable Mobile Apps with SDUI | XM Digitals',
       metaDescription: 'Discover how Server-Driven UI (SDUI) accelerates mobile release cycles, enables real-time experimentation, and maintains native performance across iOS and Android.',
       contentDescription: 'Delivering instant UI updates, dynamic workflows, and native mobile performance without app store bottlenecks.',
       content: `
@@ -445,7 +445,7 @@ export const MOCK_INSIGHT: GetInsight = {
       description: 'We architect event-driven serverless systems that scale automatically from zero to peak demand, eliminate idle infrastructure overhead, and streamline cloud operations for modern digital products.',
       outcomeTitle: 'What is Modern Serverless Architecture?',
       outcomeDescription: 'Serverless architecture combines managed compute functions, event buses, and elastic data stores so engineering teams focus on business logic while cloud infrastructure scales and bills strictly by actual execution.',
-      metaTitle: 'Serverless Architecture Patterns for Cloud-Native Apps | XM Digitals',
+      metaTitle: 'Serverless Architecture Patterns | XM Digitals',
       metaDescription: 'Explore proven serverless architecture patterns, event-driven workflows, and cost-optimization strategies for building resilient cloud-native applications.',
       contentDescription: 'Designing event-driven, auto-scaling cloud backends with zero idle infrastructure overhead.',
       content: `
@@ -612,7 +612,7 @@ export const MOCK_INSIGHT: GetInsight = {
       description: 'We deploy privacy-first computer vision and spatial analytics solutions that transform existing CCTV infrastructure into real-time operational intelligence for retail stores, restaurants, and hospitality venues.',
       outcomeTitle: 'What is Smart Space Intelligence?',
       outcomeDescription: 'Smart Space Intelligence applies edge computer vision models to analyze footfall, queue dynamics, table turnover, and zone engagement without storing personally identifiable facial data.',
-      metaTitle: 'Computer Vision in Retail & Hospitality Space Intelligence | XM Digitals',
+      metaTitle: 'Computer Vision in Retail & Hospitality | XM Digitals',
       metaDescription: 'Learn how computer vision turns physical retail and hospitality spaces into measurable operational intelligence — optimizing footfall, queue times, and floor layouts.',
       contentDescription: 'Turning physical venues into measurable, data-driven operational environments with privacy-first AI.',
       content: `
@@ -676,7 +676,7 @@ export const MOCK_INSIGHT: GetInsight = {
       description: 'We engineer modern web platforms using hybrid rendering (SSG/SSR/CSR), Core Web Vitals optimization, and structured schema architecture so search engines and AI discovery engines index every page cleanly and fast.',
       outcomeTitle: 'What is Hybrid Rendering for Technical SEO?',
       outcomeDescription: 'Hybrid rendering combines static prerendering (SSG) for evergreen pages, server-side rendering (SSR) for dynamic content, and client-side hydration (CSR) for interactive features — maximizing both crawlability and runtime speed.',
-      metaTitle: 'Technical SEO & Hybrid Rendering Architecture for Growth | XM Digitals',
+      metaTitle: 'Technical SEO & Hybrid Rendering | XM Digitals',
       metaDescription: 'Discover how combining hybrid rendering (SSG/SSR), Core Web Vitals optimization, and structured JSON-LD schema builds a resilient foundation for organic search growth.',
       contentDescription: 'Engineering fast, crawlable, and structured web architectures built for sustainable organic growth.',
       content: `

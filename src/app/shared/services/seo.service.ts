@@ -13,6 +13,8 @@ export interface SeoData {
   type?: 'website' | 'article';
   author?: string;
   robots?: string;
+  /** Set false untuk halaman noindex seperti 404 agar canonical dihapus. */
+  canonical?: boolean;
   schema?: Record<string, any> | Record<string, any>[];
 }
 
@@ -57,7 +59,11 @@ export class SeoService {
     this.updateMetaTags({ ...data, url: finalUrl }, fullTitle);
 
     // 4. Update Canonical (100% sinkron dengan sitemap.xml & GitHub Pages trailing slash)
-    this.updateCanonical(finalUrl);
+    if (data.canonical === false) {
+      this.removeCanonical();
+    } else {
+      this.updateCanonical(finalUrl);
+    }
 
     // 5. Update JSON-LD
     if (data.schema) {
@@ -68,7 +74,7 @@ export class SeoService {
   }
 
   private updateMetaTags(data: SeoData, fullTitle: string): void {
-    const description = data.description || '';
+    const description = this.clampMetaDescription(data.description || '');
     const imageUrl = this.getAbsoluteUrl(data.image || 'assets/images/xm-digitals-center.png');
 
     const tags: any[] = [
@@ -107,14 +113,29 @@ export class SeoService {
   }
 
   private updateCanonical(url: string): void {
-    const head = this.dom.head;
-    const existingLinks = head.querySelectorAll('link[rel="canonical"]');
-    existingLinks.forEach(el => head.removeChild(el));
+    this.removeCanonical();
 
     const link = this.dom.createElement('link');
     link.setAttribute('rel', 'canonical');
     link.setAttribute('href', url);
-    head.appendChild(link);
+    this.dom.head.appendChild(link);
+  }
+
+  private removeCanonical(): void {
+    const existingLinks = this.dom.head.querySelectorAll('link[rel="canonical"]');
+    existingLinks.forEach(el => this.dom.head.removeChild(el));
+  }
+
+  private clampMetaDescription(description: string): string {
+    const clean = description.replace(/\s+/g, ' ').trim();
+    const maxLength = 158;
+    if (clean.length <= maxLength) return clean;
+
+    const cut = clean.slice(0, maxLength - 1);
+    const lastSpace = cut.lastIndexOf(' ');
+    const trimmed = (lastSpace > 0 ? cut.slice(0, lastSpace) : cut)
+      .replace(/[.,;:!?\-\s]+$/g, '');
+    return `${trimmed}…`;
   }
 
   private updateJsonLd(schema: Record<string, any> | Record<string, any>[]): void {

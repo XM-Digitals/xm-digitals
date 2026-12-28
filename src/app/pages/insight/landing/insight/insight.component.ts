@@ -8,6 +8,7 @@ import { SeoService } from '../../../../shared/services/seo.service';
 import { buildPageSchema, formatSeoTitle, toImageUrl, toOgImageUrl, toPageUrl } from '../../../../shared/services/seo-schema';
 import { ListInsight } from '../../../../core/domain/insight.domain';
 import { GetListInsightUsecase } from '../../../../core/usecase/get-list-insight.usecase';
+import { LIST_MOCK_INSIGHT } from '../../../../data/mock/insight.mock';
 
 @Component({
   selector: 'app-insight',
@@ -45,15 +46,21 @@ export class InsightComponent implements OnInit, OnDestroy {
     this.getListInsightUsecase.execute().pipe(takeUntil(this.destroy$)).subscribe({
       next: (response) => {
         this.listInsights = Array.isArray(response?.data) ? response.data : [];
+        if (!this.listInsights.length) {
+          this.listInsights = LIST_MOCK_INSIGHT.data;
+        }
         this.isLoading = false;
         this.updateSeoMetadata(this.listInsights);
         this.cdr.markForCheck();
       },
       error: (err: unknown) => {
+        // Fallback ke konten mock agar halaman insight tetap berisi saat API gangguan.
+        this.listInsights = LIST_MOCK_INSIGHT.data;
         this.isLoading = false;
-        this.errorMessage =
-          err instanceof Error ? err.message : 'Failed to load insights.';
+        this.errorMessage = '';
+        this.updateSeoMetadata(this.listInsights);
         this.cdr.markForCheck();
+        console.warn('Failed to load insights, using fallback data:', err);
       }
     });
   }

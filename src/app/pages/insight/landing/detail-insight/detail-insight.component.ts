@@ -1,5 +1,5 @@
 import { ChangeDetectorRef, Component, OnDestroy, OnInit, ViewEncapsulation, ChangeDetectionStrategy } from '@angular/core';
-import { ActivatedRoute, Router, RouterLink } from '@angular/router';
+import { ActivatedRoute, RouterLink } from '@angular/router';
 import { Subject, takeUntil } from 'rxjs';
 
 import { HeroComponent } from '../../components/hero/hero.component';
@@ -27,7 +27,6 @@ export class DetailInsightComponent implements OnInit, OnDestroy {
   constructor(
     private seo: SeoService,
     private route: ActivatedRoute,
-    private router: Router,
     private getInsightDetailUsecase: GetInsightDetailUsecase,
     private cdr: ChangeDetectorRef
   ) {}
@@ -37,7 +36,7 @@ export class DetailInsightComponent implements OnInit, OnDestroy {
       const slug = params.get('slug')?.trim();
 
       if (!slug) {
-        this.router.navigate(['/']);
+        this.setErrorState('The requested insight could not be found.', 'Insight Not Found');
         return;
       }
 
@@ -53,29 +52,50 @@ export class DetailInsightComponent implements OnInit, OnDestroy {
 
     this.getInsightDetailUsecase.execute({ slug }).pipe(takeUntil(this.destroy$)).subscribe({
       next: (response) => {
-        this.isLoading = false;
         const detailItem = Array.isArray(response?.data)
           ? response.data[0]
           : undefined;
 
         if (!detailItem) {
-          this.cdr.markForCheck();
-          this.router.navigate(['/']);
+          this.setErrorState('The requested insight could not be found.', 'Insight Not Found');
           return;
         }
 
-        this.insight = detailItem;
-        this.seoUpdate(this.insight);
-        this.cdr.markForCheck();
+        this.applyInsight(detailItem);
       },
-      error: (err: unknown) => {
-        this.isLoading = false;
-        this.errorMessage =
-          err instanceof Error ? err.message : 'Failed to load insight detail.';
-        this.cdr.markForCheck();
-        this.router.navigate(['/']);
+      error: () => {
+        this.setErrorState(
+          'Unable to load this insight right now. Please try again later.',
+          'Insight Unavailable'
+        );
       }
     });
+  }
+
+  private applyInsight(insight: Insight): void {
+    this.isLoading = false;
+    this.errorMessage = '';
+    this.insight = insight;
+    this.seoUpdate(insight);
+    this.cdr.markForCheck();
+  }
+
+  /**
+   * Jangan redirect ke homepage saat detail gagal dimuat. Redirect dari route
+   * yang sedang di-prerender akan menghasilkan halaman "Redirecting to /" dan
+   * merusak SEO. Tampilkan state error dengan noindex pada URL aslinya.
+   */
+  private setErrorState(message: string, title: string): void {
+    this.isLoading = false;
+    this.insight = undefined;
+    this.errorMessage = message;
+    this.seo.update({
+      title: formatSeoTitle(title),
+      description: message,
+      robots: 'noindex, follow',
+      canonical: false,
+    });
+    this.cdr.markForCheck();
   }
 
   private seoUpdate(insight: Insight): void {
@@ -101,7 +121,7 @@ export class DetailInsightComponent implements OnInit, OnDestroy {
       extraNodes: [
         articleNode({
           path: articlePath,
-          headline: pageTitle,
+          headline: insight.title || pageTitle,
           description: pageDesc,
           image: schemaImage,
           datePublished: publishedDate,

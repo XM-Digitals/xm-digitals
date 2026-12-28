@@ -3,7 +3,7 @@ import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 
 import { SeoService } from '../../../../shared/services/seo.service';
-import { buildPageSchema, formatSeoTitle, toImageUrl, toPageUrl } from '../../../../shared/services/seo-schema';
+import { buildPageSchema, formatSeoTitle, toImageUrl, toOgImageUrl, toPageUrl } from '../../../../shared/services/seo-schema';
 import { MOCK_PROJECTS } from '../../../../data/mock/project.mock';
 import { DetailProject } from '../../../../core/domain/project.domain';
 import { HeroDetailComponent } from '../../components/hero-detail/hero-detail.component';
@@ -50,6 +50,7 @@ export class DetailProjectComponent implements OnInit {
     const pageImage = toImageUrl(
       detailProject.bannerDetail || detailProject.banner || 'xm-digitals-center.png'
     );
+    const ogImage = toOgImageUrl(pageImage);
 
     const schemaData = buildPageSchema({
       path: pagePath,
@@ -66,7 +67,7 @@ export class DetailProjectComponent implements OnInit {
     this.seo.update({
       title: pageTitle,
       description: pageDesc,
-      image: pageImage,
+      image: ogImage,
       url: toPageUrl(pagePath),
       type: 'website',
       schema: schemaData,

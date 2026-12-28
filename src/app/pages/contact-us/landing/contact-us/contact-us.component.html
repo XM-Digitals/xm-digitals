@@ -1,23 +1,100 @@
 <div class="landing-contact-us">
-  <div class="cta-area-1 overflow-hidden bg-theme space">
+  <div class="contact-video-wrapper">
+    <video class="background-video" muted loop playsinline autoplay>
+      <source src="assets/videos/xm-dark2.mp4" type="video/mp4">
+      Your browser does not support the video tag.
+    </video>
+  </div>
+  <section class="contact-form-section space">
     <div class="container">
-      <div class="row justify-content-center">
-        <div class="col-xl-8 col-lg-10">
-          <div class="title-area text-center mt-40 mb-0">
-            <h2 class="sec-title">Hi, there..</h2>
-            <h3 class="sec-title">Looking forward to meet you soon!</h3>
-            <h4 class="sec-title">Contact Us page is on the way</h4>
-            <div class="btn-group justify-content-center">
-              <a [routerLink]="'/'" class="btn mt-40 mb-40">
-                <span class="link-effect">
-                  <span class="effect-1">Back to Home</span>
-                  <span class="effect-1">Back to Home</span>
+      <div class="row justify-content-between align-items-start gy-5 mt-30 mb-40">
+        <div class="col-lg-5">
+          <div class="contact-left">
+            <h1 class="sec-title mt-5">Contact XM Digitals</h1>
+            <p class="contact-desc">
+              Planning a digital project? Reach out for web &amp; app development,
+              SEO, digital growth, and AI-powered automation — tell us about your
+              goals and our team will respond within one business day.
+            </p>
+            <ul class="contact-points">
+              <li>
+                <span class="check-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" width="24" height="24"><path d="M9.00016 16.1701L4.83016 12.0001L3.41016 13.4101L9.00016 19.0001L21.0002 7.00009L19.5902 5.59009L9.00016 16.1701Z" fill="currentColor"/></svg>
                 </span>
-              </a>
+                Discuss your project and business goals
+              </li>
+              <li>
+                <span class="check-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" width="24" height="24"><path d="M9.00016 16.1701L4.83016 12.0001L3.41016 13.4101L9.00016 19.0001L21.0002 7.00009L19.5902 5.59009L9.00016 16.1701Z" fill="currentColor"/></svg>
+                </span>
+                Find the right digital solution for your team
+              </li>
+              <li>
+                <span class="check-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" width="24" height="24"><path d="M9.00016 16.1701L4.83016 12.0001L3.41016 13.4101L9.00016 19.0001L21.0002 7.00009L19.5902 5.59009L9.00016 16.1701Z" fill="currentColor"/></svg>
+                </span>
+                Get a response within one business day
+              </li>
+            </ul>
+            <div class="contact-alt">
+              <p>Prefer WhatsApp or email?</p>
+              <div class="contact-alt-links">
+                <a [href]="whatsappUrl" target="_blank" rel="noopener noreferrer" class="link-btn">
+                  <span class="link-effect">
+                    <span class="effect-1">Chat on WhatsApp</span>
+                    <span class="effect-1">Chat on WhatsApp</span>
+                  </span>
+                  <img src="assets/images/icon/arrow-left-top.svg" alt="">
+                </a>
+                <a [href]="emailHref" class="link-btn">
+                  <span class="link-effect">
+                    <span class="effect-1">Email Us</span>
+                    <span class="effect-1">Email Us</span>
+                  </span>
+                  <img src="assets/images/icon/arrow-left-top.svg" alt="">
+                </a>
+              </div>
             </div>
           </div>
         </div>
+
+        <div class="col-lg-6">
+          <form class="contact-form" (submit)="onSubmit($event)" novalidate>
+            <div class="form-group" style="display:none" aria-hidden="true">
+              <label for="companyWebsite">Website</label>
+              <input id="companyWebsite" type="text" name="_honey" tabindex="-1" autocomplete="off">
+            </div>
+            <div class="form-group">
+              <label for="fullName">Full name</label>
+              <input id="fullName" type="text" name="fullName" placeholder="John Doe" class="form-control" autocomplete="name" required maxlength="100">
+            </div>
+            <div class="form-group">
+              <label for="email">Work email</label>
+              <input id="email" type="email" name="email" placeholder="john@acme.com" class="form-control" autocomplete="email" required maxlength="254">
+            </div>
+            <div class="form-group">
+              <label for="message">How can we help?</label>
+              <textarea id="message" name="message" rows="5" placeholder="I'm planning a website / app / digital growth project and would like to discuss..." class="form-control" required maxlength="3000"></textarea>
+            </div>
+            <button type="submit" class="btn" [disabled]="submitStatus() === 'sending'">
+              <span class="link-effect">
+                <span class="effect-1">{{ submitStatus() === 'sending' ? 'Sending...' : 'Send message' }}</span>
+                <span class="effect-1">{{ submitStatus() === 'sending' ? 'Sending...' : 'Send message' }}</span>
+              </span>
+            </button>
+
+            @if (submitMessage()) {
+              <p class="form-status" [class.is-success]="submitStatus() === 'success'" [class.is-error]="submitStatus() === 'error'" aria-live="polite">
+                {{ submitMessage() }}
+              </p>
+            }
+
+            <p class="form-privacy-note">
+              By submitting this form, you agree to be contacted by XM Digitals regarding your inquiry. Your information is used only for follow-up and will not be sold.
+            </p>
+          </form>
+        </div>
       </div>
     </div>
-  </div>
+  </section>
 </div>

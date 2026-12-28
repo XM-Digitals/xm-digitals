@@ -4,7 +4,7 @@ import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 
 import { HeroDetailComponent } from '../../components/hero-detail/hero-detail.component';
 import { SeoService } from '../../../../shared/services/seo.service';
-import { buildPageSchema, formatSeoTitle, serviceNode, toImageUrl, toPageUrl } from '../../../../shared/services/seo-schema';
+import { buildPageSchema, formatSeoTitle, serviceNode, toImageUrl, toOgImageUrl, toPageUrl } from '../../../../shared/services/seo-schema';
 import { MOCK_DETAIL_SERVICE } from '../../../../data/mock/service.mock';
 import { DetailService } from '../../../../core/domain/service.domain';
 
@@ -53,6 +53,7 @@ export class DetailServicesComponent implements OnInit {
     const pageTitle = formatSeoTitle(detailService.metaTitle || 'Service Detail');
     const pageDesc = detailService.metaDescription || 'Default description for XM Digitals services.';
     const pageImage = toImageUrl(detailService.banner);
+    const ogImage = toOgImageUrl(pageImage);
 
     const parentLabel = detailService.slug
       .split('-')
@@ -74,7 +75,7 @@ export class DetailServicesComponent implements OnInit {
           path: pagePath,
           name: pageTitle,
           description: pageDesc,
-          serviceType: pageTitle,
+          serviceType: detailService.title || pageTitle,
           image: pageImage,
         }),
       ],
@@ -83,7 +84,7 @@ export class DetailServicesComponent implements OnInit {
     this.seo.update({
       title: pageTitle,
       description: pageDesc,
-      image: pageImage,
+      image: ogImage,
       url: toPageUrl(pagePath),
       type: 'website',
       schema: schemaData

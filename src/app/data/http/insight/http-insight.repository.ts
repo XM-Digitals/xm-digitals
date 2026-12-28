@@ -1,7 +1,7 @@
 import { Injectable } from '@angular/core';
-import { HttpClient, HttpParams } from '@angular/common/http';
-import { Observable, throwError } from 'rxjs';
-import { catchError, map } from 'rxjs/operators';
+import { HttpClient, HttpErrorResponse, HttpParams } from '@angular/common/http';
+import { MonoTypeOperatorFunction, Observable, throwError, timer } from 'rxjs';
+import { catchError, map, retry } from 'rxjs/operators';
 
 import { Environment } from '../../../../environments/environment';
 import { GetInsight, GetListInsight } from '../../../core/domain/insight.domain';
@@ -28,6 +28,30 @@ export class HttpInsightRepository extends InsightRepository {
     super();
   }
 
+  /**
+   * Retry transient failures (network errors, Cloudflare rate limits, 5xx).
+   * Prerender requests several insight pages in parallel, so a short backoff
+   * prevents a transient 429 from producing an empty/invalid static page.
+   */
+  private retryTransient<T>(): MonoTypeOperatorFunction<T> {
+    return retry<T>({
+      count: 4,
+      delay: (error: unknown, retryCount: number) => {
+        if (!this.isTransientError(error)) {
+          return throwError(() => error);
+        }
+        const baseDelay = 2000 * Math.pow(2, retryCount - 1);
+        const jitter = Math.floor(Math.random() * 500);
+        return timer(baseDelay + jitter);
+      },
+    });
+  }
+
+  private isTransientError(error: unknown): boolean {
+    if (!(error instanceof HttpErrorResponse)) return false;
+    return error.status === 0 || error.status === 429 || error.status >= 500;
+  }
+
   getListInsight(params?: GetListInsightParams): Observable<GetListInsight> {
     let httpParams = new HttpParams();
 
@@ -43,6 +67,7 @@ export class HttpInsightRepository extends InsightRepository {
       }
       return this.listMapper.mapData(res);
     }),
+    this.retryTransient(),
     catchError((err: unknown) => {
       const message =
         err instanceof Error ? err.message : 'Unable to fetch insight list.';
@@ -60,6 +85,7 @@ export class HttpInsightRepository extends InsightRepository {
       }
       return this.detailMapper.mapData(res);
     }),
+    this.retryTransient(),
     catchError((err: unknown) => {
       const message =
         err instanceof Error ? err.message : 'Unable to fetch insight detail.';

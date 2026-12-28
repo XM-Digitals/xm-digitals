@@ -4,6 +4,19 @@
     img {
       width: 50%;
     }
+
+    h1 {
+      margin-bottom: 20px;
+      font-size: 48px;
+      line-height: 1.2;
+      letter-spacing: -1px;
+    }
+
+    @media (max-width: 767px) {
+      h1 {
+        font-size: 36px;
+      }
+    }
   }
 
 }

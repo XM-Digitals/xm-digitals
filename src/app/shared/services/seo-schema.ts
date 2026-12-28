@@ -20,12 +20,60 @@ export interface PageSchemaInput {
 export const SITE_URL = 'https://xmdigitals.com';
 export const SITE_NAME = 'XM Digitals';
 export const SITE_LOGO_URL = `${SITE_URL}/assets/images/xm-digitals-center.png`;
+export const SITE_EMAIL = 'hello@xmdigitals.com';
+export const SITE_PHONE = '+62-818-0660-3068';
 export const SITE_ORGANIZATION_ID = `${SITE_URL}/#organization`;
 export const SITE_LOCALBUSINESS_ID = `${SITE_URL}/#localbusiness`;
 export const SITE_WEBSITE_ID = `${SITE_URL}/#website`;
 
+const SITE_LOGO_WIDTH = 1012;
+const SITE_LOGO_HEIGHT = 1008;
+
+const SITE_SOCIAL_PROFILES = [
+  'https://twitter.com/xmdigitals-indonesia',
+  'https://linkedin.com/company/xmdigitals-indonesia',
+  'https://instagram.com/xmdigitals-indonesia',
+];
+
+// Social crawlers are most reliable with JPEG/PNG. Map WebP assets to their
+// existing raster equivalents instead of pointing OG tags at .webp files.
+const OG_IMAGE_FALLBACKS: Record<string, string> = {
+  '/assets/images/xm-creative-big.webp': '/assets/images/xm-creative-big.png',
+  '/assets/images/xm-tech-big.webp': '/assets/images/xm-tech-big.png',
+  '/assets/images/xm-ai-big.webp': '/assets/images/xm-ai-big.jpg',
+  '/assets/images/xm-growth-big.webp': '/assets/images/xm-growth-big.jpg',
+  '/client/project-paramount-legal-permit.webp': '/client/project-paramount-legal-permit.jpg',
+  '/client/project-truckgateway-and-hoc-basf.webp': '/client/project-truckgateway-and-hoc-basf.jpg',
+};
+
+const MAX_TITLE_LENGTH = 65;
+
+function truncateTitle(title: string): string {
+  if (title.length <= MAX_TITLE_LENGTH) return title;
+  const cut = title.slice(0, MAX_TITLE_LENGTH - 1);
+  const lastSpace = cut.lastIndexOf(' ');
+  const trimmed = (lastSpace > 0 ? cut.slice(0, lastSpace) : cut).trim();
+  return trimmed.length > MAX_TITLE_LENGTH ? trimmed.slice(0, MAX_TITLE_LENGTH) : trimmed;
+}
+
 export function formatSeoTitle(title: string): string {
-  return title.includes(SITE_NAME) ? title : `${title} | ${SITE_NAME}`;
+  const clean = title.trim();
+  const brandSuffix = ` | ${SITE_NAME}`;
+
+  // Judul yang sudah berakhir dengan brand (sering berasal dari metaTitle API/CMS)
+  // dibersihkan agar panjang total tidak melebihi batas SEO.
+  if (clean.endsWith(brandSuffix)) {
+    const base = clean.slice(0, clean.length - brandSuffix.length).trim();
+    if (base.length <= MAX_TITLE_LENGTH) return base;
+    return truncateTitle(base);
+  }
+
+  if (clean.includes(SITE_NAME)) return truncateTitle(clean);
+  const withBrand = ` | ${SITE_NAME}`;
+  if (clean.length + withBrand.length <= MAX_TITLE_LENGTH) {
+    return `${clean}${withBrand}`;
+  }
+  return truncateTitle(clean);
 }
 
 /**
@@ -57,7 +105,13 @@ export function toImageUrl(raw?: string, fallback = SITE_LOGO_URL): string {
 }
 
 export function toOgImageUrl(imageUrl: string): string {
-  return imageUrl.replace(/\.webp$/i, '.jpg');
+  const normalized = toImageUrl(imageUrl);
+  const pathname = normalized.replace(SITE_URL, '');
+  const fallbackPath =
+    OG_IMAGE_FALLBACKS[pathname] ??
+    (pathname.startsWith('/insight/') ? pathname.replace(/\.webp$/i, '.jpg') : pathname);
+
+  return `${SITE_URL}${fallbackPath}`;
 }
 
 export function organizationNode(): SchemaNode {
@@ -69,21 +123,28 @@ export function organizationNode(): SchemaNode {
     logo: {
       '@type': 'ImageObject',
       url: SITE_LOGO_URL,
-      width: 600,
-      height: 60,
+      width: SITE_LOGO_WIDTH,
+      height: SITE_LOGO_HEIGHT,
     },
     description:
       'End-to-end digital solutions to help businesses build their online presence, operate efficiently, and grow sustainably.',
+    email: SITE_EMAIL,
+    telephone: SITE_PHONE,
     address: {
       '@type': 'PostalAddress',
+      streetAddress: 'Plaza Oleos, 5th Floor',
       addressLocality: 'Jakarta',
       addressCountry: 'ID',
     },
-    sameAs: [
-      'https://twitter.com/xmdigitals-indonesia',
-      'https://linkedin.com/company/xmdigitals-indonesia',
-      'https://instagram.com/xmdigitals-indonesia',
-    ],
+    contactPoint: {
+      '@type': 'ContactPoint',
+      telephone: SITE_PHONE,
+      email: SITE_EMAIL,
+      contactType: 'customer service',
+      areaServed: 'ID',
+      availableLanguage: ['English', 'Indonesian'],
+    },
+    sameAs: SITE_SOCIAL_PROFILES,
   };
 }
 
@@ -94,12 +155,16 @@ export function localBusinessNode(): SchemaNode {
     name: SITE_NAME,
     url: `${SITE_URL}/`,
     image: SITE_LOGO_URL,
+    email: SITE_EMAIL,
+    telephone: SITE_PHONE,
     address: {
       '@type': 'PostalAddress',
+      streetAddress: 'Plaza Oleos, 5th Floor',
       addressLocality: 'Jakarta',
       addressCountry: 'ID',
     },
     parentOrganization: { '@id': SITE_ORGANIZATION_ID },
+    sameAs: SITE_SOCIAL_PROFILES,
   };
 }
 
