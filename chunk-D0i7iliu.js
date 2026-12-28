@@ -1,1 +1,0 @@
-import{Kt as t,L as Re,pt as le}from"./main-GLA5JTU2.js";var o=class t$1{constructor(e){this.repository=e}repository;execute(e){return this.repository.getListInsight(e)}static ɵfac=function(a){return new(a||t$1)(Re(t))};static ɵprov=le({token:t$1,factory:t$1.ɵfac,providedIn:`root`})};export{o as t};
