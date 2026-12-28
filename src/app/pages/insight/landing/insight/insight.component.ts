@@ -5,6 +5,7 @@ import { Subject, takeUntil } from 'rxjs';
 
 import { CdnImageDirective } from '../../../../shared/directive/cdn-image.directive';
 import { SeoService } from '../../../../shared/services/seo.service';
+import { buildPageSchema, formatSeoTitle, toImageUrl, toOgImageUrl, toPageUrl } from '../../../../shared/services/seo-schema';
 import { ListInsight } from '../../../../core/domain/insight.domain';
 import { GetListInsightUsecase } from '../../../../core/usecase/get-list-insight.usecase';
 
@@ -58,65 +59,40 @@ export class InsightComponent implements OnInit, OnDestroy {
   }
 
   private updateSeoMetadata(items: ListInsight[]): void {
-    const insightUrl = 'https://xmdigitals.com/insight';
-    const pageTitle = 'Insights | XM Digitals';
+    const pagePath = '/insight/';
+    const pageTitle = formatSeoTitle('Insights');
     const pageDesc = 'Latest trends in AI, Technology, Software Architecture, and Digital Growth by XM Digitals.';
+    const schemaImage = toImageUrl(items?.[0]?.banner);
+    const ogImage = toOgImageUrl(schemaImage);
 
-    const firstBanner = items?.[0]?.banner;
-    const cleanBanner = firstBanner ? firstBanner.replace(/^\/+/, '') : 'assets/images/xm-digitals-center.png';
-    const schemaImage = cleanBanner.startsWith('http')
-      ? cleanBanner
-      : `https://xmdigitals.com/${cleanBanner}`;
-
-    const ogImage = schemaImage.replace(/\.webp$/i, '.jpg');
-
-    const schemaData = [
-      {
-        "@context": "https://schema.org",
-        "@type": "CollectionPage",
-        "@id": `${insightUrl}#collection`,
-        "url": insightUrl,
-        "name": pageTitle,
-        "description": pageDesc,
-        "image": schemaImage,
-        "isPartOf": {
-          "@id": "https://xmdigitals.com/#website"
+    const schemaData = buildPageSchema({
+      path: pagePath,
+      name: pageTitle,
+      description: pageDesc,
+      type: 'CollectionPage',
+      image: schemaImage,
+      breadcrumbs: [
+        { name: 'Home', path: '/' },
+        { name: 'Insights', path: pagePath },
+      ],
+      pageOverrides: {
+        mainEntity: {
+          '@type': 'ItemList',
+          itemListElement: items.map((item, index) => ({
+            '@type': 'ListItem',
+            position: index + 1,
+            url: toPageUrl(`/insight/${item.slug}/`),
+            name: item.title,
+          })),
         },
-        "mainEntity": {
-          "@type": "ItemList",
-          "itemListElement": items.map((item, index) => ({
-            "@type": "ListItem",
-            "position": index + 1,
-            "url": `https://xmdigitals.com/insight/${item.slug}`,
-            "name": item.title
-          }))
-        }
       },
-      {
-        "@context": "https://schema.org",
-        "@type": "BreadcrumbList",
-        "itemListElement": [
-          {
-            "@type": "ListItem",
-            "position": 1,
-            "name": "Home",
-            "item": "https://xmdigitals.com/"
-          },
-          {
-            "@type": "ListItem",
-            "position": 2,
-            "name": "Insights",
-            "item": insightUrl
-          }
-        ]
-      }
-    ];
+    });
 
     this.seo.update({
       title: pageTitle,
       description: pageDesc,
       image: ogImage,
-      url: insightUrl,
+      url: toPageUrl(pagePath),
       schema: schemaData
     });
   }

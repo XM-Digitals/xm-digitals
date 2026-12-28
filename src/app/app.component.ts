@@ -33,7 +33,16 @@ export class AppComponent implements OnInit {
       this.router.events.pipe(
         filter(event => event instanceof NavigationEnd),
         takeUntilDestroyed(this.destroyRef)
-      ).subscribe(() => {
+      ).subscribe((event) => {
+        // Samakan URL di address bar dengan URL hasil serialisasi router (trailing slash)
+        const canonicalUrl = event.urlAfterRedirects;
+        const canonicalPath = canonicalUrl.split(/[?#]/)[0] || '/';
+        if (
+          window.location.pathname !== canonicalPath &&
+          !/\.[a-zA-Z0-9]+$/.test(window.location.pathname)
+        ) {
+          window.history.replaceState(window.history.state, '', canonicalUrl);
+        }
         window.scrollTo(0, 0);
       });
     }

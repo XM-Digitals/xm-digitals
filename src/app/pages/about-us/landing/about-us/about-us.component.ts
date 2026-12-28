@@ -4,6 +4,7 @@ import { RouterLink } from '@angular/router';
 
 import { CdnImageDirective } from '../../../../shared/directive/cdn-image.directive';
 import { SeoService } from '../../../../shared/services/seo.service';
+import { buildPageSchema, formatSeoTitle, SITE_ORGANIZATION_ID, toPageUrl } from '../../../../shared/services/seo-schema';
 import { MOCK_PROJECTS } from '../../../../data/mock/project.mock';
 import { DetailProject } from '../../../../core/domain/project.domain';
 
@@ -70,52 +71,28 @@ export class AboutUsComponent implements OnInit, OnDestroy {
   }
 
   ngOnInit(): void {
-    const aboutUrl = 'https://xmdigitals.com/about-us';
-    const pageTitle = 'About Us | XM Digitals';
+    const pagePath = '/about-us/';
+    const pageTitle = formatSeoTitle('About Us');
     const pageDesc = 'Learn more about XM Digitals — a digital agency and technology partner in Jakarta delivering creative, web & app development, digital growth, and AI automation.';
 
-    const schemaData = [
-      {
-        "@context": "https://schema.org",
-        "@type": "AboutPage",
-        "@id": `${aboutUrl}#aboutpage`,
-        "url": aboutUrl,
-        "name": pageTitle,
-        "description": pageDesc,
-        "isPartOf": {
-          "@id": "https://xmdigitals.com/#website"
-        },
-        "about": {
-          "@id": "https://xmdigitals.com/#organization"
-        },
-        "mainEntity": {
-          "@id": "https://xmdigitals.com/#organization"
-        }
+    const schemaData = buildPageSchema({
+      path: pagePath,
+      name: pageTitle,
+      description: pageDesc,
+      type: 'AboutPage',
+      breadcrumbs: [
+        { name: 'Home', path: '/' },
+        { name: 'About Us', path: pagePath },
+      ],
+      pageOverrides: {
+        mainEntity: { '@id': SITE_ORGANIZATION_ID },
       },
-      {
-        "@context": "https://schema.org",
-        "@type": "BreadcrumbList",
-        "itemListElement": [
-          {
-            "@type": "ListItem",
-            "position": 1,
-            "name": "Home",
-            "item": "https://xmdigitals.com/"
-          },
-          {
-            "@type": "ListItem",
-            "position": 2,
-            "name": "About Us",
-            "item": aboutUrl
-          }
-        ]
-      }
-    ];
+    });
 
     this.seo.update({
       title: pageTitle,
       description: pageDesc,
-      url: aboutUrl,
+      url: toPageUrl(pagePath),
       schema: schemaData
     });
   }

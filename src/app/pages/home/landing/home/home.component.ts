@@ -8,6 +8,7 @@ import { SectionWhyusComponent } from '../../components/section-whyus/section-wh
 import { SectionAiEstimatorComponent } from '../../../../shared/components/section-ai-estimator/section-ai-estimator.component';
 import { PopupAiEstimatorComponent } from '../../../../shared/components/popup-ai-estimator/popup-ai-estimator.component';
 import { SeoService } from '../../../../shared/services/seo.service';
+import { buildPageSchema, formatSeoTitle, toPageUrl } from '../../../../shared/services/seo-schema';
 import { GetService } from '../../../../core/domain/service.domain';
 import { GetInsight } from '../../../../core/domain/insight.domain';
 import { GetWhyUs } from '../../../../core/domain/why-us.domain';
@@ -48,58 +49,19 @@ export class HomeComponent implements OnInit, OnDestroy {
   ) {}
 
   ngOnInit(): void {
-    const schemaData = {
-      "@context": "https://schema.org",
-      "@graph": [
-        {
-          "@type": "Organization",
-          "@id": "https://xmdigitals.com/#organization",
-          "name": "XM Digitals",
-          "url": "https://xmdigitals.com/",
-          "logo": {
-            "@type": "ImageObject",
-            "url": "https://xmdigitals.com/assets/images/xm-digitals-center.png"
-          },
-          "description": "End-to-end digital solutions to help businesses build their online presence, operate efficiently, and grow sustainably.",
-          "address": {
-            "@type": "PostalAddress",
-            "addressLocality": "Jakarta",
-            "addressCountry": "ID"
-          },
-          "sameAs": [
-            "https://twitter.com/xmdigitals-indonesia",
-            "https://linkedin.com/company/xmdigitals-indonesia",
-            "https://instagram.com/xmdigitals-indonesia"
-          ]
-        },
-        {
-          "@type": "LocalBusiness",
-          "@id": "https://xmdigitals.com/#localbusiness",
-          "name": "XM Digitals",
-          "url": "https://xmdigitals.com/",
-          "image": "https://xmdigitals.com/assets/images/xm-digitals-center.png",
-          "address": {
-            "@type": "PostalAddress",
-            "addressLocality": "Jakarta",
-            "addressCountry": "ID"
-          }
-        },
-        {
-          "@type": "WebSite",
-          "@id": "https://xmdigitals.com/#website",
-          "url": "https://xmdigitals.com/",
-          "name": "XM Digitals",
-          "publisher": {
-            "@id": "https://xmdigitals.com/#organization"
-          }
-        }
-      ]
-    };
+    const pageTitle = formatSeoTitle('End-to-End Digital Solutions, Enhanced with AI');
+    const pageDesc = 'XM Digitals helps businesses grow with end-to-end digital solutions — from creative, web & app development, digital growth, to optional AI-powered automation.';
+    const schemaData = buildPageSchema({
+      path: '/',
+      name: pageTitle,
+      description: pageDesc,
+      includeLocalBusiness: true,
+    });
 
     this.seo.update({
-      title: 'End-to-End Digital Solutions, Enhanced with AI',
-      description: 'XM Digitals helps businesses grow with end-to-end digital solutions — from creative, web & app development, digital growth, to optional AI-powered automation.',
-      url: 'https://xmdigitals.com/',
+      title: pageTitle,
+      description: pageDesc,
+      url: toPageUrl('/'),
       schema: schemaData
     });
 

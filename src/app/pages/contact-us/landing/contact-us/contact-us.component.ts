@@ -2,6 +2,7 @@ import { Component, OnInit, ViewEncapsulation, ChangeDetectionStrategy } from '@
 import { RouterLink } from '@angular/router';
 
 import { SeoService } from '../../../../shared/services/seo.service';
+import { buildPageSchema, formatSeoTitle, SITE_ORGANIZATION_ID, toPageUrl } from '../../../../shared/services/seo-schema';
 
 @Component({
   selector: 'app-contact-us',
@@ -15,52 +16,29 @@ export class ContactUsComponent implements OnInit {
   constructor(private seo: SeoService) {}
 
   ngOnInit(): void {
-    const contactUrl = 'https://xmdigitals.com/contact-us';
-    const pageTitle = 'Contact Us | XM Digitals';
+    const pagePath = '/contact-us/';
+    const pageTitle = formatSeoTitle('Contact Us');
     const pageDesc = 'Get in touch with XM Digitals in Jakarta for inquiries, consultations, and end-to-end digital solutions across web, mobile, growth, and AI.';
 
-    const schemaData = [
-      {
-        "@context": "https://schema.org",
-        "@type": "ContactPage",
-        "@id": `${contactUrl}#contactpage`,
-        "url": contactUrl,
-        "name": pageTitle,
-        "description": pageDesc,
-        "isPartOf": {
-          "@id": "https://xmdigitals.com/#website"
-        },
-        "about": {
-          "@id": "https://xmdigitals.com/#organization"
-        },
-        "mainEntity": {
-          "@id": "https://xmdigitals.com/#organization"
-        }
+    const schemaData = buildPageSchema({
+      path: pagePath,
+      name: pageTitle,
+      description: pageDesc,
+      type: 'ContactPage',
+      includeLocalBusiness: true,
+      breadcrumbs: [
+        { name: 'Home', path: '/' },
+        { name: 'Contact Us', path: pagePath },
+      ],
+      pageOverrides: {
+        mainEntity: { '@id': SITE_ORGANIZATION_ID },
       },
-      {
-        "@context": "https://schema.org",
-        "@type": "BreadcrumbList",
-        "itemListElement": [
-          {
-            "@type": "ListItem",
-            "position": 1,
-            "name": "Home",
-            "item": "https://xmdigitals.com/"
-          },
-          {
-            "@type": "ListItem",
-            "position": 2,
-            "name": "Contact Us",
-            "item": contactUrl
-          }
-        ]
-      }
-    ];
+    });
 
     this.seo.update({
       title: pageTitle,
       description: pageDesc,
-      url: contactUrl,
+      url: toPageUrl(pagePath),
       schema: schemaData
     });
   }

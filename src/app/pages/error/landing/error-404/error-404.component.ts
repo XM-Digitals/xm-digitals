@@ -2,6 +2,7 @@ import { Component, OnInit, ViewEncapsulation, ChangeDetectionStrategy } from '@
 import { RouterLink } from '@angular/router';
 
 import { SeoService } from '../../../../shared/services/seo.service';
+import { buildPageSchema, formatSeoTitle, toPageUrl } from '../../../../shared/services/seo-schema';
 
 @Component({
   selector: 'app-error-404',
@@ -15,18 +16,22 @@ export class Error404Component implements OnInit {
   constructor(private seo: SeoService){}
 
   ngOnInit(): void {
-    const schemaData = {
-      "@context": "https://schema.org",
-      "@type": "CollectionPage",
-      "name": "404 | XM Digitals",
-      "description": "404 - Not Found."
-    }
+    const pagePath = '/error-404/';
+    const pageTitle = formatSeoTitle('404');
+    const pageDesc = '404 - Not Found.';
+    const schemaData = buildPageSchema({
+      path: pagePath,
+      name: pageTitle,
+      description: pageDesc,
+    });
 
     this.seo.update({
-      title: '404 | XM Digitals',
-      description: '404 - Not Found',
+      title: pageTitle,
+      description: pageDesc,
+      url: toPageUrl(pagePath),
+      robots: 'noindex, follow',
       schema: schemaData
-    }); 
+    });
   }
 
 }

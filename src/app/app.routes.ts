@@ -89,6 +89,15 @@ export const routes: Routes = [
     ]
   },
   {
+    path: 'use-cases',
+    pathMatch: 'full',
+    redirectTo: '/insight'
+  },
+  {
+    path: 'use-cases/:slug',
+    redirectTo: ({ params }) => `/insight/${params['slug']}`
+  },
+  {
     path: '**',
     redirectTo: '/error-404'
   }

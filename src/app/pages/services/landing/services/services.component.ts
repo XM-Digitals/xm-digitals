@@ -4,6 +4,7 @@ import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 
 import { HeroComponent } from '../../components/hero/hero.component';
 import { SeoService } from '../../../../shared/services/seo.service';
+import { buildPageSchema, formatSeoTitle, serviceNode, toImageUrl, toPageUrl } from '../../../../shared/services/seo-schema';
 import { MOCK_SERVICE } from '../../../../data/mock/service.mock';
 import { Service } from '../../../../core/domain/service.domain';
 
@@ -47,65 +48,37 @@ export class ServicesComponent implements OnInit {
   private seoUpdate(service: Service): void {
     if (!service) return;
 
-    const serviceUrl = `https://xmdigitals.com/services/${service.slug}`;
-    const pageTitle = service.metaTitle || 'XM Digitals Services';
+    const pagePath = `/services/${service.slug}/`;
+    const pageTitle = formatSeoTitle(service.metaTitle || 'XM Digitals Services');
     const pageDesc = service.metaDescription || 'End-to-end digital solutions by XM Digitals.';
+    const pageImage = toImageUrl(service.banner);
+    const serviceLabel = service.title || pageTitle;
 
-    const rawBanner = service.banner || 'xm-digitals-center.png';
-    const pageImage = rawBanner.startsWith('http')
-      ? rawBanner
-      : `https://xmdigitals.com/assets/images/${rawBanner.replace(/^\/?(assets\/images\/)?/, '')}`;
-
-    const schemaData = [
-      {
-        "@context": "https://schema.org",
-        "@type": "Service",
-        "@id": `${serviceUrl}#service`,
-        "name": pageTitle,
-        "url": serviceUrl,
-        "image": pageImage,
-        "serviceType": service.title || service.metaTitle || "Technology & Software Development",
-        "description": pageDesc,
-        "provider": {
-          "@type": "Organization",
-          "@id": "https://xmdigitals.com/#organization",
-          "name": "XM Digitals",
-          "url": "https://xmdigitals.com/",
-          "logo": {
-            "@type": "ImageObject",
-            "url": "https://xmdigitals.com/assets/images/xm-digitals-center.png"
-          }
-        },
-        "areaServed": {
-          "@type": "Country",
-          "name": "Indonesia"
-        }
-      },
-      {
-        "@context": "https://schema.org",
-        "@type": "BreadcrumbList",
-        "itemListElement": [
-          {
-            "@type": "ListItem",
-            "position": 1,
-            "name": "Home",
-            "item": "https://xmdigitals.com/"
-          },
-          {
-            "@type": "ListItem",
-            "position": 2,
-            "name": service.title || pageTitle,
-            "item": serviceUrl
-          }
-        ]
-      }
-    ];
+    const schemaData = buildPageSchema({
+      path: pagePath,
+      name: pageTitle,
+      description: pageDesc,
+      image: pageImage,
+      breadcrumbs: [
+        { name: 'Home', path: '/' },
+        { name: serviceLabel, path: pagePath },
+      ],
+      extraNodes: [
+        serviceNode({
+          path: pagePath,
+          name: pageTitle,
+          description: pageDesc,
+          serviceType: service.title || 'Technology & Software Development',
+          image: pageImage,
+        }),
+      ],
+    });
 
     this.seo.update({
       title: pageTitle,
       description: pageDesc,
       image: pageImage,
-      url: serviceUrl,
+      url: toPageUrl(pagePath),
       schema: schemaData
     });
   }

@@ -4,6 +4,7 @@ import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 
 import { HeroDetailComponent } from '../../components/hero-detail/hero-detail.component';
 import { SeoService } from '../../../../shared/services/seo.service';
+import { buildPageSchema, formatSeoTitle, serviceNode, toImageUrl, toPageUrl } from '../../../../shared/services/seo-schema';
 import { MOCK_DETAIL_SERVICE } from '../../../../data/mock/service.mock';
 import { DetailService } from '../../../../core/domain/service.domain';
 
@@ -47,79 +48,43 @@ export class DetailServicesComponent implements OnInit {
   private seoUpdate(detailService: DetailService): void {
     if (!detailService) return;
 
-    const parentServiceUrl = `https://xmdigitals.com/services/${detailService.slug}`;
-    const pageUrl = `${parentServiceUrl}/${detailService.detailSlug}`;
-    const pageTitle = detailService.metaTitle || 'Service Detail';
+    const parentServicePath = `/services/${detailService.slug}/`;
+    const pagePath = `${parentServicePath}${detailService.detailSlug}/`;
+    const pageTitle = formatSeoTitle(detailService.metaTitle || 'Service Detail');
     const pageDesc = detailService.metaDescription || 'Default description for XM Digitals services.';
-
-    const rawBanner = detailService.banner || 'xm-digitals-center.png';
-    const pageImage = rawBanner.startsWith('http')
-      ? rawBanner
-      : `https://xmdigitals.com/assets/images/${rawBanner.replace(/^\/?(assets\/images\/)?/, '')}`;
+    const pageImage = toImageUrl(detailService.banner);
 
     const parentLabel = detailService.slug
       .split('-')
       .map(word => word.toUpperCase() === 'XM' ? 'XM' : word.charAt(0).toUpperCase() + word.slice(1))
       .join(' ');
 
-    const schemaData = [
-      {
-        "@context": "https://schema.org",
-        "@type": "Service",
-        "@id": `${pageUrl}#service`,
-        "name": pageTitle,
-        "url": pageUrl,
-        "image": pageImage,
-        "serviceType": pageTitle,
-        "description": pageDesc,
-        "provider": {
-          "@type": "LocalBusiness",
-          "@id": "https://xmdigitals.com/#localbusiness",
-          "name": "XM Digitals",
-          "url": "https://xmdigitals.com/",
-          "image": "https://xmdigitals.com/assets/images/xm-digitals-center.png",
-          "address": {
-            "@type": "PostalAddress",
-            "addressLocality": "Jakarta",
-            "addressCountry": "ID"
-          }
-        },
-        "areaServed": {
-          "@type": "Country",
-          "name": "Indonesia"
-        }
-      },
-      {
-        "@context": "https://schema.org",
-        "@type": "BreadcrumbList",
-        "itemListElement": [
-          {
-            "@type": "ListItem",
-            "position": 1,
-            "name": "Home",
-            "item": "https://xmdigitals.com/"
-          },
-          {
-            "@type": "ListItem",
-            "position": 2,
-            "name": parentLabel,
-            "item": parentServiceUrl
-          },
-          {
-            "@type": "ListItem",
-            "position": 3,
-            "name": pageTitle,
-            "item": pageUrl
-          }
-        ]
-      }
-    ];
+    const schemaData = buildPageSchema({
+      path: pagePath,
+      name: pageTitle,
+      description: pageDesc,
+      image: pageImage,
+      breadcrumbs: [
+        { name: 'Home', path: '/' },
+        { name: parentLabel, path: parentServicePath },
+        { name: pageTitle, path: pagePath },
+      ],
+      extraNodes: [
+        serviceNode({
+          path: pagePath,
+          name: pageTitle,
+          description: pageDesc,
+          serviceType: pageTitle,
+          image: pageImage,
+        }),
+      ],
+    });
 
     this.seo.update({
       title: pageTitle,
       description: pageDesc,
       image: pageImage,
-      url: pageUrl,
+      url: toPageUrl(pagePath),
       type: 'website',
       schema: schemaData
     });

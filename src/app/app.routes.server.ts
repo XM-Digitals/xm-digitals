@@ -1,7 +1,28 @@
 import { RenderMode, ServerRoute } from '@angular/ssr';
+import { Environment } from '../environments/environment';
 import { MOCK_SERVICE, MOCK_DETAIL_SERVICE } from './data/mock/service.mock';
 import { LIST_MOCK_INSIGHT } from './data/mock/insight.mock';
 import { MOCK_PROJECTS } from './data/mock/project.mock';
+import { GetListInsight } from './core/domain/insight.domain';
+
+async function getInsightSlugs(): Promise<string[]> {
+  try {
+    const response = await fetch(Environment.serviceInsight, {
+      headers: { Accept: 'application/json' },
+    });
+    if (!response.ok) {
+      throw new Error(`HTTP ${response.status}`);
+    }
+    const payload = (await response.json()) as Partial<GetListInsight>;
+    if (payload?.status?.code === 0 && Array.isArray(payload.data)) {
+      const slugs = payload.data.map(item => item.slug).filter(Boolean);
+      if (slugs.length) return slugs;
+    }
+  } catch (error) {
+    console.warn('[prerender] Falling back to mock insight slugs:', error);
+  }
+  return LIST_MOCK_INSIGHT.data.map(item => item.slug);
+}
 
 export const serverRoutes: ServerRoute[] = [
   { path: '', renderMode: RenderMode.Prerender },
@@ -55,9 +76,8 @@ export const serverRoutes: ServerRoute[] = [
     path: 'insight/:slug',
     renderMode: RenderMode.Prerender,
     async getPrerenderParams() {
-      return LIST_MOCK_INSIGHT.data.map(item => ({
-        slug: item.slug,
-      }));
+      const slugs = await getInsightSlugs();
+      return slugs.map(slug => ({ slug }));
     },
   },
   {

@@ -3,6 +3,7 @@ import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 
 import { SeoService } from '../../../../shared/services/seo.service';
+import { buildPageSchema, formatSeoTitle, toImageUrl, toPageUrl } from '../../../../shared/services/seo-schema';
 import { MOCK_PROJECTS } from '../../../../data/mock/project.mock';
 import { DetailProject } from '../../../../core/domain/project.domain';
 import { HeroDetailComponent } from '../../components/hero-detail/hero-detail.component';
@@ -43,55 +44,30 @@ export class DetailProjectComponent implements OnInit {
   }
 
   private seoUpdate(detailProject: DetailProject): void {
-    const pageUrl = `https://xmdigitals.com/project/${detailProject.slug}/`;
-    const pageTitle = detailProject.metaTitle || `${detailProject.company} | XM Digitals`;
+    const pagePath = `/project/${detailProject.slug}/`;
+    const pageTitle = formatSeoTitle(detailProject.metaTitle || `${detailProject.company} | XM Digitals`);
     const pageDesc = detailProject.metaDescription || detailProject.challengeIntro;
-    const rawImage =
-      detailProject.bannerDetail || detailProject.banner || 'xm-digitals-center.png';
-    const pageImage = rawImage.startsWith('http')
-      ? rawImage
-      : `https://xmdigitals.com/assets/images/${rawImage.replace(/^\/?(assets\/images\/)?/, '')}`;
+    const pageImage = toImageUrl(
+      detailProject.bannerDetail || detailProject.banner || 'xm-digitals-center.png'
+    );
 
-    const schemaData = [
-      {
-        '@context': 'https://schema.org',
-        '@type': 'WebPage',
-        '@id': `${pageUrl}#webpage`,
-        url: pageUrl,
-        name: pageTitle,
-        description: pageDesc,
-      },
-      {
-        '@context': 'https://schema.org',
-        '@type': 'BreadcrumbList',
-        itemListElement: [
-          {
-            '@type': 'ListItem',
-            position: 1,
-            name: 'Home',
-            item: 'https://xmdigitals.com/',
-          },
-          {
-            '@type': 'ListItem',
-            position: 2,
-            name: 'About Us',
-            item: 'https://xmdigitals.com/about-us/',
-          },
-          {
-            '@type': 'ListItem',
-            position: 3,
-            name: detailProject.company,
-            item: pageUrl,
-          },
-        ],
-      },
-    ];
+    const schemaData = buildPageSchema({
+      path: pagePath,
+      name: pageTitle,
+      description: pageDesc,
+      image: pageImage,
+      breadcrumbs: [
+        { name: 'Home', path: '/' },
+        { name: 'About Us', path: '/about-us/' },
+        { name: detailProject.company, path: pagePath },
+      ],
+    });
 
     this.seo.update({
       title: pageTitle,
       description: pageDesc,
       image: pageImage,
-      url: pageUrl,
+      url: toPageUrl(pagePath),
       type: 'website',
       schema: schemaData,
     });

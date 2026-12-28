@@ -13,6 +13,7 @@ import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { SitemapGroup, SitemapItem } from '../../../../core/domain/sitemap.domain';
 import { GetSitemapUseCase } from '../../../../core/usecase/get-sitemap.usecase';
 import { SeoService } from '../../../../shared/services/seo.service';
+import { buildPageSchema, formatSeoTitle, toPageUrl } from '../../../../shared/services/seo-schema';
 
 @Component({
   selector: 'app-sitemap',
@@ -63,50 +64,25 @@ export class SitemapComponent implements OnInit {
   }
 
   private initSeo(): void {
-    const sitemapUrl = 'https://xmdigitals.com/sitemap';
-    const pageTitle = 'Sitemap | XM Digitals';
+    const pagePath = '/sitemap/';
+    const pageTitle = formatSeoTitle('Sitemap');
     const pageDesc =
       'Complete HTML sitemap of XM Digitals — browse all pages, digital services, and technical insights for easy navigation.';
 
-    const schemaData = [
-      {
-        '@context': 'https://schema.org',
-        '@type': 'WebPage',
-        '@id': `${sitemapUrl}#webpage`,
-        url: sitemapUrl,
-        name: pageTitle,
-        description: pageDesc,
-        isPartOf: {
-          '@id': 'https://xmdigitals.com/#website',
-        },
-        about: {
-          '@id': 'https://xmdigitals.com/#organization',
-        },
-      },
-      {
-        '@context': 'https://schema.org',
-        '@type': 'BreadcrumbList',
-        itemListElement: [
-          {
-            '@type': 'ListItem',
-            position: 1,
-            name: 'Home',
-            item: 'https://xmdigitals.com/',
-          },
-          {
-            '@type': 'ListItem',
-            position: 2,
-            name: 'Sitemap',
-            item: sitemapUrl,
-          },
-        ],
-      },
-    ];
+    const schemaData = buildPageSchema({
+      path: pagePath,
+      name: pageTitle,
+      description: pageDesc,
+      breadcrumbs: [
+        { name: 'Home', path: '/' },
+        { name: 'Sitemap', path: pagePath },
+      ],
+    });
 
     this.seo.update({
       title: pageTitle,
       description: pageDesc,
-      url: sitemapUrl,
+      url: toPageUrl(pagePath),
       schema: schemaData,
     });
   }

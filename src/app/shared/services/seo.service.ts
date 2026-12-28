@@ -2,6 +2,7 @@ import { Injectable, Inject, PLATFORM_ID, DOCUMENT } from '@angular/core';
 import { Title, Meta } from '@angular/platform-browser';
 import { isPlatformBrowser } from '@angular/common';
 import { Router } from '@angular/router';
+import { formatSeoTitle, SITE_URL, toPageUrl } from './seo-schema';
 
 export interface SeoData {
   title: string;
@@ -20,7 +21,7 @@ export interface SeoData {
 })
 export class SeoService {
   private isBrowser: boolean;
-  private readonly SITE_URL = 'https://xmdigitals.com';
+  private readonly SITE_URL = SITE_URL;
   private readonly BRAND_NAME = 'XM Digitals';
   private readonly DEFAULT_TITLE = 'XM Digitals | End-to-End Digital Solutions, Enhanced with AI';
 
@@ -58,10 +59,10 @@ export class SeoService {
     // 4. Update Canonical (100% sinkron dengan sitemap.xml & GitHub Pages trailing slash)
     this.updateCanonical(finalUrl);
 
-    // 5. Update JSON-LD (pertahankan schema homepage jika di root '/')
+    // 5. Update JSON-LD
     if (data.schema) {
       this.updateJsonLd(data.schema);
-    } else if (normalizedPath !== '/') {
+    } else {
       this.removeJsonLd();
     }
   }
@@ -143,11 +144,7 @@ export class SeoService {
   }
 
   private normalizeUrl(url: string): string {
-    const clean = url.split('?')[0].split('#')[0];
-    if (clean === this.SITE_URL || clean === `${this.SITE_URL}/`) {
-      return `${this.SITE_URL}/`;
-    }
-    return `${clean.replace(/\/+$/, '')}/`;
+    return toPageUrl(url);
   }
 
   private normalizeSchemaUrls<T>(data: T): T {
@@ -175,13 +172,15 @@ export class SeoService {
     const [baseWithQuery, hash] = value.split('#');
     const [pathname, query] = baseWithQuery.split('?');
 
-    // Pertahankan root '/', URL yang sudah berakhiran '/', atau URL file asset (.png, .webp, .jpg, dll.)
-    if (
-      pathname === this.SITE_URL ||
-      pathname === `${this.SITE_URL}/` ||
-      pathname.endsWith('/') ||
-      /\.[a-zA-Z0-9]+$/.test(pathname)
-    ) {
+    // Root tanpa slash tetap dinormalisasi menjadi '/'
+    if (pathname === this.SITE_URL) {
+      const rootPath = `${this.SITE_URL}/`;
+      const rootWithQuery = query ? `${rootPath}?${query}` : rootPath;
+      return hash ? `${rootWithQuery}#${hash}` : rootWithQuery;
+    }
+
+    // Pertahankan URL yang sudah berakhiran '/' atau URL file asset (.png, .webp, .jpg, dll.)
+    if (pathname.endsWith('/') || /\.[a-zA-Z0-9]+$/.test(pathname)) {
       return value;
     }
 
@@ -191,8 +190,7 @@ export class SeoService {
   }
 
   private formatTitle(pageTitle: string): string {
-    if (pageTitle.includes(this.BRAND_NAME)) return pageTitle;
-    return `${pageTitle} | ${this.BRAND_NAME}`;
+    return formatSeoTitle(pageTitle);
   }
 
   private getAbsoluteUrl(path: string): string {

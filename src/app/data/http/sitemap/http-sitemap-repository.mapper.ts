@@ -51,7 +51,7 @@ export class HttpSitemapRepositoryMapper extends MapperEmpty<
       if (!loc) continue;
 
       const pathname = this.extractPathname(loc);
-      if (pathname === '/sitemap') continue;
+      if (pathname === '/sitemap/') continue;
 
       const item: SitemapItem = {
         label: this.formatRouteLabel(pathname),
@@ -99,17 +99,17 @@ export class HttpSitemapRepositoryMapper extends MapperEmpty<
         category: 'Main Pages',
         items: [
           { label: 'Home', route: '/' },
-          { label: 'About Us', route: '/about-us' },
-          { label: 'Contact Us', route: '/contact-us' },
+          { label: 'About Us', route: '/about-us/' },
+          { label: 'Contact Us', route: '/contact-us/' },
         ],
       },
       {
         category: 'Services',
         items: [
-          { label: 'XM Creative', route: '/services/xm-creative' },
-          { label: 'XM Tech', route: '/services/xm-tech' },
-          { label: 'XM AI', route: '/services/xm-ai' },
-          { label: 'XM Growth', route: '/services/xm-growth' },
+          { label: 'XM Creative', route: '/services/xm-creative/' },
+          { label: 'XM Tech', route: '/services/xm-tech/' },
+          { label: 'XM AI', route: '/services/xm-ai/' },
+          { label: 'XM Growth', route: '/services/xm-growth/' },
         ],
       },
     ];
@@ -124,8 +124,8 @@ export class HttpSitemapRepositoryMapper extends MapperEmpty<
       rawPath = loc.startsWith('/') ? loc : `/${loc}`;
     }
 
-    if (rawPath === '/') return '/';
-    return rawPath.replace(/\/+$/, '') || '/';
+    const cleanPath = rawPath.replace(/^\/+|\/+$/g, '');
+    return cleanPath ? `/${cleanPath}/` : '/';
   }
 
   private formatRouteLabel(pathname: string): string {

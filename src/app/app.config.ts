@@ -1,9 +1,10 @@
 import { ApplicationConfig, LOCALE_ID, provideZoneChangeDetection } from '@angular/core';
-import { provideRouter, withViewTransitions } from '@angular/router';
+import { provideRouter, UrlSerializer, withViewTransitions } from '@angular/router';
 import { provideHttpClient, withFetch } from '@angular/common/http';
 import { registerLocaleData } from '@angular/common';
 import localeId from '@angular/common/locales/id';
 import { routes } from './app.routes';
+import { TrailingSlashUrlSerializer } from './core/routing/trailing-slash-url-serializer';
 import { provideClientHydration, withEventReplay, withNoIncrementalHydration } from '@angular/platform-browser';
 
 import { AiEstimatorRepository } from './core/repository/ai-estimator.repository';
@@ -19,6 +20,7 @@ export const appConfig: ApplicationConfig = {
   providers: [
     provideZoneChangeDetection({ eventCoalescing: true }),
     provideRouter(routes, withViewTransitions()),
+    { provide: UrlSerializer, useClass: TrailingSlashUrlSerializer },
     provideClientHydration(withEventReplay(), withNoIncrementalHydration()),
     provideHttpClient(withFetch()),
     { provide: LOCALE_ID, useValue: 'id-ID' },

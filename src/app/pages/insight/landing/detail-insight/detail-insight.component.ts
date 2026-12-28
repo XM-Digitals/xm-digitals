@@ -5,6 +5,7 @@ import { Subject, takeUntil } from 'rxjs';
 import { HeroComponent } from '../../components/hero/hero.component';
 import { ShareButtonsComponent } from '../../../../shared/components/share-buttons/share-buttons.component';
 import { SeoService } from '../../../../shared/services/seo.service';
+import { articleNode, buildPageSchema, formatSeoTitle, toImageUrl, toOgImageUrl, toPageUrl } from '../../../../shared/services/seo-schema';
 import { Insight } from '../../../../core/domain/insight.domain';
 import { GetInsightDetailUsecase } from '../../../../core/usecase/get-insight-detail.usecase';
 
@@ -80,80 +81,39 @@ export class DetailInsightComponent implements OnInit, OnDestroy {
   private seoUpdate(insight: Insight): void {
     if (!insight) return;
 
-    const articleUrl = `https://xmdigitals.com/insight/${insight.slug}`;
-    const pageTitle = insight.metaTitle || insight.title || 'Insight';
+    const articlePath = `/insight/${insight.slug}/`;
+    const pageTitle = formatSeoTitle(insight.metaTitle || insight.title || 'Insight');
     const pageDesc = insight.metaDescription || insight.description || 'Read our latest insights.';
+    const schemaImage = toImageUrl(insight.banner);
+    const ogImage = toOgImageUrl(schemaImage);
+    const publishedDate = insight.date || '2026-09-25';
 
-    const rawBanner = insight.banner || 'assets/images/xm-digitals-center.png';
-    const cleanBanner = rawBanner.replace(/^\/+/, '');
-    const schemaImage = cleanBanner.startsWith('http')
-      ? cleanBanner
-      : `https://xmdigitals.com/${cleanBanner}`;
-
-    const ogImage = schemaImage.replace(/\.webp$/i, '.jpg');
-    const publishedDate = (insight as any).date || '2026-09-25';
-
-    const schemaData = [
-      {
-        "@context": "https://schema.org",
-        "@type": "TechArticle",
-        "@id": `${articleUrl}#article`,
-        "headline": pageTitle,
-        "description": pageDesc,
-        "image": [schemaImage],
-        "datePublished": publishedDate,
-        "dateModified": publishedDate,
-        "author": {
-          "@type": "Organization",
-          "@id": "https://xmdigitals.com/#organization",
-          "name": "XM Digitals",
-          "url": "https://xmdigitals.com/"
-        },
-        "publisher": {
-          "@type": "Organization",
-          "@id": "https://xmdigitals.com/#organization",
-          "name": "XM Digitals",
-          "logo": {
-            "@type": "ImageObject",
-            "url": "https://xmdigitals.com/assets/images/xm-digitals-center.png"
-          }
-        },
-        "mainEntityOfPage": {
-          "@type": "WebPage",
-          "@id": articleUrl
-        }
-      },
-      {
-        "@context": "https://schema.org",
-        "@type": "BreadcrumbList",
-        "itemListElement": [
-          {
-            "@type": "ListItem",
-            "position": 1,
-            "name": "Home",
-            "item": "https://xmdigitals.com/"
-          },
-          {
-            "@type": "ListItem",
-            "position": 2,
-            "name": "Insights",
-            "item": "https://xmdigitals.com/insight/"
-          },
-          {
-            "@type": "ListItem",
-            "position": 3,
-            "name": insight.title || pageTitle,
-            "item": articleUrl
-          }
-        ]
-      }
-    ];
+    const schemaData = buildPageSchema({
+      path: articlePath,
+      name: pageTitle,
+      description: pageDesc,
+      image: schemaImage,
+      breadcrumbs: [
+        { name: 'Home', path: '/' },
+        { name: 'Insights', path: '/insight/' },
+        { name: insight.title || pageTitle, path: articlePath },
+      ],
+      extraNodes: [
+        articleNode({
+          path: articlePath,
+          headline: pageTitle,
+          description: pageDesc,
+          image: schemaImage,
+          datePublished: publishedDate,
+        }),
+      ],
+    });
 
     this.seo.update({
       title: pageTitle,
       description: pageDesc,
       image: ogImage,
-      url: articleUrl,
+      url: toPageUrl(articlePath),
       type: 'article',
       schema: schemaData
     });
