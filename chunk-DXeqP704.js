@@ -1,0 +1,1 @@
+import{Gt as t,R as Re,vt as le}from"./main-3VJV4NOI.js";var o=class t$1{constructor(e){this.repository=e}repository;execute(e){return this.repository.getInsightDetail(e)}static ɵfac=function(s){return new(s||t$1)(Re(t))};static ɵprov=le({token:t$1,factory:t$1.ɵfac,providedIn:`root`})};export{o as t};

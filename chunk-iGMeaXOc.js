@@ -1,1 +1,0 @@
-import{Gt as t,R as Re,vt as le}from"./main-YTHSPXVM.js";var o=class t$1{constructor(e){this.repository=e}repository;execute(e){return this.repository.getListInsight(e)}static ɵfac=function(a){return new(a||t$1)(Re(t))};static ɵprov=le({token:t$1,factory:t$1.ɵfac,providedIn:`root`})};export{o as t};
