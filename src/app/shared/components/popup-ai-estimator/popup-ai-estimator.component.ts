@@ -24,7 +24,7 @@ import { PostAiEstimatorUsecase } from '../../../core/usecase/post-ai-estimator.
   imports: [FormsModule, RouterModule],
   templateUrl: './popup-ai-estimator.component.html',
   styleUrl: './popup-ai-estimator.component.scss',
-  changeDetection: ChangeDetectionStrategy.Eager,
+  changeDetection: ChangeDetectionStrategy.OnPush,
   encapsulation: ViewEncapsulation.None,
 })
 export class PopupAiEstimatorComponent implements OnDestroy {

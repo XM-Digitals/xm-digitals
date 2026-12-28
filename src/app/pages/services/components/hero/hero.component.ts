@@ -1,5 +1,4 @@
-import { Component, inject, Input, ViewEncapsulation, ChangeDetectionStrategy } from '@angular/core';
-import { Router } from '@angular/router';
+import { Component, Input, ViewEncapsulation, ChangeDetectionStrategy } from '@angular/core';
 
 import { Service } from '../../../../core/domain/service.domain';
 
@@ -8,27 +7,26 @@ import { Service } from '../../../../core/domain/service.domain';
   imports: [],
   templateUrl: './hero.component.html',
   styleUrl: './hero.component.scss',
-  changeDetection: ChangeDetectionStrategy.Eager,
+  changeDetection: ChangeDetectionStrategy.OnPush,
   encapsulation: ViewEncapsulation.None,
 })
 export class HeroComponent {
   @Input() service?: Service;
-  private router = inject(Router);
 
   isXmCreative(): boolean {
-    return this.router.url.includes('xm-creative');
+    return this.service?.slug === 'xm-creative';
   }
 
   isXmTech(): boolean {
-    return this.router.url.includes('xm-tech');
+    return this.service?.slug === 'xm-tech';
   }
 
   isXmAi(): boolean {
-    return this.router.url.includes('xm-ai');
+    return this.service?.slug === 'xm-ai';
   }
 
   isXmGrowth(): boolean {
-    return this.router.url.includes('xm-growth');
+    return this.service?.slug === 'xm-growth';
   }
   
 }

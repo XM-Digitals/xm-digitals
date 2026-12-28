@@ -8,7 +8,7 @@ import { RouterLink } from "@angular/router";
   imports: [RouterLink],
   templateUrl: './hero-dark.component.html',
   styleUrl: './hero-dark.component.scss',
-  changeDetection: ChangeDetectionStrategy.Eager,
+  changeDetection: ChangeDetectionStrategy.OnPush,
   encapsulation: ViewEncapsulation.None
 })
 export class HeroDarkComponent implements AfterViewInit {

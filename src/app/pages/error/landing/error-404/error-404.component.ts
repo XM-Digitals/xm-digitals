@@ -8,7 +8,7 @@ import { SeoService } from '../../../../shared/services/seo.service';
   imports: [RouterLink],
   templateUrl: './error-404.component.html',
   styleUrl: './error-404.component.scss',
-  changeDetection: ChangeDetectionStrategy.Eager,
+  changeDetection: ChangeDetectionStrategy.OnPush,
   encapsulation: ViewEncapsulation.None
 })
 export class Error404Component implements OnInit {

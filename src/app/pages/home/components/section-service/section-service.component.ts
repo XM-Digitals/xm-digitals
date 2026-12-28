@@ -8,7 +8,7 @@ import { GetService } from '../../../../core/domain/service.domain';
   imports: [CardServiceComponent],
   templateUrl: './section-service.component.html',
   styleUrl: './section-service.component.scss',
-  changeDetection: ChangeDetectionStrategy.Eager,
+  changeDetection: ChangeDetectionStrategy.OnPush,
   encapsulation: ViewEncapsulation.None
 })
 export class SectionServiceComponent {

@@ -21,7 +21,7 @@ import { HERO_BASE64_COLOR, HERO_BASE64_DEPTH } from '../../../../data/mock/hero
   imports: [RouterModule],
   templateUrl: './hero-dark-paralax.component.html',
   styleUrl: './hero-dark-paralax.component.scss',
-  changeDetection: ChangeDetectionStrategy.Eager,
+  changeDetection: ChangeDetectionStrategy.OnPush,
   encapsulation: ViewEncapsulation.None,
 })
 export class HeroDarkParalaxComponent implements OnDestroy {

@@ -8,7 +8,7 @@ import { DetailProject } from '../../../../core/domain/project.domain';
   imports: [CdnImageDirective],
   templateUrl: './hero-detail.component.html',
   styleUrl: './hero-detail.component.scss',
-  changeDetection: ChangeDetectionStrategy.Eager,
+  changeDetection: ChangeDetectionStrategy.OnPush,
   encapsulation: ViewEncapsulation.None
 })
 export class HeroDetailComponent {

@@ -1,4 +1,4 @@
-import { Component, HostListener, Inject, OnDestroy, OnInit, PLATFORM_ID, ViewEncapsulation, ChangeDetectionStrategy } from '@angular/core';
+import { ChangeDetectorRef, Component, HostListener, Inject, OnDestroy, OnInit, PLATFORM_ID, ViewEncapsulation, ChangeDetectionStrategy } from '@angular/core';
 import { isPlatformBrowser } from '@angular/common';
 import { RouterLink } from '@angular/router';
 
@@ -12,7 +12,7 @@ import { DetailProject } from '../../../../core/domain/project.domain';
   imports: [RouterLink, CdnImageDirective],
   templateUrl: './about-us.component.html',
   styleUrl: './about-us.component.scss',
-  changeDetection: ChangeDetectionStrategy.Eager,
+  changeDetection: ChangeDetectionStrategy.OnPush,
   encapsulation: ViewEncapsulation.None
 })
 export class AboutUsComponent implements OnInit, OnDestroy {
@@ -50,7 +50,8 @@ export class AboutUsComponent implements OnInit, OnDestroy {
 
   constructor(
     private seo: SeoService,
-    @Inject(PLATFORM_ID) platformId: object
+    @Inject(PLATFORM_ID) platformId: object,
+    private cdr: ChangeDetectorRef
   ) {
     this.isBrowser = isPlatformBrowser(platformId);
   }
@@ -208,6 +209,7 @@ export class AboutUsComponent implements OnInit, OnDestroy {
     if (this.currentIndex > this.maxIndex) {
       this.currentIndex = this.maxIndex;
     }
+    this.cdr.markForCheck();
   }
 
   private startAutoSlide(): void {
@@ -215,6 +217,7 @@ export class AboutUsComponent implements OnInit, OnDestroy {
     this.stopAutoSlide();
     this.autoSlideTimer = setInterval(() => {
       this.currentIndex = this.currentIndex >= this.maxIndex ? 0 : this.currentIndex + 1;
+      this.cdr.markForCheck();
     }, this.carouselConfig.intervalMs);
   }
 

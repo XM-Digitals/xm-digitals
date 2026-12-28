@@ -8,7 +8,7 @@ import { GetWhyUs } from '../../../../core/domain/why-us.domain';
   imports: [CardWhyusComponent],
   templateUrl: './section-whyus.component.html',
   styleUrl: './section-whyus.component.scss',
-  changeDetection: ChangeDetectionStrategy.Eager,
+  changeDetection: ChangeDetectionStrategy.OnPush,
   encapsulation: ViewEncapsulation.None
 })
 export class SectionWhyusComponent {

@@ -1,4 +1,4 @@
-import { Component, OnDestroy, OnInit, ViewEncapsulation, ChangeDetectionStrategy } from '@angular/core';
+import { ChangeDetectorRef, Component, OnDestroy, OnInit, ViewEncapsulation, ChangeDetectionStrategy } from '@angular/core';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { Subject, takeUntil } from 'rxjs';
 
@@ -13,7 +13,7 @@ import { GetInsightDetailUsecase } from '../../../../core/usecase/get-insight-de
   imports: [RouterLink, HeroComponent, ShareButtonsComponent],
   templateUrl: './detail-insight.component.html',
   styleUrl: './detail-insight.component.scss',
-  changeDetection: ChangeDetectionStrategy.Eager,
+  changeDetection: ChangeDetectionStrategy.OnPush,
   encapsulation: ViewEncapsulation.None
 })
 export class DetailInsightComponent implements OnInit, OnDestroy {
@@ -27,7 +27,8 @@ export class DetailInsightComponent implements OnInit, OnDestroy {
     private seo: SeoService,
     private route: ActivatedRoute,
     private router: Router,
-    private getInsightDetailUsecase: GetInsightDetailUsecase
+    private getInsightDetailUsecase: GetInsightDetailUsecase,
+    private cdr: ChangeDetectorRef
   ) {}
 
   ngOnInit(): void {
@@ -47,6 +48,7 @@ export class DetailInsightComponent implements OnInit, OnDestroy {
     this.isLoading = true;
     this.errorMessage = '';
     this.insight = undefined;
+    this.cdr.markForCheck();
 
     this.getInsightDetailUsecase.execute({ slug }).pipe(takeUntil(this.destroy$)).subscribe({
       next: (response) => {
@@ -56,17 +58,20 @@ export class DetailInsightComponent implements OnInit, OnDestroy {
           : undefined;
 
         if (!detailItem) {
+          this.cdr.markForCheck();
           this.router.navigate(['/']);
           return;
         }
 
         this.insight = detailItem;
         this.seoUpdate(this.insight);
+        this.cdr.markForCheck();
       },
       error: (err: unknown) => {
         this.isLoading = false;
         this.errorMessage =
           err instanceof Error ? err.message : 'Failed to load insight detail.';
+        this.cdr.markForCheck();
         this.router.navigate(['/']);
       }
     });

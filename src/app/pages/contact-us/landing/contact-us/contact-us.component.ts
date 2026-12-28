@@ -8,7 +8,7 @@ import { SeoService } from '../../../../shared/services/seo.service';
   imports: [RouterLink],
   templateUrl: './contact-us.component.html',
   styleUrl: './contact-us.component.scss',
-  changeDetection: ChangeDetectionStrategy.Eager,
+  changeDetection: ChangeDetectionStrategy.OnPush,
   encapsulation: ViewEncapsulation.None
 })
 export class ContactUsComponent implements OnInit {

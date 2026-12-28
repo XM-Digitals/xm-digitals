@@ -20,7 +20,7 @@ import { isPlatformBrowser } from '@angular/common';
   imports: [],
   templateUrl: './section-ai-estimator.component.html',
   styleUrl: './section-ai-estimator.component.scss',
-  changeDetection: ChangeDetectionStrategy.Eager,
+  changeDetection: ChangeDetectionStrategy.OnPush,
   encapsulation: ViewEncapsulation.None
 })
 export class SectionAiEstimatorComponent implements OnDestroy {

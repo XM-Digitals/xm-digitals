@@ -1,5 +1,6 @@
 import {
   AfterViewInit,
+  ChangeDetectorRef,
   Component,
   ElementRef,
   Inject,
@@ -30,7 +31,7 @@ let nextUniqueId = 0;
   imports: [],
   templateUrl: './share-buttons.component.html',
   styleUrl: './share-buttons.component.scss',
-  changeDetection: ChangeDetectionStrategy.Eager,
+  changeDetection: ChangeDetectionStrategy.OnPush,
   encapsulation: ViewEncapsulation.None
 })
 export class ShareButtonsComponent implements AfterViewInit, OnChanges {
@@ -47,7 +48,10 @@ export class ShareButtonsComponent implements AfterViewInit, OnChanges {
   private renderCount = 0;
   containerId = `st-inline-share-${this.instanceNum}-0`;
 
-  constructor(@Inject(PLATFORM_ID) private platformId: Object) {}
+  constructor(
+    @Inject(PLATFORM_ID) private platformId: Object,
+    private cdr: ChangeDetectorRef
+  ) {}
 
   ngAfterViewInit(): void {
     if (isPlatformBrowser(this.platformId)) {
@@ -102,6 +106,7 @@ export class ShareButtonsComponent implements AfterViewInit, OnChanges {
 
     this.renderCount++;
     this.containerId = `st-inline-share-${this.instanceNum}-${this.renderCount}`;
+    this.cdr.markForCheck();
 
     const el = this.shareContainer.nativeElement;
     el.id = this.containerId;

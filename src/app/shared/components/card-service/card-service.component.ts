@@ -8,7 +8,7 @@ import { Service } from '../../../core/domain/service.domain';
   imports: [RouterLink],
   templateUrl: './card-service.component.html',
   styleUrl: './card-service.component.scss',
-  changeDetection: ChangeDetectionStrategy.Eager,
+  changeDetection: ChangeDetectionStrategy.OnPush,
   encapsulation: ViewEncapsulation.None
 })
 export class CardServiceComponent {

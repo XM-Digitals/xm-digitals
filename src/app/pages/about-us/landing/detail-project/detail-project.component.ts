@@ -1,4 +1,4 @@
-import { Component, OnInit, ViewEncapsulation, ChangeDetectionStrategy } from '@angular/core';
+import { ChangeDetectorRef, Component, OnInit, ViewEncapsulation, ChangeDetectionStrategy } from '@angular/core';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 
 import { SeoService } from '../../../../shared/services/seo.service';
@@ -11,7 +11,7 @@ import { HeroDetailComponent } from '../../components/hero-detail/hero-detail.co
   imports: [RouterLink, HeroDetailComponent],
   templateUrl: './detail-project.component.html',
   styleUrl: './detail-project.component.scss',
-  changeDetection: ChangeDetectionStrategy.Eager,
+  changeDetection: ChangeDetectionStrategy.OnPush,
   encapsulation: ViewEncapsulation.None,
 })
 export class DetailProjectComponent implements OnInit {
@@ -20,7 +20,8 @@ export class DetailProjectComponent implements OnInit {
   constructor(
     private seo: SeoService,
     private route: ActivatedRoute,
-    private router: Router
+    private router: Router,
+    private cdr: ChangeDetectorRef
   ) {}
 
   ngOnInit(): void {
@@ -28,6 +29,7 @@ export class DetailProjectComponent implements OnInit {
       const slug = params.get('slug');
 
       this.detailProject = MOCK_PROJECTS.data.find((item: DetailProject) => item.slug === slug);
+      this.cdr.markForCheck();
 
       if (!this.detailProject) {
         this.router.navigate(['/about-us']);

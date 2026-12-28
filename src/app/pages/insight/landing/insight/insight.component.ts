@@ -1,4 +1,4 @@
-import { Component, Inject, OnDestroy, OnInit, PLATFORM_ID, ViewEncapsulation, ChangeDetectionStrategy } from '@angular/core';
+import { ChangeDetectorRef, Component, Inject, OnDestroy, OnInit, PLATFORM_ID, ViewEncapsulation, ChangeDetectionStrategy } from '@angular/core';
 import { isPlatformBrowser, DatePipe } from '@angular/common';
 import { RouterLink } from '@angular/router';
 import { Subject, takeUntil } from 'rxjs';
@@ -13,7 +13,7 @@ import { GetListInsightUsecase } from '../../../../core/usecase/get-list-insight
   imports: [RouterLink, DatePipe, CdnImageDirective],
   templateUrl: './insight.component.html',
   styleUrl: './insight.component.scss',
-  changeDetection: ChangeDetectionStrategy.Eager,
+  changeDetection: ChangeDetectionStrategy.OnPush,
   encapsulation: ViewEncapsulation.None
 })
 export class InsightComponent implements OnInit, OnDestroy {
@@ -28,7 +28,8 @@ export class InsightComponent implements OnInit, OnDestroy {
   constructor(
     private seo: SeoService,
     private getListInsightUsecase: GetListInsightUsecase,
-    @Inject(PLATFORM_ID) private platformId: Object
+    @Inject(PLATFORM_ID) private platformId: Object,
+    private cdr: ChangeDetectorRef
   ) {}
 
   ngOnInit(): void {
@@ -45,11 +46,13 @@ export class InsightComponent implements OnInit, OnDestroy {
         this.listInsights = Array.isArray(response?.data) ? response.data : [];
         this.isLoading = false;
         this.updateSeoMetadata(this.listInsights);
+        this.cdr.markForCheck();
       },
       error: (err: unknown) => {
         this.isLoading = false;
         this.errorMessage =
           err instanceof Error ? err.message : 'Failed to load insights.';
+        this.cdr.markForCheck();
       }
     });
   }
@@ -124,6 +127,7 @@ export class InsightComponent implements OnInit, OnDestroy {
     if (isPlatformBrowser(this.platformId)) {
       const timer = setTimeout(() => {
         this.loadedImages[slug] = true;
+        this.cdr.markForCheck();
       }, 800);
       this.timers.push(timer);
     } else {

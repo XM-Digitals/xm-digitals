@@ -19,7 +19,7 @@ import { SeoService } from '../../../../shared/services/seo.service';
   imports: [RouterLink],
   templateUrl: './sitemap.component.html',
   styleUrl: './sitemap.component.scss',
-  changeDetection: ChangeDetectionStrategy.Eager,
+  changeDetection: ChangeDetectionStrategy.OnPush,
   encapsulation: ViewEncapsulation.None,
 })
 export class SitemapComponent implements OnInit {

@@ -1,4 +1,4 @@
-import { Component, OnDestroy, OnInit, ViewChild, ViewEncapsulation, ChangeDetectionStrategy } from '@angular/core';
+import { ChangeDetectorRef, Component, OnDestroy, OnInit, ViewChild, ViewEncapsulation, ChangeDetectionStrategy } from '@angular/core';
 import { Subject, switchMap, takeUntil } from 'rxjs';
 
 import { HeroDarkParalaxComponent } from '../../components/hero-dark-paralax/hero-dark-paralax.component';
@@ -28,7 +28,7 @@ import { MOCK_WHYUS } from '../../../../data/mock/why-us.mock';
   ],
   templateUrl: './home.component.html',
   styleUrl: './home.component.scss',
-  changeDetection: ChangeDetectionStrategy.Eager,
+  changeDetection: ChangeDetectionStrategy.OnPush,
   encapsulation: ViewEncapsulation.None
 })
 export class HomeComponent implements OnInit, OnDestroy {
@@ -43,7 +43,8 @@ export class HomeComponent implements OnInit, OnDestroy {
   constructor(
     private seo: SeoService,
     private getListInsightUsecase: GetListInsightUsecase,
-    private getInsightDetailUsecase: GetInsightDetailUsecase
+    private getInsightDetailUsecase: GetInsightDetailUsecase,
+    private cdr: ChangeDetectorRef
   ) {}
 
   ngOnInit(): void {
@@ -119,9 +120,11 @@ export class HomeComponent implements OnInit, OnDestroy {
     ).subscribe({
       next: (detailRes) => {
         this.getInsight = detailRes;
+        this.cdr.markForCheck();
       },
       error: () => {
         this.getInsight = undefined;
+        this.cdr.markForCheck();
       }
     });
   }

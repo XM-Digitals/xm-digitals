@@ -9,7 +9,7 @@ import { Insight } from '../../../../core/domain/insight.domain';
   imports: [DatePipe, CdnImageDirective],
   templateUrl: './hero.component.html',
   styleUrl: './hero.component.scss',
-  changeDetection: ChangeDetectionStrategy.Eager,
+  changeDetection: ChangeDetectionStrategy.OnPush,
   encapsulation: ViewEncapsulation.None
 })
 export class HeroComponent {

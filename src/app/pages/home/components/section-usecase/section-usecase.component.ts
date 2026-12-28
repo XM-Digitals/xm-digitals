@@ -9,7 +9,7 @@ import { GetInsight } from '../../../../core/domain/insight.domain';
   imports: [RouterLink, CdnImageDirective],
   templateUrl: './section-usecase.component.html',
   styleUrl: './section-usecase.component.scss',
-  changeDetection: ChangeDetectionStrategy.Eager,
+  changeDetection: ChangeDetectionStrategy.OnPush,
   encapsulation: ViewEncapsulation.None
 })
 export class SectionUsecaseComponent {

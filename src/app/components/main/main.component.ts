@@ -13,7 +13,7 @@ declare var $: any;
   imports: [RouterLink, RouterOutlet, HeaderComponent, FooterComponent],
   templateUrl: './main.component.html',
   styleUrl: './main.component.scss',
-  changeDetection: ChangeDetectionStrategy.Eager,
+  changeDetection: ChangeDetectionStrategy.OnPush,
   encapsulation: ViewEncapsulation.None
 })
 export class MainComponent implements AfterViewInit {
