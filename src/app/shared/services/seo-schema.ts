@@ -61,8 +61,9 @@ export function formatSeoTitle(title: string): string {
   const brandSuffix = ` | ${SITE_NAME}`;
 
   // Judul yang sudah berakhir dengan brand (sering berasal dari metaTitle API/CMS)
-  // dibersihkan agar panjang total tidak melebihi batas SEO.
+  // dipertahankan apa adanya jika masih dalam batas; jika kepanjangan, dipersingkat.
   if (clean.endsWith(brandSuffix)) {
+    if (clean.length <= MAX_TITLE_LENGTH) return clean;
     const base = clean.slice(0, clean.length - brandSuffix.length).trim();
     if (base.length <= MAX_TITLE_LENGTH) return base;
     return truncateTitle(base);
